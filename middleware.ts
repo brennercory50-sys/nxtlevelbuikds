@@ -17,6 +17,16 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(target, 308);
   }
 
+  // Existing printed coaster QR codes point to / with these campaign tags.
+  // Preserve the tags and leave ordinary homepage visits untouched.
+  if (request.nextUrl.pathname === '/' &&
+      request.nextUrl.searchParams.get('utm_source') === 'coaster' &&
+      request.nextUrl.searchParams.get('utm_medium') === 'print') {
+    const target = request.nextUrl.clone();
+    target.pathname = '/coaster';
+    return NextResponse.redirect(target, 307);
+  }
+
   return NextResponse.next();
 }
 
