@@ -26,6 +26,7 @@ const nextConfig = {
     return [
       { source: '/coaster', destination: coasterOrigin + '/coaster' },
       { source: '/api/analyze', destination: coasterOrigin + '/api/analyze' },
+      { source: '/coaster/assets/:path*', destination: coasterOrigin + '/coaster/assets/:path*' },
     ];
   },
   async redirects() {
