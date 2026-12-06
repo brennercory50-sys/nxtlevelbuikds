@@ -1,0 +1,2327 @@
+[
+  {
+    "name": "Pawn shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Live catalog of eligible inventory with condition filters, item reservations and photo-based sell/trade requests."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Search-friendly pages for tools, electronics and jewelry with accurate location and stock details."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Campaigns for permitted inventory, new arrivals and store events, subject to platform rules."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Draft intake records from item photos, flag aging stock and send approved pickup reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Serialized inventory, barcode scanning, shelf locations, margin reports and integrations with approved pawn/POS systems."
+      }
+    ]
+  },
+  {
+    "name": "Restaurants & bars",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Direct ordering, QR menus, table reservations, private-event inquiries and gift-card integrations."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Cuisine, menu and neighborhood search pages with accurate hours and reservation links."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote weekday specials, events and catering with trackable ordering links; age restrictions where applicable."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Sync menu changes, route orders, recover missed reservations and send opt-in loyalty offers."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Branded ordering and rewards app, kitchen order dashboard, ingredient costing and shift management."
+      }
+    ]
+  },
+  {
+    "name": "Construction companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Project portfolio, interactive estimate intake, customer project portal and online approvals."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Build specialty and service-area pages around actual completed projects and buyer questions."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase project transformations and capture qualified requests by job type and location."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Turn approved estimates into work orders, route leads, track change approvals and remind customers about balances."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Field-to-office platform for measurements, daily logs, crew time, materials, change orders and job profitability."
+      }
+    ]
+  },
+  {
+    "name": "Car dealerships",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Searchable vehicle inventory with VIN filters, trade-in photo intake and test-drive booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Index vehicle detail pages and local model searches with accurate availability."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Approved vehicle inventory campaigns and test-drive leads; financing campaigns follow special-category rules."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Sync sold vehicles, assign leads, remind sales staff of appointments and follow up with consenting shoppers."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Sales pipeline, vehicle reconditioning checklist, lot inventory and deal-stage reporting integrated with existing DMS."
+      }
+    ]
+  },
+  {
+    "name": "Jewelry & custom grillz",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Interactive design builder for metal, stones and sizing, with galleries, deposits and consultation requests."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Search-ready pages for custom pieces, repairs, materials and jewelry styles."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Design reveal videos, new collection campaigns and custom consultation leads."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Create job tickets from design requests, route proof approvals and notify buyers at production milestones."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Custom grillz configurator, repair intake photos, gemstone/metal inventory, job costing and workshop order tracking."
+      }
+    ]
+  },
+  {
+    "name": "Real estate agents",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Licensed listing-feed integration, saved searches, showing requests and seller consultation pages."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Neighborhood guides, property-type pages and genuine listing content that supports local discovery."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Market listings and open houses using housing-category targeting restrictions."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route buyer and seller inquiries, send approved listing alerts and track transaction milestones."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Agent CRM with showing calendar, deal checklist, document access and referral tracking."
+      }
+    ]
+  },
+  {
+    "name": "Barbershops & salons",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Staff portfolios, live appointment availability, service add-ons, deposits and gift-card purchases."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize pages for cuts, coloring, specialties and individual stylist profiles."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase transformations with permission, promote open appointments and approved service packages."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Fill cancellations from waitlists, send booking reminders and invite repeat appointments with consent."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Branded booking app, chair schedule, commission reporting, product stock and client preferences."
+      }
+    ]
+  },
+  {
+    "name": "E-commerce brands",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "High-converting storefront with product filters, bundles, checkout, subscriptions and order tracking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Product schema, collection architecture, feed quality and technical fixes for discoverability."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Product creative testing, catalog campaigns and consent-based retargeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Sync inventory and orders, route returns, automate restock alerts and cart recovery with consent."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Customer shopping app, fulfillment dashboard, returns portal and contribution-margin reporting."
+      }
+    ]
+  },
+  {
+    "name": "Retail stores & boutiques",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Shop online or reserve for pickup, with local availability, collections and gift cards."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize store locations, product categories and eligible local inventory listings."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote new arrivals, seasonal drops and in-store events with trackable offers."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Sync online and store inventory, flag low stock and trigger opt-in customer rewards."
+      },
+      {
+        "title": "Custom app development",
+        "description": "POS-integrated stock dashboard, barcode receiving, staff permissions and customer loyalty app."
+      }
+    ]
+  },
+  {
+    "name": "Furniture stores",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Room collections, dimensions, fabric options, delivery quotes and product comparison tools."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Search pages for furniture styles, room types, materials and local showroom availability."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase room transformations and collection promotions linked to showroom appointments."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route custom orders to suppliers, flag delivery exceptions and notify customers when orders arrive."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Showroom quote builder, vendor purchase orders, delivery routing and special-order tracking."
+      }
+    ]
+  },
+  {
+    "name": "Florists",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Occasion-based catalog, arrangement customization, delivery date selection and wedding inquiry forms."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Occasion and delivery-area pages with accurate seasonal availability and order cutoffs."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Seasonal bouquet campaigns, wedding floral showcases and local gift offers."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Schedule delivery reminders, route custom orders and flag stems to purchase before peak dates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Florist production board, stem inventory, recipe costing and driver delivery confirmations."
+      }
+    ]
+  },
+  {
+    "name": "Gift shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Gift finder by occasion and budget, personalization previews and pickup reservations."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Gift-category pages, seasonal guides and local souvenir search visibility."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Campaigns for holiday bundles, local gifts and personalized items."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route personalization proofs, automate pickup alerts and track supplier restocks."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Gift configurator, custom-order queue, barcode inventory and loyalty wallet."
+      }
+    ]
+  },
+  {
+    "name": "Convenience stores",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Store locator, prepared-food menu, eligible product promotions and pickup ordering."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Accurate hours, amenities and local searches for snacks, groceries and prepared food."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote permitted food, beverages and everyday essentials; exclude restricted goods."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Flag low stock, expiry dates and supplier order needs; send approved promotion updates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Multi-store inventory, shift handover logs, waste reporting and POS sales dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Clothing brands",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Collection drops, size guides, variant filters, fit information and preorder checkout."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Search-ready collection pages, product variants and fabric/style guides."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Test lookbooks, creator content and launch campaigns with measurable sales attribution."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Trigger waitlist alerts, exchange workflows and inventory replenishment notifications."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Drop management, size-level inventory, return analytics and branded shopping app."
+      }
+    ]
+  },
+  {
+    "name": "Thrift & consignment shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "One-of-a-kind listings, consignment submissions and pickup holds that reflect sold stock."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Index available vintage finds, brands and local secondhand categories."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote curated drops, store events and eligible resale collections."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Generate listing drafts, notify consignors of sales and flag aging items for review."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Consignor portal, item tagging, payout calculations, inventory aging and reconciliation."
+      }
+    ]
+  },
+  {
+    "name": "Coffee shops & cafés",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Mobile menu, ahead-of-time ordering, subscriptions for beans and gift-card purchase."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Coffee, breakfast, work-friendly amenities and location pages with current menus."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote seasonal drinks, morning specials and loyalty enrollment."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route orders to baristas, schedule opt-in loyalty offers and flag supply shortages."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Branded order-ahead app, drink modifiers, rewards wallet and daily ingredient usage dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Bakeries",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Custom cake quote builder, flavor options, pickup calendar and prepaid seasonal orders."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Cake occasion, flavor and bakery delivery pages with real photography."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote seasonal boxes, cake designs and advance holiday orders."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Convert confirmed cake orders into production tasks, send proof approvals and pickup notices."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Recipe costing, batch planning, ingredient stock, decorator schedules and custom cake order board."
+      }
+    ]
+  },
+  {
+    "name": "Catering & food trucks",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Menu package builder, event inquiry, guest-count estimates and live truck location schedule."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize catering occasions, cuisine, event service areas and truck stops."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase catering spreads and promote event availability or truck appearances."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Draft proposals from event details, route dietary notes and generate prep schedules for review."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Event kitchen dashboard, headcount costing, staffing, inventory and service checklists."
+      }
+    ]
+  },
+  {
+    "name": "Pizza shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Build-your-own pizza ordering, topping options, delivery zones and scheduled pickup."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Index menu categories, delivery areas and specialty pizza search terms."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote family bundles, game-day offers and repeat ordering."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route confirmed orders, alert staff to prep queues and send consent-based reorder offers."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Kitchen display integration, delivery tracking, topping usage and loyalty rewards app."
+      }
+    ]
+  },
+  {
+    "name": "Ice cream shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Flavor availability, party packages, cake preorders and store locator."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Flavor and dessert searches, seasonal menus and nearby shop information."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote limited flavors, family visits and party packages."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Update rotating flavors, send preorder reminders and flag stock needed for popular items."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Flavor batch tracker, freezer inventory, catering orders and loyalty stamp app."
+      }
+    ]
+  },
+  {
+    "name": "Food & beverage brands",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Product catalog, ingredient and allergen details, subscriptions and wholesale inquiry portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Product structured data, recipe content and retailer locator pages."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote eligible products, sampling events and subscription offers."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Sync stock, route retailer requests and remind staff about batch expiry."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Batch and lot traceability, distributor orders, demand planning and recall-support records."
+      }
+    ]
+  },
+  {
+    "name": "Hotels & vacation rentals",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Direct booking integration, room comparisons, local guides and guest information pages."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize room types, amenities, destination guides and eligible lodging listings."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote seasonal stays and packages with transparent terms and real availability."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Send check-in details, route housekeeping tasks and collect consent-based guest feedback."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Guest portal, turnover scheduling, maintenance tickets and occupancy dashboard integrated with booking systems."
+      }
+    ]
+  },
+  {
+    "name": "Wedding & event venues",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Interactive venue tour, space galleries, package comparison and tour requests."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Search pages for wedding styles, venue capacities, event types and nearby destinations."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote venue walkthroughs and available dates using trackable inquiry campaigns."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route inquiries, manage date holds, send proposal reminders and coordinate approved event tasks."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Venue CRM with shared availability, floor plans, e-signature integrations, deposits and event-day checklists."
+      }
+    ]
+  },
+  {
+    "name": "Nightclubs & entertainment venues",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Event calendar, ticketing, table inquiries and artist profiles with age information."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize event, artist and venue pages with accurate dates and accessibility details."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote eligible events and ticket releases with age-appropriate targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Sync ticket availability, manage guest-list confirmations and notify staff of schedule changes."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Ticket scanning, table reservation dashboard, event staffing and nightly sales reconciliation."
+      }
+    ]
+  },
+  {
+    "name": "Roofing companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Roof-system comparisons, inspection booking, photo uploads and storm-damage inquiry pages."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Target local roof repair, replacement and material searches with genuine project examples."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote roof inspections and project transformations without misleading insurance promises."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route leads by service area, generate draft estimates from approved measurements and track warranty follow-ups."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Roof inspection app, annotated photos, material takeoffs, crew scheduling and job costing."
+      }
+    ]
+  },
+  {
+    "name": "HVAC companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Equipment comparisons, maintenance plan enrollment, repair booking and replacement estimate intake."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize heating, cooling, system types and emergency-service location pages."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Seasonal tune-up and system replacement campaigns with trackable service requests."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Dispatch service calls, remind customers about maintenance and flag expiring agreements."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Technician app with equipment history, diagnostic checklists, parts inventory and recurring service contracts."
+      }
+    ]
+  },
+  {
+    "name": "Plumbing companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Repair and installation pages, emergency request routing and photo-based estimate intake."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Build local visibility for leak repair, drain cleaning, repiping and water heater services."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote plumbing upgrades and maintenance with clear offers and service areas."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Triage incoming requests for staff, schedule dispatch, follow up on approved estimates and warranties."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Job dispatch, fixture inventory, inspection reports, service history and technician time tracking."
+      }
+    ]
+  },
+  {
+    "name": "Electrical contractors",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Service and project pages, panel-upgrade inquiry, EV charger estimate requests and client approvals."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize searches for electrical repairs, lighting, panels and charger installations."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote approved installations and energy upgrades through project-focused creative."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route requests by specialty, track permits and remind staff of inspection dates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Field app for circuit documentation, material lists, job photos, work orders and crew time."
+      }
+    ]
+  },
+  {
+    "name": "Pool & screen enclosure companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Enclosure and rescreen galleries, interactive design options, photo-based quotes and financing links if approved."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize searches for pool cages, MegaView-style designs where offered, lanais, rescreens and service areas."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase completed transformations, screen upgrades and enclosure restoration campaigns."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Convert approved field measurements into draft material lists, track quotes and send project updates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Laser measurement intake, gutter elevations, CAD handoff, panel counts, fabrication lists, payroll and job tracking."
+      }
+    ]
+  },
+  {
+    "name": "Landscaping & lawn care",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Landscape design galleries, recurring service packages and property-specific estimate requests."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize landscape installations, lawn maintenance and neighborhood service areas."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote seasonal cleanup, landscape makeovers and recurring maintenance packages."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Schedule recurring routes, notify customers of visits and trigger seasonal renewal reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Route optimization, property maps, crew checklists, equipment logs and per-property profitability."
+      }
+    ]
+  },
+  {
+    "name": "Painting & remodeling",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Before-and-after galleries, room and finish selections, photo estimate forms and project approvals."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Create search pages by room, surface, renovation type and local service area."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote transformations, kitchen or bath updates and seasonal painting campaigns."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Turn selections into draft scope documents, route color approvals and track schedule changes."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Room measurements, paint quantities, selection sheets, change orders and project cost tracking."
+      }
+    ]
+  },
+  {
+    "name": "Cleaning companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Instant estimate intake, recurring plan options, home or office booking and customer portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize residential, commercial, move-out and specialty cleaning pages."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote eligible first-clean offers and recurring plans through local campaigns."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Assign teams, confirm visits, handle rescheduling and send quality feedback requests."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Cleaner checklists, property access controls, supply usage, routes and recurring billing integrations."
+      }
+    ]
+  },
+  {
+    "name": "Pest control",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Pest identification guides, treatment requests, recurring plan enrollment and service portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize local searches by pest, treatment type and season using accurate claims."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote inspection offers and seasonal prevention services without exaggerated risk claims."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Schedule recurring visits, remind staff of treatment intervals and route urgent inquiries."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Technician records for treatments, property maps, product usage, inspection photos and service contracts."
+      }
+    ]
+  },
+  {
+    "name": "Concrete companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Project galleries, finish options, slab dimension intake and estimate request forms."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize driveways, patios, slabs and decorative concrete search pages."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase stamped finishes, driveway transformations and commercial work."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Calculate draft quantities from entered dimensions, track pour scheduling and confirm customer selections."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Concrete takeoff calculator, mix-order tracking, equipment scheduling, crew hours and job margin reports."
+      }
+    ]
+  },
+  {
+    "name": "Fence companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Fence style selector, property-line estimate intake, gate options and project galleries."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize material, privacy fence, gate and installation service searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote fence transformations and estimate requests by service area."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Create draft material lists from approved measurements, track permit tasks and schedule installations."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Linear-foot takeoffs, gate inventory, site photos, crew scheduling and installation checklists."
+      }
+    ]
+  },
+  {
+    "name": "Flooring companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Room visualizer, sample requests, product collections and measurement booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize flooring material, installation and room-type pages with local showroom details."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote floor transformations, sample appointments and approved product offers."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Track samples, prepare draft estimates and notify buyers when materials arrive."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Room takeoffs, waste allowances, product lots, installer assignments and order tracking."
+      }
+    ]
+  },
+  {
+    "name": "Window & door companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Style and size selection, replacement estimate intake, gallery and appointment booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize window materials, door styles, replacement and local installation searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase energy-efficient upgrades with substantiated claims and completed installations."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route measurements to estimators, track special orders and schedule installation updates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Opening measurement sheets, product configuration, supplier orders and warranty service records."
+      }
+    ]
+  },
+  {
+    "name": "Pressure washing",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Surface-specific service packages, photo estimates and seasonal booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize driveway, roof, siding and commercial cleaning searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase authentic before-and-after work and neighborhood service offers."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route jobs by surface and location, schedule recurring wash visits and send completion photos."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Property measurement estimates, chemical usage records, equipment checks and crew route dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Handyman services",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Task menu, multi-item repair requests with photos and appointment availability."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize small repair and installation searches by task and service area."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote common repair packages and availability with clear scope."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Group requests into work orders, remind staff about supplies and follow up on estimates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Multi-task job planner, materials receipts, time tracking and customer approval records."
+      }
+    ]
+  },
+  {
+    "name": "Home builders",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Floor plan explorer, finish galleries, lot information and buyer consultation requests."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize home styles, communities, build processes and local construction expertise."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase model homes and build options under applicable housing advertising rules."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Track selections, milestone reminders, vendor coordination and buyer approvals."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Buyer portal, construction schedule, allowance tracking, change orders and subcontractor documentation."
+      }
+    ]
+  },
+  {
+    "name": "Restoration companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Emergency intake, damage photo upload, service explanations and secure customer status portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize water, fire and mold restoration pages with accurate response coverage."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote documented restoration capabilities and preparedness education without fear-based claims."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route urgent incidents to dispatch, assemble draft job documentation and track equipment pickup."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Moisture readings, drying logs, equipment inventory, photo evidence and claim-document workflows."
+      }
+    ]
+  },
+  {
+    "name": "Garage door companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Door style configurator, opener options, repair booking and replacement quotes."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize garage door spring, opener, repair and replacement service searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote door upgrades and repair availability with real project examples."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Assign repair requests by door type, remind customers about maintenance and track parts orders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Door measurement app, model and serial records, technician checklists and parts inventory."
+      }
+    ]
+  },
+  {
+    "name": "Tree services",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Tree care galleries, property photo estimate requests and removal or trimming service pages."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize pruning, removal, stump grinding and storm cleanup search visibility."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote preventive tree care and showcase completed projects with appropriate safety context."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route estimates, coordinate access and permits, track debris removal and weather rescheduling."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Tree inventory, site risk checklist, equipment dispatch, crew time and disposal documentation."
+      }
+    ]
+  },
+  {
+    "name": "Solar companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "System education, roof suitability inquiry, battery options and consultation booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize solar installation, storage and service-area pages with factual savings explanations."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote consultations using substantiated savings claims and applicable financing rules."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route utility-bill intake securely, track design reviews, permit milestones and installation updates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Project pipeline, system configuration records, inspection checklist and customer monitoring integrations."
+      }
+    ]
+  },
+  {
+    "name": "Pool cleaning & maintenance",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Recurring service options, pool repair requests and customer visit history portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize pool cleaning, equipment repairs and maintenance plans by neighborhood."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote seasonal pool care and recurring plans with clear terms."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Plan weekly routes, send visit summaries and flag unusual water-test readings for technician review."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Pool service app with readings, chemical dosing records, equipment history and recurring billing."
+      }
+    ]
+  },
+  {
+    "name": "Auto repair shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Service booking, vehicle-specific intake and digital inspection approval portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize repair specialties, vehicle makes and local maintenance searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote seasonal maintenance, diagnostics and repair offers with accurate terms."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Send inspection photos and estimates for approval, track parts arrivals and service reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Shop management with VIN records, work orders, technician hours, parts inventory and job margins."
+      }
+    ]
+  },
+  {
+    "name": "Auto detailing & tint",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Package comparison, vehicle-size pricing intake, tint options and deposit-based booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize ceramic coatings, paint correction, detailing and tint service pages."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote transformation videos, package upgrades and appointment availability."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Collect vehicle photos, manage deposit confirmations and send care instructions and follow-ups."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Vehicle intake app, paint-condition photos, tint specifications, bay schedule and package costing."
+      }
+    ]
+  },
+  {
+    "name": "Tire shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Tire size finder, fitment guidance, stock lookup and installation booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize tire sizes, brands, replacement and alignment searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote in-stock tire packages and seasonal offers with clear pricing terms."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Sync availability, notify customers when orders arrive and send service reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Tire inventory by size and SKU, installation queue, supplier orders and alignment report archive."
+      }
+    ]
+  },
+  {
+    "name": "Body shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Collision intake with damage photos, estimate appointments and repair status portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize collision repair, paint and certified specialties using verified credentials."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase approved repair transformations and promote estimate appointments."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route damage inquiries, track parts ETA and send repair-stage updates to customers."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Repair order board, photo documentation, supplement approvals, labor stages and paint material costing."
+      }
+    ]
+  },
+  {
+    "name": "Towing companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Mobile-friendly service request, vehicle/location intake and clear coverage information."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize roadside assistance and towing searches with accurate dispatch coverage."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote roadside assistance and fleet service availability without exploitative emergency offers."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route requests to dispatch, send arrival updates and track completion confirmations."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Dispatcher dashboard with truck availability, driver assignments, authorized release records and invoice exports."
+      }
+    ]
+  },
+  {
+    "name": "Motorcycle dealers",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Bike inventory, model comparisons, test-ride requests and service appointment booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize motorcycle model, parts, accessories and local dealership searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote available bikes, demo events and eligible accessories with relevant financing restrictions."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Assign sales leads, sync inventory, track service bookings and notify owners of maintenance."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Unit inventory, accessory fitment, service history, sales pipeline and reconditioning workflow."
+      }
+    ]
+  },
+  {
+    "name": "Car rental companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Live availability integration, vehicle class comparison, booking and rental policy pages."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize rental classes, pickup locations and travel destination searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote available rental packages and seasonal rates with transparent terms."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Send booking confirmations, remind staff of vehicle returns and flag turnaround tasks."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Fleet calendar, inspection photos, mileage logs, maintenance and rental agreement integrations."
+      }
+    ]
+  },
+  {
+    "name": "Trucking & logistics",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Freight quote intake, service lanes, shipper portal and shipment status lookup."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize freight modes, lanes and regional logistics capabilities."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote B2B shipping services and qualified shipper inquiries; hiring ads follow platform rules."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route loads to dispatch, send shipment updates and digitize delivery-document collection."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Dispatch board, driver assignments, proof of delivery, maintenance alerts and cost-per-mile dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Moving & storage",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Inventory-based move estimate intake, date requests, storage unit options and booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize local moves, long-distance services, packing and storage searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote moving packages, storage availability and seasonal booking campaigns."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Draft move quotes from inventory, coordinate crews and remind customers of move-day preparation."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Moving inventory app, truck capacity planner, crew hours, storage assignments and damage documentation."
+      }
+    ]
+  },
+  {
+    "name": "Marine & boat services",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Boat service booking, vessel details, maintenance packages and repair gallery."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize marine engine, detailing, dockside repairs and local boating-service searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase boat restoration and promote seasonal service appointments."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route vessel repair requests, track parts and send service progress updates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Vessel maintenance logs, engine hours, work orders, marina schedules and parts inventory."
+      }
+    ]
+  },
+  {
+    "name": "Spas & wellness studios",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Treatment menus, staff profiles, package purchases, membership options and deposit-based booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize treatment, relaxation and local wellness searches without unsupported health claims."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote spa packages, gift cards and eligible appointment offers without sensitive personal targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Fill cancellations from waitlists, send appointment reminders and manage package renewals."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Client booking app, room and therapist calendar, package credits, retail inventory and membership dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Gyms & fitness studios",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Class calendar, trainer profiles, membership comparisons and trial signups."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize class types, training specialties and gym locations."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote introductory passes, class experiences and membership campaigns without body-shaming claims."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Manage class waitlists, membership renewal reminders and approved attendance-based outreach."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Member app, class capacity, access-control integration, training logs and recurring revenue dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Nail salons",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Design gallery, service and add-on selector, technician booking and deposits."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize nail styles, manicure and pedicure services and nearby salon searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase nail art with consent and promote available appointments."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Fill cancellations, send appointment preparation and rebooking reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Technician schedule, service timing, polish stock, loyalty credits and commission records."
+      }
+    ]
+  },
+  {
+    "name": "Tattoo studios",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Artist portfolios by style, consultation intake, reference image upload and deposit requests."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize artist specialties, tattoo styles and studio location information."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase approved artist portfolios and promote consultation availability under platform rules."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route requests to appropriate artists, track design approvals and send aftercare instructions approved by staff."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Consultation pipeline, private reference images, consent records, session calendar and deposit tracking."
+      }
+    ]
+  },
+  {
+    "name": "Personal trainers",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Training program comparison, consultation booking and member resource portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize training specialties, program types and local trainer searches without exaggerated outcomes."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote eligible training programs and educational fitness content."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Schedule sessions, track missed appointments and send approved coaching check-ins."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Client training app with workout logs, progress records, package balances and trainer dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Massage therapists",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Modality and duration options, therapist scheduling, gift cards and booking policies."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize massage modalities, locations and practitioner credentials without medical promises."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote relaxation services and gift packages in accordance with ad policies."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Send appointment reminders, coordinate room availability and track prepaid session balances."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Private intake integration, therapist calendar, package tracking and client booking portal."
+      }
+    ]
+  },
+  {
+    "name": "Dental & medical practices",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Accessible service pages, provider profiles and secure appointment-request integrations."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize specialties, office locations and verified provider credentials."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Run compliant practice-awareness campaigns without targeting sensitive health conditions."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route administrative inquiries and reminders through approved privacy-protective systems."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Integrate existing practice systems, staff workflows and patient portals with applicable safeguards and BAAs."
+      }
+    ]
+  },
+  {
+    "name": "Chiropractors",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Service and provider pages, appointment booking and patient education approved by the practice."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize verified credentials, practice location and offered services without unsupported treatment claims."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote compliant practice awareness and general education, not sensitive health targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Coordinate appointment reminders and administrative intake through approved secure integrations."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Appointment and care-plan tracking tools integrated with existing compliant practice software."
+      }
+    ]
+  },
+  {
+    "name": "Physical therapy clinics",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Treatment-area information, therapist profiles, referral instructions and secure booking integrations."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize specialties, clinic accessibility, location and approved educational resources."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote clinic awareness and approved educational content without sensitive targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route referrals, schedule administrative follow-ups and coordinate appointment reminders securely."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Therapist scheduling, exercise resource delivery and referral tracking integrated with approved clinical systems."
+      }
+    ]
+  },
+  {
+    "name": "Mental health practices",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Accessible clinician profiles, service explanations, availability and confidential booking integrations."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize offered specialties, professional credentials and service-area information."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Use compliant practice-awareness campaigns without sensitive personal or condition-based targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route administrative requests securely, manage waitlists and send consent-based appointment reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Privacy-first provider scheduling and client resource portal integrated with appropriate clinical systems; no automated diagnosis."
+      }
+    ]
+  },
+  {
+    "name": "Veterinary clinics",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Species and service pages, appointment requests, prescription request routing and pet owner resources."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize local veterinary services, urgent-care hours and offered specialties."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote preventive-care education and clinic services with approved claims."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Send vaccination reminders, route refill requests for review and coordinate appointment queues."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Pet profiles, service due dates, boarding records and approved practice-management integrations."
+      }
+    ]
+  },
+  {
+    "name": "Pet grooming & boarding",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Pet-specific package booking, boarding availability and vaccination policy information."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize grooming breeds and services, boarding amenities and local pet care searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase grooming transformations with owner permission and promote available boarding dates."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Collect booking requirements, remind owners about vaccinations and send pickup alerts."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Pet profile and care instructions, kennel calendar, grooming queue and staff task dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Law firms",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Practice-area pages, secure consultation intake and client portal integrations."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize jurisdiction, practice specialties and verified attorney credentials; follow professional advertising rules."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote approved legal education and consultation campaigns without outcome guarantees."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route prospective matters, flag conflicts for human review and coordinate document requests securely."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Matter task lists, deadlines, time entries, secure file sharing and existing practice-management integrations."
+      }
+    ]
+  },
+  {
+    "name": "Accounting & bookkeeping",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Service packages, onboarding forms, secure document collection and client portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize bookkeeping, payroll and industry-specific accounting service searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote business accounting consultations and tax-season education with approved claims."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Track missing client documents, route reconciliation tasks and send deadline reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Client document checklist, monthly close dashboard, time tracking and accounting-system integrations."
+      }
+    ]
+  },
+  {
+    "name": "Insurance agencies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Coverage explanations, quote request routing and secure customer service portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize policy types, agency locations and licensed service areas."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote approved coverage education and quote campaigns under applicable insurance and platform rules."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Track renewals, route quote requests and flag incomplete policy records for licensed staff."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Policy renewal dashboard, carrier integrations, client document workflows and agent task management."
+      }
+    ]
+  },
+  {
+    "name": "Property management",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Rental listings, showing requests, resident maintenance portal and owner service pages."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize property and neighborhood listings plus owner-facing management service searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote rental listings using housing-category restrictions and market management services to owners."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route maintenance requests, track vendor completion and send lease-renewal reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Resident and owner portals, inspection photos, work orders, lease records and rent-system integrations."
+      }
+    ]
+  },
+  {
+    "name": "Mortgage brokers",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Loan education, scenario calculators with assumptions and secure consultation intake."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize local mortgage services, loan-type explainers and verified licensing details."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Use approved credit-category campaigns with required disclosures and restricted targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route inquiries to licensed staff, track missing documents and send milestone reminders securely."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Borrower checklist, loan pipeline, document status and integrations with approved loan origination systems."
+      }
+    ]
+  },
+  {
+    "name": "Consulting firms",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Specialty pages, diagnostic questionnaires, proposal request and client resource portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize industry expertise, problem-specific guides and genuine case studies when available."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote educational content and discovery consultations to relevant professional audiences."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Convert inquiries into discovery tasks, route proposal approvals and track deliverables."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Client engagement dashboard, deliverable approvals, utilization tracking and reporting tools."
+      }
+    ]
+  },
+  {
+    "name": "Architecture & engineering firms",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Project portfolio, sector capabilities, RFQ intake and secure project file portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize design disciplines, project types and verified professional credentials."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase approved project imagery and promote capability-focused professional campaigns."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route RFQs, track revision approvals and alert teams to document deadlines."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Drawing revision register, submittal workflows, project hours and client review dashboards."
+      }
+    ]
+  },
+  {
+    "name": "Staffing agencies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Searchable jobs, candidate application portal and employer staffing requests."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize role and location pages with accurate job postings and applicable structured data."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Recruit through compliant employment-category campaigns without discriminatory targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route applications, schedule interviews and send status updates with human hiring oversight."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Applicant tracking, shift assignments, credential expiry, timesheets and employer reporting."
+      }
+    ]
+  },
+  {
+    "name": "Security companies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Service coverage pages, site survey requests, proposal intake and client access portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize guard services, monitoring offerings and service areas with verified credentials."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote approved security service capabilities without fear-based or misleading claims."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Assign approved patrol schedules, escalate incident reports to staff and track contract renewals."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Guard shift scheduling, checkpoint logs, incident reporting and client dashboards with access controls."
+      }
+    ]
+  },
+  {
+    "name": "Commercial service providers",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Industry capability pages, multi-site service requests and contract proposal intake."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize commercial specialties, facility types and regional coverage."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote capability case studies and B2B service inquiry campaigns."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route work orders by location, monitor service commitments and track contract renewals."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Multi-site service dashboard, inspections, subcontractor records, recurring tasks and performance reporting."
+      }
+    ]
+  },
+  {
+    "name": "Photography & videography",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Portfolio collections, package comparison, availability inquiries and private client galleries."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize shoot types, venues, locations and image metadata."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase authorized creative work and promote seasonal sessions or event availability."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Track shot-list approvals, deliver gallery notices and send booking balance reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Client gallery delivery, proof selection, editing queue, contracts and production calendar."
+      }
+    ]
+  },
+  {
+    "name": "Tutoring & training businesses",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Subject and course pages, tutor profiles, enrollment options and lesson booking."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize subject-specific instruction, course formats and local learning searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote approved programs and enrollment campaigns using age-appropriate targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Match scheduling requests to available tutors, remind learners of sessions and track renewals."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Learning portal, attendance, assignments, progress reports and tutor scheduling with appropriate privacy protections."
+      }
+    ]
+  },
+  {
+    "name": "Daycare centers",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Program pages, parent tour requests, enrollment waitlist and clear policies."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize childcare program types, hours, location and verified credentials."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote facility tours and enrollment information without sensitive targeting."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route waitlist inquiries, remind staff about enrollment documents and send approved parent updates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Authorized pickup check-in, attendance, staff ratio alerts, tuition integrations and secure parent messaging."
+      }
+    ]
+  },
+  {
+    "name": "Dance & music schools",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Class and lesson schedules, instructor profiles, enrollment and recital information."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize instruments, dance styles, age-appropriate programs and studio locations."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote trial lessons, performances and seasonal registrations."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Coordinate class rosters, lesson reminders and recital preparation tasks."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Student attendance, tuition, rehearsal calendar, practice resources and costume or instrument inventory."
+      }
+    ]
+  },
+  {
+    "name": "Event planners",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Event-type galleries, package inquiry, budget intake and vendor information portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize wedding, corporate and celebration planning specialties and service areas."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase approved event setups and promote planning consultations."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Track client approvals, send vendor deadline reminders and coordinate timeline updates."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Event workspace with budget, guest counts, seating, vendor contracts and run-of-show checklist."
+      }
+    ]
+  },
+  {
+    "name": "DJs & entertainment",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Artist or service profiles, event package selector, availability request and audio sample embeds."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize event types, entertainment styles and local booking searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote authorized performance clips and available event dates."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Capture song preferences, route contract approvals and send setup reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Booking calendar, equipment checklist, playlist request portal and performance balance tracker."
+      }
+    ]
+  },
+  {
+    "name": "Marketing agencies",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Service pages, lead qualification intake, reporting portal and proposal request."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize agency specialties, industry-focused expertise and verified results where available."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Test service positioning and lead campaigns with transparent measurement."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route campaign approvals, automate reporting drafts and flag unusual performance changes."
+      },
+      {
+        "title": "Custom app development",
+        "description": "White-label client dashboard, content calendar, creative approvals and campaign data integrations."
+      }
+    ]
+  },
+  {
+    "name": "Content creators",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Media kit, content library, merchandise storefront and sponsorship inquiry portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize topic clusters, content archives, creator profiles and searchable resource pages."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote original content, merchandise and approved sponsor campaigns."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route partnership requests, track deliverables and send publication deadline reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Sponsor CRM, production calendar, asset approvals, link tracking and revenue dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Print & sign shops",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Interactive quote requests with sizes, materials, artwork uploads and proof review."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize signage types, printing products, vehicle wraps and local commercial searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Showcase completed graphics, signage and print samples with customer permission."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route artwork proofs, track approved changes and notify customers when orders are ready."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Production queue, material yield estimates, job tickets, machine scheduling and order costing."
+      }
+    ]
+  },
+  {
+    "name": "Nonprofits & community organizations",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Mission and program pages, accessible donation flow, event registration and volunteer portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize community resources, program eligibility information and local event searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote approved fundraising, volunteer recruitment and public events under applicable platform rules."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Coordinate volunteer shifts, donation acknowledgments and program registration reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Donor and volunteer management, attendance, grant reporting and role-based program dashboards."
+      }
+    ]
+  },
+  {
+    "name": "Startups",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Product launch site, interactive demo, waitlist and onboarding journey."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize the actual problem, use cases and product category as the offering evolves."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Test messaging and launch acquisition with measured experiments and approved claims."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route feedback, automate approved onboarding tasks and summarize product usage for review."
+      },
+      {
+        "title": "Custom app development",
+        "description": "MVP development, customer dashboard, secure accounts, payments and analytics integrations as needed."
+      }
+    ]
+  },
+  {
+    "name": "Independent professionals",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Service and expertise pages, package inquiries, appointment scheduling and client resources."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize specific professional specialties and location or remote-service searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote expertise, educational content and qualified consultation inquiries."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Organize requests, proposal follow-ups and deliverable reminders."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Client workspace, project tracking, time logs, invoice integrations and resource delivery."
+      }
+    ]
+  },
+  {
+    "name": "Manufacturers",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Capability pages, technical catalog, drawing upload for RFQs and dealer portal."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize processes, materials, tolerances where verified and industry application searches."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote manufacturing capabilities and approved B2B product demonstrations."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route RFQs, flag production bottlenecks and draft order status updates for staff."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Bill-of-materials tracking, work orders, quality checks, lot traceability and inventory or ERP integrations."
+      }
+    ]
+  },
+  {
+    "name": "Wholesale suppliers",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Account-based catalog with quantity tiers, reorder tools and secure bulk order requests."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize wholesale product categories, specifications, distribution areas and buyer resources."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Promote eligible product lines and wholesale account opportunities to business customers."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route bulk quotes, flag backorders and automate approved replenishment notices."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Buyer portal, purchase orders, warehouse stock, pick lists and supplier performance dashboard."
+      }
+    ]
+  },
+  {
+    "name": "Franchises",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Brand-consistent multi-location pages, local booking, store finder and franchise inquiries."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Optimize individual location listings and service pages while avoiding duplicate content."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Coordinate brand-approved location campaigns with appropriate category restrictions."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Route leads to branches, distribute approved promotions and track local response times."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Multi-location management with permissions, operational checklists, sales reporting and franchise resource portal."
+      }
+    ]
+  },
+  {
+    "name": "Other local businesses",
+    "services": [
+      {
+        "title": "Custom websites",
+        "description": "Custom storefront or service site, booking, quotes and customer self-service tailored to your operations."
+      },
+      {
+        "title": "SEO & Google visibility",
+        "description": "Build search visibility around your actual services, products, locations and customer questions."
+      },
+      {
+        "title": "Facebook & Instagram ads",
+        "description": "Develop measurable, eligible campaigns around your audience and business objectives."
+      },
+      {
+        "title": "AI & business automation",
+        "description": "Connect existing tools, organize incoming requests and automate repetitive approved tasks."
+      },
+      {
+        "title": "Custom app development",
+        "description": "Build custom mobile apps, customer portals, dashboards or internal software around your biggest workflow bottleneck."
+      }
+    ]
+  }
+]
