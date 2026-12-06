@@ -67,7 +67,7 @@ export default function Services() {
               <div>
                 <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-3 text-accent">{s.icon}</div>
                 <h2 className="font-bold text-[18px] text-dark mb-2">{s.title}</h2>
-                <Link href={s.href} className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent hover:text-accent2 transition-colors">
+                <Link href={s.href} className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-semibold text-accent hover:text-accent2 transition-colors">
                   View Details →
                 </Link>
               </div>

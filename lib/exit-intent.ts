@@ -124,6 +124,10 @@ export function createExitIntentDetector({ onTrigger, enabled = true }: ExitInte
   let scrollChecked = false;
 
   const isMobile = window.innerWidth < 768 || 'ontouchstart' in window;
+  // No pop-up on phones: a full-screen interruption mid-scroll is annoying,
+  // and Google treats intrusive mobile pop-ups as a ranking negative. Phone
+  // visitors already have the sticky Call / Free Quote bar.
+  if (isMobile) return () => {};
 
   const fire = () => {
     if (triggered) return;

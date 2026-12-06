@@ -48,7 +48,7 @@ export default function WebDesignForContractors() {
       <section className="relative py-28 overflow-hidden">
         <HeroBackdrop />
         <div className="container-site relative z-10">
-          <Link href="/services/web-design" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">← Web Design</Link>
+          <Link href="/services/web-design" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">← Web Design</Link>
           <p className="hero-eyebrow">Industry Vertical — Contractors</p>
           <h1 className="text-[clamp(40px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
             Websites Built for<br /><span className="text-gradient-accent">Contractors.</span>
@@ -99,7 +99,7 @@ export default function WebDesignForContractors() {
           <h2 className="text-[28px] font-bold text-white mb-3" style={{ fontFamily: 'var(--font-bebas)' }}>Ready to Book More Jobs?</h2>
           <p className="text-white text-[15px] mb-8 max-w-md mx-auto">Free strategy call. We&apos;ll show you what&apos;s possible for your contracting business.</p>
           <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-accent font-bold text-[14px] px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors">Book a Free Strategy Call →</Link>
-          <a href="tel:+13863164008" className="inline-flex items-center gap-2 text-white hover:text-white text-[14px] font-semibold ml-4 transition-colors">or call (386) 316-4008</a>
+          <a href="tel:+13863164008" className="min-h-[44px] inline-flex items-center gap-2 text-white hover:text-white text-[14px] font-semibold ml-4 transition-colors">or call (386) 316-4008</a>
         </div>
       </section>
     </main>

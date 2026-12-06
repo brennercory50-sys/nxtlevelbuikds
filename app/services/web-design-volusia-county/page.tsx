@@ -62,10 +62,14 @@ const cityPages = [
   { label: 'DeLand', sub: '32720, 32724 · West Volusia', href: '/services/web-design-deland' },
   { label: 'Deltona', sub: '32725, 32738 · Southwest Volusia', href: '/services/web-design-deltona' },
   { label: 'Edgewater', sub: '32132, 32141', href: '/services/web-design-edgewater' },
+  { label: 'DeBary', sub: '32713', href: '/services/web-design-debary' },
+  { label: 'Orange City', sub: '32763', href: '/services/web-design-orange-city' },
+  { label: 'South Daytona', sub: '32119', href: '/services/web-design-south-daytona' },
+  { label: 'Holly Hill', sub: '32117', href: '/services/web-design-holly-hill' },
 ];
 
 const alsoServed = [
-  'South Daytona', 'Holly Hill', 'Daytona Beach Shores', 'DeBary', 'Orange City',
+  'Daytona Beach Shores', 'Lake Helen', 'Oak Hill', 'Ponce Inlet', 'Pierson',
 ];
 
 const relatedSlugs = [
@@ -250,7 +254,7 @@ export default function WebDesignVolusiaCounty() {
             <div className="bg-white rounded-2xl border border-[#e5e7eb] p-7">
               <h3 className="font-bold text-[16px] text-dark mb-3">My city isn&apos;t listed with its own page — can you still help?</h3>
               <p className="text-muted text-[14px] leading-relaxed">
-                Yes. South Daytona, Holly Hill, Daytona Beach Shores, DeBary, and Orange City are all part of our active service area even though they don&apos;t have a dedicated landing page yet. We build local SEO targeting into every site regardless — including hyper-local areas like the Beville Road corridor and Golf View in South Daytona.
+                Yes. Daytona Beach Shores, Ponce Inlet, Lake Helen, Oak Hill and Pierson are all part of our active service area even though they don&apos;t have a dedicated landing page yet. We build local SEO targeting into every site regardless.
               </p>
             </div>
           </div>

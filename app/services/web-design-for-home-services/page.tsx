@@ -63,7 +63,7 @@ export default function WebDesignForHomeServices() {
       <section className="relative py-28 overflow-hidden">
         <HeroBackdrop />
         <div className="container-site relative z-10">
-          <Link href="/services/web-design" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">← Web Design</Link>
+          <Link href="/services/web-design" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">← Web Design</Link>
           <p className="hero-eyebrow">Industry Vertical — Home Services</p>
           <h1 className="text-[clamp(40px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
             Websites Built for<br /><span className="text-gradient-accent">Home Service Businesses.</span>

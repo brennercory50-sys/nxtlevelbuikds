@@ -6,6 +6,8 @@ import { CaseStudyCard } from '@/components/case-studies';
 import { projects } from '@/app/work/projects';
 import IntroLoader from '@/components/IntroLoader';
 import HeroVideo from '@/components/HeroVideo';
+import Reviews from '@/components/Reviews';
+import { cityLinks } from '@/lib/cities';
 
 export const metadata: Metadata = {
   title: { absolute: 'NXT Level Builds | Web Design & SEO in Daytona Beach, FL' },
@@ -240,7 +242,50 @@ export default function Home() {
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/work" className="text-[14px] font-semibold text-accent hover:underline">See all work →</Link>
+            <Link href="/work" className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-accent hover:underline">See all work →</Link>
+          </div>
+        </div>
+      </section>
+
+
+      {/* HOW IT WORKS */}
+      <section className="bg-white py-16 md:py-20 border-b border-[#e5e7eb]">
+        <div className="container-site">
+          <p className="eyebrow text-center">How It Works</p>
+          <h2 className="section-title text-[clamp(26px,3.5vw,40px)] text-center mb-10">
+            From First Call <span className="text-accent">to Launch.</span>
+          </h2>
+          <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              { n: '01', title: 'Free 30-minute call', desc: 'Tell me about your business. I look at your current site and local competition and tell you honestly what would help.' },
+              { n: '02', title: 'Clear plan and price', desc: 'You get a written plan and a fixed price before any work starts. Simple sites start at $599 plus $150 a month.' },
+              { n: '03', title: 'Build, launch, support', desc: 'I build it, you review it, and it goes live. After launch I handle hosting, updates and fixes.' },
+            ].map(s => (
+              <li key={s.n} className="bg-[#f8f9fc] border border-[#e5e7eb] rounded-2xl p-7">
+                <div aria-hidden="true" data-step={s.n} className="step-numeral" />
+                <h3 className="font-bold text-[16px] text-dark mb-2">{s.title}</h3>
+                <p className="text-[14px] text-muted leading-relaxed">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <Reviews />
+
+      {/* AREAS SERVED */}
+      <section className="bg-[#f8f9fc] py-14 border-b border-[#e5e7eb]">
+        <div className="container-site">
+          <p className="eyebrow text-center">Areas I Serve</p>
+          <h2 className="section-title text-[clamp(22px,3vw,32px)] text-center mb-8">
+            Daytona Beach <span className="text-accent">&amp; All of Volusia County.</span>
+          </h2>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {[{ label: 'Daytona Beach', href: '/services/web-design' }, ...cityLinks].map(c => (
+              <Link key={c.href} href={c.href} className="inline-flex items-center min-h-[44px] bg-white border border-[#e5e7eb] hover:border-accent/40 hover:text-accent rounded-full px-4 text-[13px] font-semibold text-dark transition-colors">
+                {c.label}
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -263,6 +308,18 @@ export default function Home() {
                 <span className="text-[14px] font-bold tracking-wide">{t.name}</span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="bg-accent py-16">
+        <div className="container-site text-center">
+          <h2 className="text-[clamp(28px,4vw,40px)] font-normal text-white mb-3" style={{ fontFamily: 'var(--font-bebas)' }}>Ready to Get the Phone Ringing?</h2>
+          <p className="text-white text-[15px] mb-8 max-w-md mx-auto">Free 30-minute call, no commitment. You&apos;ll get an honest answer about what&apos;s worth building.</p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+            <Link href="/contact" className="inline-flex items-center justify-center min-h-[48px] bg-white text-accent font-bold text-[14px] px-8 rounded-lg hover:bg-blue-50 transition-colors">Get a Free Quote →</Link>
+            <a href="tel:+13863164008" className="inline-flex items-center justify-center min-h-[48px] border border-white/60 text-white font-bold text-[14px] px-8 rounded-lg hover:bg-white/10 transition-colors">Call (386) 316-4008</a>
           </div>
         </div>
       </section>

@@ -45,7 +45,7 @@ export default function WebDesign() {
         <HeroBackdrop />
         <div className="container-site relative z-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-x-14 items-center">
           <div>
-          <Link href="/services" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
+          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
             ← All Services
           </Link>
           <p className="hero-eyebrow">Web Design & Development</p>
@@ -134,6 +134,10 @@ export default function WebDesign() {
               { label: 'DeLand', href: '/services/web-design-deland', sub: 'West Volusia' },
               { label: 'Deltona', href: '/services/web-design-deltona', sub: 'Southwest Volusia' },
               { label: 'Edgewater', href: '/services/web-design-edgewater', sub: 'Southeast Volusia' },
+              { label: 'DeBary', href: '/services/web-design-debary', sub: 'West Volusia' },
+              { label: 'Orange City', href: '/services/web-design-orange-city', sub: 'West Volusia' },
+              { label: 'South Daytona', href: '/services/web-design-south-daytona', sub: 'Volusia County' },
+              { label: 'Holly Hill', href: '/services/web-design-holly-hill', sub: 'Volusia County' },
               { label: 'Palm Coast', href: '/services/web-design-palm-coast', sub: 'Flagler County' },
             ].map(city => (
               <Link key={city.href} href={city.href}

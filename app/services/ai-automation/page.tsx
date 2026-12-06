@@ -43,7 +43,7 @@ export default function AIAutomation() {
       <section className="relative py-28 overflow-hidden">
         <HeroBackdrop />
         <div className="container-site relative z-10">
-          <Link href="/services" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
+          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
             ← All Services
           </Link>
           <p className="hero-eyebrow">AI Automation</p>
