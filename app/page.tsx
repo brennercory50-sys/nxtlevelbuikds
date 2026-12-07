@@ -77,13 +77,10 @@ export default function Home() {
             </span>
           </h1>
 
-          <p className="text-[16px] md:text-[17px] text-white/75 leading-relaxed max-w-xl mb-3">
+          <p className="text-[16px] md:text-[17px] text-white/75 leading-relaxed max-w-xl mb-7">
             Custom websites, local SEO and automation for Daytona Beach and Volusia County businesses. Built by one local guy, live in about a week.
           </p>
 
-          <p className="text-[13px] md:text-[14px] text-white/50 mb-7 max-w-xl">
-            Simple sites from <span className="text-white font-semibold">$599</span> with <span className="text-white font-semibold">$150/mo</span> — custom builds quoted individually
-          </p>
 
           {/* CTAs — phone is a first-class action, not a footnote */}
           <div className="flex flex-col sm:flex-row gap-3 sm:flex-wrap sm:items-center">
@@ -127,9 +124,9 @@ export default function Home() {
               {[
                 { icon: (
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
                   </svg>
-                ), number:'$599', label:'Sites From' },
+                ), number:'3 Yrs', label:'Building Sites' },
                 { icon: (
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
@@ -257,7 +254,7 @@ export default function Home() {
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               { n: '01', title: 'Free 30-minute call', desc: 'Tell me about your business. I look at your current site and local competition and tell you honestly what would help.' },
-              { n: '02', title: 'Clear plan and price', desc: 'You get a written plan and a fixed price before any work starts. Simple sites start at $599 plus $150 a month.' },
+              { n: '02', title: 'Clear plan and price', desc: 'You get a written plan and a fixed price before any work starts, so there are no surprise invoices.' },
               { n: '03', title: 'Build, launch, support', desc: 'I build it, you review it, and it goes live. After launch I handle hosting, updates and fixes.' },
             ].map(s => (
               <li key={s.n} className="bg-[#f8f9fc] border border-[#e5e7eb] rounded-2xl p-7">
