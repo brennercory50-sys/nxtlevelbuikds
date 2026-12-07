@@ -7,7 +7,7 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How much does a website cost?', acceptedAnswer: { '@type': 'Answer', text: "Websites start at just $599 with a $150/mo growth plan — or you can pay upfront for a one-time build. Every project is custom, so we'll quote you based on exactly what you need." } },
+    { '@type': 'Question', name: 'How much does a website cost?', acceptedAnswer: { '@type': 'Answer', text: "Every project is custom, so you get a fixed quote after a free call, based on exactly what you need. You can pay upfront for a one-time build or spread it out with a monthly growth plan that covers hosting, updates and support." } },
     { '@type': 'Question', name: 'Do you charge monthly fees?', acceptedAnswer: { '@type': 'Answer', text: 'No — unless you want ongoing services like SEO management, Google Ads management, or monthly support. Every project is priced as a one-time build. You pay once, you own it forever.' } },
     { '@type': 'Question', name: 'Do you offer payment plans?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. We offer a 50/50 split (half upfront, half at launch), a 3-payment plan spread over 3 months, or a monthly retainer for ongoing work. All plans are 0% interest with no credit check required.' } },
     { '@type': 'Question', name: 'What is included in the price?', acceptedAnswer: { '@type': 'Answer', text: 'Every package includes design mockups, custom development, mobile-first build, contact form setup, basic on-page SEO, and 30 days of post-launch support. Higher tiers include more pages, Google Ads setup, Google Business Profile optimization, and extended support.' } },
@@ -30,7 +30,7 @@ const categories = [
   {
     title: 'Pricing & Packages',
     items: [
-      { q: 'How much does a website cost?', a: <>Websites start at just <strong>$599</strong> with a <strong>$150/mo</strong> growth plan — or you can pay upfront for a one-time build. Every project is custom, so we&apos;ll quote you based on exactly what you need. <Link href="/contact" className="text-accent hover:underline">Get a custom quote →</Link></> },
+      { q: 'How much does a website cost?', a: <>Every project is custom, so you get a fixed quote after a free call, based on exactly what you need. You can pay upfront for a one-time build or spread it out with a monthly growth plan that covers hosting, updates and support. <Link href="/contact" className="text-accent hover:underline">Get a custom quote →</Link></> },
       { q: 'Do you charge monthly fees?', a: "No — unless you want ongoing services like SEO management, Google Ads management, or monthly support. Every project is priced as a one-time build. You pay once, you own it forever." },
       { q: 'Do you offer payment plans?', a: 'Yes. We offer a 50/50 split (half upfront, half at launch), a 3-payment plan spread over 3 months, or a monthly retainer for ongoing work. All plans are 0% interest with no credit check required.' },
       { q: 'What is included in the price?', a: 'Every package includes design mockups, custom development, mobile-first build, contact form setup, basic on-page SEO, and 30 days of post-launch support. Higher tiers include more pages, Google Ads setup, Google Business Profile optimization, and extended support.' },

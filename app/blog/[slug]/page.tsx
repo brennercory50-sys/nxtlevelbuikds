@@ -63,7 +63,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <HeroBackdrop />
         <div className="relative z-10 container-site max-w-3xl">
           <Breadcrumb crumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: post.title, href: `/blog/${post.slug}` }]} />
-          <Link href="/blog" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
+          <Link href="/blog" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
             ← Back to Blog
           </Link>
           <span className="inline-block text-[10px] font-bold tracking-widest uppercase bg-accent/20 text-[#8ec5ff] px-3 py-1 rounded-full mb-4">{post.cat}</span>

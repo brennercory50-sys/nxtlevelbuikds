@@ -61,7 +61,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
             value={form.name}
             onChange={e => { setForm(f => ({ ...f, name: e.target.value })); setErrors(p => ({ ...p, name: undefined })); }}
             placeholder="Your name *"
-            className="w-full bg-[#1a1d24] text-white text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
+            className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
           />
           {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
         </div>
@@ -70,7 +70,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
             value={form.company}
             onChange={e => setForm(f => ({ ...f, company: e.target.value }))}
             placeholder="Company name"
-            className="w-full bg-[#1a1d24] text-white text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
+            className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
           />
         </div>
       </div>
@@ -82,7 +82,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
             value={form.email}
             onChange={e => { setForm(f => ({ ...f, email: e.target.value })); setErrors(p => ({ ...p, email: undefined })); }}
             placeholder="Email *"
-            className="w-full bg-[#1a1d24] text-white text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
+            className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
           />
           {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
         </div>
@@ -91,7 +91,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
             value={form.phone}
             onChange={e => { setForm(f => ({ ...f, phone: e.target.value })); setErrors(p => ({ ...p, phone: undefined })); }}
             placeholder="Phone *"
-            className="w-full bg-[#1a1d24] text-white text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
+            className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
           />
           {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone}</p>}
         </div>
@@ -102,7 +102,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
           value={form.website}
           onChange={e => setForm(f => ({ ...f, website: e.target.value }))}
           placeholder="Website URL (optional)"
-          className="w-full bg-[#1a1d24] text-white text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
+          className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
         />
       </div>
 
@@ -111,7 +111,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
           <select
             value={form.budget || ''}
             onChange={e => { setForm(f => ({ ...f, budget: Number(e.target.value) })); setErrors(p => ({ ...p, budget: undefined })); }}
-            className="w-full bg-[#1a1d24] text-white text-sm rounded-lg px-3 py-2.5 border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors appearance-none"
+            className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors appearance-none"
           >
             <option value="" disabled>Budget *</option>
             <option value="500">Under $500/mo</option>
@@ -127,7 +127,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
           <select
             value={form.businessType}
             onChange={e => { setForm(f => ({ ...f, businessType: e.target.value })); setErrors(p => ({ ...p, businessType: undefined })); }}
-            className="w-full bg-[#1a1d24] text-white text-sm rounded-lg px-3 py-2.5 border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors appearance-none"
+            className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors appearance-none"
           >
             <option value="" disabled>Type *</option>
             {BUSINESS_TYPES.map(t => <option key={t} value={t}>{t}</option>)}

@@ -228,7 +228,7 @@ export default function ChatWidget() {
           {/* Desktop backdrop */}
           <div className="hidden sm:block fixed inset-0 z-40 bg-black/20" onClick={handleClose} />
           {/* Panel */}
-          <div className="fixed bottom-6 right-6 z-50 w-[380px] h-[620px] max-h-[calc(100vh-120px)] sm:block max-sm:fixed max-sm:inset-0 max-sm:w-full max-sm:h-full max-sm:bottom-0 max-sm:right-0 max-sm:rounded-none">
+          <div className="fixed bottom-6 right-6 z-[70] w-[380px] h-[620px] max-h-[calc(100vh-120px)] max-sm:inset-0 max-sm:w-full max-sm:h-[100dvh] max-sm:max-h-none max-sm:rounded-none">
             <ChatPanel
               messages={messages}
               onSend={sendMessage}

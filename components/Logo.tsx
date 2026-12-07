@@ -20,7 +20,9 @@ export default function Logo({ size = 'md' }: LogoProps) {
       alt="NXT Level Builds"
       width={width}
       height={height}
-      className="object-contain"
+      // The PNG has a black background; lighten blends it into the dark header
+      // and footer instead of showing a black box.
+      className="object-contain mix-blend-lighten"
     />
   );
 }

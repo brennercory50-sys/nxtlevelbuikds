@@ -39,8 +39,10 @@ export default function ChatPanel({
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, showLeadForm]);
 
+  // Focus the message box on desktop only. On phones, focusing on open pops the
+  // keyboard over the conversation before the visitor has read anything.
   useEffect(() => {
-    inputRef.current?.focus();
+    if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
   }, []);
 
   function handleSend(e?: React.FormEvent) {
@@ -55,7 +57,7 @@ export default function ChatPanel({
   const showWelcome = !hasMessages && !showLeadForm;
 
   return (
-    <div className="flex flex-col h-full bg-[#0d0f14] rounded-2xl overflow-hidden border border-[#1a1d24] shadow-2xl">
+    <div className="flex flex-col h-full bg-[#0d0f14] rounded-2xl max-sm:rounded-none overflow-hidden border border-[#1a1d24] shadow-2xl">
 
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 bg-[#0d0f14] border-b border-[#1a1d24] shrink-0">
@@ -183,7 +185,7 @@ export default function ChatPanel({
           value={input}
           onChange={e => setInput(e.target.value)}
           placeholder="Type your message..."
-          className="flex-1 bg-[#1a1d24] text-white text-sm rounded-xl px-4 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
+          className="flex-1 min-w-0 bg-[#1a1d24] text-white text-base sm:text-sm rounded-xl px-4 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
         />
         <button
           type="submit"

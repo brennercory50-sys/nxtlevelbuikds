@@ -78,7 +78,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </div>
         <div className="container-site relative z-10">
           <Breadcrumb crumbs={[{ name: 'Home', href: '/' }, { name: 'Our Work', href: '/work' }, { name: project.title, href: `/work/${project.slug}` }]} />
-          <Link href="/work" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
+          <Link href="/work" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
             ← All Projects
           </Link>
           <div className="flex items-center gap-3 mb-4">
@@ -95,7 +95,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             <span className="text-white/50 text-[13px]">{project.location} · {project.industry}</span>
           </div>
           {project.url && (
-            <a href={project.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 -mt-6 mb-10 text-[13px] font-semibold text-white/80 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors">
+            <a href={project.url} target="_blank" rel="noopener" className="min-h-[44px] inline-flex items-center gap-1.5 -mt-6 mb-10 text-[13px] font-semibold text-white/80 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors">
               Visit the live site ↗
             </a>
           )}
