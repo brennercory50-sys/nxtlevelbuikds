@@ -22,6 +22,58 @@
         "title": "Custom app development",
         "description": "Serialized inventory, barcode scanning, shelf locations, margin reports and integrations with approved pawn/POS systems."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Loan & Layaway Reminder System",
+        "description": "Automated, approved reminders for loan due dates, extensions and layaway payments.",
+        "kind": "automation",
+        "steps": [
+          "Record the loan or layaway",
+          "Send approved reminders on schedule",
+          "Staff sees what is due today"
+        ]
+      },
+      {
+        "title": "Online Sell or Pawn Quote Form",
+        "description": "Customers send photos and item details to get a quote before visiting.",
+        "kind": "web",
+        "steps": [
+          "Customer uploads item photos",
+          "Staff reviews and replies with a range",
+          "Visit is booked to finalize"
+        ]
+      },
+      {
+        "title": "Aging Inventory Dashboard",
+        "description": "See which items have sat too long and plan markdowns or promotions.",
+        "kind": "software",
+        "steps": [
+          "Sync inventory and intake dates",
+          "Flag slow-moving items",
+          "Plan price changes or listings"
+        ]
+      },
+      {
+        "title": "Online Marketplace Listings",
+        "description": "Push eligible inventory to your website and online marketplaces from one place.",
+        "kind": "software",
+        "steps": [
+          "Photograph and price the item",
+          "Publish to selected channels",
+          "Remove everywhere when sold"
+        ]
+      },
+      {
+        "title": "Firearm & Serial Compliance Log",
+        "description": "Keep serial numbers, holds and required reporting records organized for staff review.",
+        "kind": "software",
+        "steps": [
+          "Record serials at intake",
+          "Track hold periods",
+          "Export records for required reporting"
+        ]
+      }
     ]
   },
   {
@@ -46,6 +98,58 @@
       {
         "title": "Custom app development",
         "description": "Branded ordering and rewards app, kitchen order dashboard, ingredient costing and shift management."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Beer, Keg & Liquor Inventory Tracker",
+        "description": "Count kegs, bottles and cans by phone, track usage per shift and build reorder lists for distributors.",
+        "kind": "app",
+        "steps": [
+          "Scan or tap counts at close",
+          "Compare usage to sales",
+          "Send the reorder list to distributors"
+        ]
+      },
+      {
+        "title": "Online Reservations & Waitlist",
+        "description": "Guests book tables or join a virtual waitlist and get a text when their table is ready.",
+        "kind": "web",
+        "steps": [
+          "Guest books or joins the waitlist",
+          "Host manages tables on a tablet",
+          "Guest gets a ready text"
+        ]
+      },
+      {
+        "title": "Happy Hour & Event Promotions",
+        "description": "Promote happy hours, game nights and live music to nearby customers on Facebook and Instagram.",
+        "kind": "ads",
+        "steps": [
+          "Pick the event or special",
+          "Target the local area",
+          "Track clicks, calls and directions"
+        ]
+      },
+      {
+        "title": "Online Ordering & Pickup",
+        "description": "Commission-free ordering on your own website with pickup times and text updates.",
+        "kind": "web",
+        "steps": [
+          "Guest orders and pays online",
+          "Kitchen gets the ticket",
+          "Pickup text when ready"
+        ]
+      },
+      {
+        "title": "Staff Scheduling & Shift Swaps",
+        "description": "Build schedules, approve shift swaps and send shift reminders from one app.",
+        "kind": "app",
+        "steps": [
+          "Manager builds the week",
+          "Staff request swaps",
+          "Approved changes notify everyone"
+        ]
       }
     ]
   },
@@ -72,6 +176,58 @@
         "title": "Custom app development",
         "description": "Field-to-office platform for measurements, daily logs, crew time, materials, change orders and job profitability."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Job Photo & Daily Log App",
+        "description": "Crews post photos, notes and materials used for each job in one place.",
+        "kind": "app",
+        "steps": [
+          "Crew opens today's job",
+          "Adds photos, notes and materials",
+          "Office and client see progress"
+        ]
+      },
+      {
+        "title": "Bid & Estimate Tracker",
+        "description": "Track every bid from request to signed contract with follow-up reminders.",
+        "kind": "software",
+        "steps": [
+          "Log each bid request",
+          "Set follow-up dates",
+          "See win/loss by job type"
+        ]
+      },
+      {
+        "title": "Subcontractor Scheduling Workflow",
+        "description": "Coordinate subs, inspections and deliveries with automatic schedule notices.",
+        "kind": "automation",
+        "steps": [
+          "Build the job schedule",
+          "Notify subs of their dates",
+          "Update everyone when plans change"
+        ]
+      },
+      {
+        "title": "Change Order Approvals",
+        "description": "Send change orders with photos and pricing for client e-signature.",
+        "kind": "app",
+        "steps": [
+          "Create the change order",
+          "Client reviews and signs",
+          "Budget updates automatically"
+        ]
+      },
+      {
+        "title": "Equipment & Tool Tracker",
+        "description": "Know which equipment is at which job site and when it is due back.",
+        "kind": "app",
+        "steps": [
+          "Scan equipment out to a job",
+          "Track location and returns",
+          "Flag maintenance due"
+        ]
+      }
     ]
   },
   {
@@ -96,6 +252,58 @@
       {
         "title": "Custom app development",
         "description": "Sales pipeline, vehicle reconditioning checklist, lot inventory and deal-stage reporting integrated with existing DMS."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Trade-In Value Request Form",
+        "description": "Shoppers submit VIN, mileage and photos to start a trade-in appraisal online.",
+        "kind": "web",
+        "steps": [
+          "Shopper enters vehicle details",
+          "Appraiser reviews photos",
+          "Appointment is booked"
+        ]
+      },
+      {
+        "title": "Vehicle Inventory Ads",
+        "description": "Promote in-stock vehicles to local shoppers with ads that update as inventory changes.",
+        "kind": "ads",
+        "steps": [
+          "Connect the inventory feed",
+          "Run ads by model and price range",
+          "Pause ads when a car sells"
+        ]
+      },
+      {
+        "title": "Service Reminder & Recall Notices",
+        "description": "Approved reminders for oil changes, recalls and service intervals.",
+        "kind": "automation",
+        "steps": [
+          "Import service history",
+          "Schedule approved reminders",
+          "Customer books online"
+        ]
+      },
+      {
+        "title": "Online Credit Pre-Qualification Form",
+        "description": "Secure form that routes pre-qualification requests to your finance team.",
+        "kind": "web",
+        "steps": [
+          "Shopper submits the request",
+          "Finance team reviews",
+          "Follow-up is scheduled"
+        ]
+      },
+      {
+        "title": "Recon & Lot Readiness Board",
+        "description": "Track each car from trade-in through detail, repair and photos until it is front-line ready.",
+        "kind": "software",
+        "steps": [
+          "Car enters reconditioning",
+          "Each step is checked off",
+          "Car is listed when ready"
+        ]
       }
     ]
   },
@@ -122,6 +330,58 @@
         "title": "Custom app development",
         "description": "Custom grillz configurator, repair intake photos, gemstone/metal inventory, job costing and workshop order tracking."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Custom Design Request & Approval",
+        "description": "Clients upload inspiration, pick metals and approve designs and deposits online.",
+        "kind": "web",
+        "steps": [
+          "Client submits design ideas",
+          "Jeweler sends a mockup and quote",
+          "Client approves and pays deposit"
+        ]
+      },
+      {
+        "title": "Fitting & Order Status Tracker",
+        "description": "Track molds, fittings and production so clients get status updates without calling.",
+        "kind": "software",
+        "steps": [
+          "Log each order stage",
+          "Send approved status updates",
+          "Notify when ready for pickup"
+        ]
+      },
+      {
+        "title": "Showcase Reels & Promotions",
+        "description": "Short video ads showing finished pieces to local and online buyers.",
+        "kind": "ads",
+        "steps": [
+          "Pick finished work to feature",
+          "Target local interest audiences",
+          "Track inquiries from each ad"
+        ]
+      },
+      {
+        "title": "Repair Drop-Off Tracker",
+        "description": "Log repairs with photos at drop-off and text customers when ready.",
+        "kind": "software",
+        "steps": [
+          "Photograph the item at intake",
+          "Track repair status",
+          "Text when ready for pickup"
+        ]
+      },
+      {
+        "title": "Gold & Metal Price Quote Tool",
+        "description": "Show quotes that update with current metal prices for custom pieces.",
+        "kind": "software",
+        "steps": [
+          "Select metal and weight",
+          "Pull current pricing",
+          "Send the quote to the client"
+        ]
+      }
     ]
   },
   {
@@ -146,6 +406,58 @@
       {
         "title": "Custom app development",
         "description": "Agent CRM with showing calendar, deal checklist, document access and referral tracking."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Listing Landing Pages",
+        "description": "A dedicated page per listing with photos, video tour and showing requests.",
+        "kind": "web",
+        "steps": [
+          "Add listing photos and details",
+          "Publish a shareable page",
+          "Capture showing requests"
+        ]
+      },
+      {
+        "title": "Lead Follow-up Drip",
+        "description": "Automatically follow up with buyer and seller leads with approved messages.",
+        "kind": "automation",
+        "steps": [
+          "Lead comes in from any source",
+          "Approved follow-ups go out",
+          "Agent is alerted when a lead replies"
+        ]
+      },
+      {
+        "title": "Home Value Request Tool",
+        "description": "Homeowners request a market analysis, giving you seller leads.",
+        "kind": "web",
+        "steps": [
+          "Owner enters the address",
+          "Agent prepares a market analysis",
+          "Follow-up meeting is booked"
+        ]
+      },
+      {
+        "title": "Showing Feedback Collector",
+        "description": "Automatically ask buyer agents for showing feedback and share it with sellers.",
+        "kind": "automation",
+        "steps": [
+          "Showing is completed",
+          "Feedback request goes out",
+          "Seller gets a summary"
+        ]
+      },
+      {
+        "title": "Transaction Timeline Tracker",
+        "description": "Track contract deadlines, inspections and closing tasks for every deal.",
+        "kind": "software",
+        "steps": [
+          "Enter the contract dates",
+          "Deadlines are tracked",
+          "Reminders go to everyone involved"
+        ]
       }
     ]
   },
@@ -172,6 +484,58 @@
         "title": "Custom app development",
         "description": "Branded booking app, chair schedule, commission reporting, product stock and client preferences."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking With Deposits",
+        "description": "Clients pick a stylist and time and pay a deposit to reduce no-shows.",
+        "kind": "app",
+        "steps": [
+          "Client picks service and stylist",
+          "Deposit secures the slot",
+          "Reminder text before the visit"
+        ]
+      },
+      {
+        "title": "Rebooking & Win-Back Texts",
+        "description": "Approved reminders when it's time for the next cut or color.",
+        "kind": "automation",
+        "steps": [
+          "Track last visit date",
+          "Send an approved rebooking text",
+          "Client books from the link"
+        ]
+      },
+      {
+        "title": "Product Sales & Retail Inventory",
+        "description": "Track hair products sold in the shop and get low-stock alerts.",
+        "kind": "software",
+        "steps": [
+          "Record product sales",
+          "Flag low stock",
+          "Build the reorder list"
+        ]
+      },
+      {
+        "title": "Stylist Commission & Payout Report",
+        "description": "Calculate commissions, booth rent and tips per stylist automatically.",
+        "kind": "software",
+        "steps": [
+          "Sync services and sales",
+          "Apply each stylist's rate",
+          "Review the payout report"
+        ]
+      },
+      {
+        "title": "Before & After Portfolio Pages",
+        "description": "Stylist portfolio pages with photos that help new clients pick the right stylist.",
+        "kind": "web",
+        "steps": [
+          "Stylist uploads approved photos",
+          "Pages show by service",
+          "Clients book from the page"
+        ]
+      }
     ]
   },
   {
@@ -196,6 +560,58 @@
       {
         "title": "Custom app development",
         "description": "Customer shopping app, fulfillment dashboard, returns portal and contribution-margin reporting."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Abandoned Cart Recovery",
+        "description": "Approved email and text reminders for shoppers who leave items in their cart.",
+        "kind": "automation",
+        "steps": [
+          "Detect an abandoned cart",
+          "Send approved reminders",
+          "Track recovered orders"
+        ]
+      },
+      {
+        "title": "Product Launch Campaigns",
+        "description": "Targeted Facebook and Instagram campaigns for new products and restocks.",
+        "kind": "ads",
+        "steps": [
+          "Prepare creative and offer",
+          "Target past buyers and lookalikes",
+          "Measure sales per campaign"
+        ]
+      },
+      {
+        "title": "Order & Returns Dashboard",
+        "description": "One view of orders, shipping status, returns and refunds.",
+        "kind": "software",
+        "steps": [
+          "Sync store orders",
+          "Track shipments and returns",
+          "Spot problem orders early"
+        ]
+      },
+      {
+        "title": "Inventory Sync Across Channels",
+        "description": "Keep stock counts matched across your store, marketplaces and social shops.",
+        "kind": "software",
+        "steps": [
+          "Connect sales channels",
+          "Update counts on every sale",
+          "Alert on low stock"
+        ]
+      },
+      {
+        "title": "Customer Reviews & UGC Collector",
+        "description": "Ask buyers for reviews and photos after delivery with approved messages.",
+        "kind": "automation",
+        "steps": [
+          "Order is delivered",
+          "Approved review request goes out",
+          "Approved reviews appear on site"
+        ]
       }
     ]
   },
@@ -222,6 +638,58 @@
         "title": "Custom app development",
         "description": "POS-integrated stock dashboard, barcode receiving, staff permissions and customer loyalty app."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Buy Online, Pick Up In Store",
+        "description": "Customers reserve items online and pick them up the same day.",
+        "kind": "web",
+        "steps": [
+          "Customer reserves an item",
+          "Staff confirms it is held",
+          "Pickup notification is sent"
+        ]
+      },
+      {
+        "title": "New Arrival Alerts",
+        "description": "Opt-in texts or emails when new styles or restocks arrive.",
+        "kind": "automation",
+        "steps": [
+          "Customer opts in",
+          "Staff tags new arrivals",
+          "Approved alert goes out"
+        ]
+      },
+      {
+        "title": "Inventory & Sales Dashboard",
+        "description": "See best sellers, slow movers and stock by size and color.",
+        "kind": "software",
+        "steps": [
+          "Sync point-of-sale data",
+          "Review best and slow sellers",
+          "Plan reorders and markdowns"
+        ]
+      },
+      {
+        "title": "Personal Shopper Appointments",
+        "description": "Customers book one-on-one styling or shopping appointments.",
+        "kind": "web",
+        "steps": [
+          "Customer books a time",
+          "Staff preps items",
+          "Reminder before the visit"
+        ]
+      },
+      {
+        "title": "Local Inventory on Google",
+        "description": "Show in-store product availability in Google search results.",
+        "kind": "seo",
+        "steps": [
+          "Connect the product feed",
+          "Publish local inventory",
+          "Track store visits"
+        ]
+      }
     ]
   },
   {
@@ -246,6 +714,58 @@
       {
         "title": "Custom app development",
         "description": "Showroom quote builder, vendor purchase orders, delivery routing and special-order tracking."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Room Visualizer & Product Catalog",
+        "description": "Browse pieces by room, size and finish with in-stock status.",
+        "kind": "web",
+        "steps": [
+          "Shopper filters by room and size",
+          "Checks stock and delivery options",
+          "Requests a quote or visit"
+        ]
+      },
+      {
+        "title": "Delivery Scheduling & Tracking",
+        "description": "Book delivery windows and send day-of arrival updates.",
+        "kind": "app",
+        "steps": [
+          "Customer picks a delivery window",
+          "Driver route is planned",
+          "Customer gets arrival updates"
+        ]
+      },
+      {
+        "title": "Financing Lead Follow-up",
+        "description": "Follow up with shoppers who asked about financing or special orders.",
+        "kind": "automation",
+        "steps": [
+          "Capture the inquiry",
+          "Send approved follow-ups",
+          "Sales rep gets reminders"
+        ]
+      },
+      {
+        "title": "Special Order Status Portal",
+        "description": "Customers see where their custom or special-order piece is in production and shipping.",
+        "kind": "app",
+        "steps": [
+          "Order is placed with the vendor",
+          "Status updates are logged",
+          "Customer checks status anytime"
+        ]
+      },
+      {
+        "title": "Floor Model & Clearance Promotions",
+        "description": "Promote floor models and clearance items to nearby shoppers.",
+        "kind": "ads",
+        "steps": [
+          "Pick clearance items",
+          "Run local ads",
+          "Track visits and sales"
+        ]
       }
     ]
   },
@@ -272,6 +792,58 @@
         "title": "Custom app development",
         "description": "Florist production board, stem inventory, recipe costing and driver delivery confirmations."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Same-Day Order & Delivery Tracker",
+        "description": "Online orders with delivery time slots and driver updates.",
+        "kind": "app",
+        "steps": [
+          "Customer orders and picks a time",
+          "Shop prepares the arrangement",
+          "Recipient delivery is confirmed"
+        ]
+      },
+      {
+        "title": "Holiday & Occasion Reminders",
+        "description": "Opt-in reminders before birthdays, anniversaries and Valentine's Day.",
+        "kind": "automation",
+        "steps": [
+          "Customer saves an occasion",
+          "Approved reminder goes out",
+          "Customer reorders in one tap"
+        ]
+      },
+      {
+        "title": "Wedding & Event Inquiry Portal",
+        "description": "Couples share colors, inspiration and budget to request a proposal.",
+        "kind": "web",
+        "steps": [
+          "Couple submits event details",
+          "Florist sends a proposal",
+          "Deposit and timeline are set"
+        ]
+      },
+      {
+        "title": "Flower & Stem Inventory Planner",
+        "description": "Track stem counts and freshness to plan orders and reduce waste.",
+        "kind": "software",
+        "steps": [
+          "Log incoming stems",
+          "Track freshness dates",
+          "Plan the next wholesale order"
+        ]
+      },
+      {
+        "title": "Funeral & Sympathy Order Page",
+        "description": "A respectful ordering page with delivery to funeral homes.",
+        "kind": "web",
+        "steps": [
+          "Customer picks an arrangement",
+          "Enters service details",
+          "Delivery is scheduled"
+        ]
+      }
     ]
   },
   {
@@ -296,6 +868,58 @@
       {
         "title": "Custom app development",
         "description": "Gift configurator, custom-order queue, barcode inventory and loyalty wallet."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Gift Catalog",
+        "description": "Browse gifts by occasion and price with local pickup or shipping.",
+        "kind": "web",
+        "steps": [
+          "Shopper filters by occasion",
+          "Places an order online",
+          "Chooses pickup or shipping"
+        ]
+      },
+      {
+        "title": "Seasonal & Tourist Promotions",
+        "description": "Ads timed to holidays, events and tourist season.",
+        "kind": "ads",
+        "steps": [
+          "Pick the season or event",
+          "Target visitors and locals",
+          "Track store visits and orders"
+        ]
+      },
+      {
+        "title": "Inventory & Reorder Tracker",
+        "description": "Track souvenirs and gift items with low-stock alerts before busy weekends.",
+        "kind": "software",
+        "steps": [
+          "Record sales and stock",
+          "Flag low-stock items",
+          "Build the vendor reorder"
+        ]
+      },
+      {
+        "title": "Corporate & Bulk Gift Orders",
+        "description": "Businesses request bulk gift orders with custom notes and delivery.",
+        "kind": "web",
+        "steps": [
+          "Business submits the request",
+          "Shop sends a quote",
+          "Order is prepared and delivered"
+        ]
+      },
+      {
+        "title": "Gift Card Sales Online",
+        "description": "Sell digital gift cards that can be redeemed in store.",
+        "kind": "web",
+        "steps": [
+          "Customer buys a gift card",
+          "Recipient gets it by email or text",
+          "Staff redeem in store"
+        ]
       }
     ]
   },
@@ -322,6 +946,58 @@
         "title": "Custom app development",
         "description": "Multi-store inventory, shift handover logs, waste reporting and POS sales dashboard."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Beer, Tobacco & Cooler Inventory",
+        "description": "Track cooler and back-stock counts, including beer and drinks, with reorder lists for each vendor.",
+        "kind": "app",
+        "steps": [
+          "Count coolers by phone",
+          "Compare to sales",
+          "Send vendor reorder lists"
+        ]
+      },
+      {
+        "title": "Digital Deals & Loyalty",
+        "description": "Text-based deals and a simple loyalty program for regular customers.",
+        "kind": "automation",
+        "steps": [
+          "Customer joins with a phone number",
+          "Gets approved weekly deals",
+          "Earns rewards on visits"
+        ]
+      },
+      {
+        "title": "Google Profile & Hours Updates",
+        "description": "Keep hours, fuel, ATM and product info accurate on Google.",
+        "kind": "seo",
+        "steps": [
+          "Audit the business profile",
+          "Update services and photos",
+          "Track calls and directions"
+        ]
+      },
+      {
+        "title": "Shift Cash & Lottery Reconciliation",
+        "description": "Track cash drawers, lottery and shift counts in one place.",
+        "kind": "software",
+        "steps": [
+          "Clerk enters shift counts",
+          "System compares to sales",
+          "Owner reviews differences"
+        ]
+      },
+      {
+        "title": "Hot Food & Grab-and-Go Ordering",
+        "description": "Customers order hot food and snacks ahead for quick pickup.",
+        "kind": "web",
+        "steps": [
+          "Customer orders online",
+          "Staff prepares it",
+          "Pickup text when ready"
+        ]
+      }
     ]
   },
   {
@@ -346,6 +1022,58 @@
       {
         "title": "Custom app development",
         "description": "Drop management, size-level inventory, return analytics and branded shopping app."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Drop Launch Landing Pages",
+        "description": "Countdown pages and waitlists for new collection drops.",
+        "kind": "web",
+        "steps": [
+          "Announce the drop date",
+          "Collect waitlist sign-ups",
+          "Notify the waitlist at launch"
+        ]
+      },
+      {
+        "title": "Influencer & UGC Ad Campaigns",
+        "description": "Turn creator and customer content into Facebook and Instagram ads.",
+        "kind": "ads",
+        "steps": [
+          "Collect approved creator content",
+          "Build ad variations",
+          "Track sales per creator"
+        ]
+      },
+      {
+        "title": "Size & Restock Notifications",
+        "description": "Shoppers sign up for alerts when their size is back in stock.",
+        "kind": "automation",
+        "steps": [
+          "Shopper requests a size alert",
+          "Inventory is restocked",
+          "Approved alert is sent"
+        ]
+      },
+      {
+        "title": "Pre-Order & Production Tracker",
+        "description": "Take pre-orders and track production runs and shipping.",
+        "kind": "software",
+        "steps": [
+          "Open pre-orders",
+          "Track the production run",
+          "Notify buyers when shipped"
+        ]
+      },
+      {
+        "title": "Wholesale Line Sheet Portal",
+        "description": "Retail buyers browse your line and place wholesale orders.",
+        "kind": "app",
+        "steps": [
+          "Buyer logs in",
+          "Reviews line sheets",
+          "Places a wholesale order"
+        ]
       }
     ]
   },
@@ -372,6 +1100,58 @@
         "title": "Custom app development",
         "description": "Consignor portal, item tagging, payout calculations, inventory aging and reconciliation."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Consignor Portal",
+        "description": "Consignors see their items, sales and payouts online.",
+        "kind": "app",
+        "steps": [
+          "Consignor logs in",
+          "Views items and sales",
+          "Tracks payout status"
+        ]
+      },
+      {
+        "title": "Item Intake & Pricing Tool",
+        "description": "Photograph, price and tag incoming items quickly.",
+        "kind": "software",
+        "steps": [
+          "Snap photos at intake",
+          "Set price and category",
+          "Print tag and list online"
+        ]
+      },
+      {
+        "title": "New Finds Social Posts",
+        "description": "Promote standout new arrivals before they sell.",
+        "kind": "ads",
+        "steps": [
+          "Pick featured finds",
+          "Post and promote locally",
+          "Track store visits"
+        ]
+      },
+      {
+        "title": "Online Store for Best Finds",
+        "description": "Sell higher-value items online with local pickup or shipping.",
+        "kind": "web",
+        "steps": [
+          "List select items online",
+          "Customer buys",
+          "Item is marked sold in store"
+        ]
+      },
+      {
+        "title": "Donation Drop-Off Scheduling",
+        "description": "Donors book drop-off times so staff can plan intake.",
+        "kind": "web",
+        "steps": [
+          "Donor books a time",
+          "Staff are notified",
+          "Intake is logged"
+        ]
+      }
     ]
   },
   {
@@ -396,6 +1176,58 @@
       {
         "title": "Custom app development",
         "description": "Branded order-ahead app, drink modifiers, rewards wallet and daily ingredient usage dashboard."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Mobile Order Ahead",
+        "description": "Customers order and pay ahead and skip the line.",
+        "kind": "app",
+        "steps": [
+          "Customer orders on the phone",
+          "Barista gets the ticket",
+          "Pickup text when ready"
+        ]
+      },
+      {
+        "title": "Digital Punch Card Loyalty",
+        "description": "Replace paper punch cards with a simple phone-based reward.",
+        "kind": "automation",
+        "steps": [
+          "Customer joins with a phone number",
+          "Visits are tracked",
+          "Reward is unlocked automatically"
+        ]
+      },
+      {
+        "title": "Milk, Beans & Supply Inventory",
+        "description": "Track milk, beans, cups and syrups with daily par levels.",
+        "kind": "software",
+        "steps": [
+          "Count supplies at close",
+          "Compare to par levels",
+          "Build the supplier order"
+        ]
+      },
+      {
+        "title": "Catering & Coffee Box Orders",
+        "description": "Offices order coffee boxes and pastries for meetings.",
+        "kind": "web",
+        "steps": [
+          "Customer picks items and time",
+          "Shop confirms",
+          "Order is ready on time"
+        ]
+      },
+      {
+        "title": "Equipment Maintenance Reminders",
+        "description": "Track espresso machine cleaning, filters and service dates.",
+        "kind": "automation",
+        "steps": [
+          "Log equipment and schedules",
+          "Get maintenance reminders",
+          "Record completed service"
+        ]
       }
     ]
   },
@@ -422,6 +1254,58 @@
         "title": "Custom app development",
         "description": "Recipe costing, batch planning, ingredient stock, decorator schedules and custom cake order board."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Custom Cake Order Builder",
+        "description": "Customers choose size, flavor and design and pay a deposit online.",
+        "kind": "web",
+        "steps": [
+          "Customer picks options",
+          "Uploads design inspiration",
+          "Pays a deposit and picks a date"
+        ]
+      },
+      {
+        "title": "Daily Bake Planning",
+        "description": "Plan production from pre-orders and past sales to reduce waste.",
+        "kind": "software",
+        "steps": [
+          "Review pre-orders",
+          "Suggest bake quantities",
+          "Track what sold out or was left"
+        ]
+      },
+      {
+        "title": "Pickup Ready Notifications",
+        "description": "Text customers when their order is boxed and ready.",
+        "kind": "automation",
+        "steps": [
+          "Order is marked ready",
+          "Approved text is sent",
+          "Customer picks up"
+        ]
+      },
+      {
+        "title": "Wholesale Café Orders",
+        "description": "Cafés and restaurants place standing wholesale orders online.",
+        "kind": "app",
+        "steps": [
+          "Account logs in",
+          "Sets standing orders",
+          "Bakery sees daily totals"
+        ]
+      },
+      {
+        "title": "Allergen & Ingredient Labels",
+        "description": "Generate ingredient and allergen labels from your recipes.",
+        "kind": "software",
+        "steps": [
+          "Enter recipes",
+          "Generate labels",
+          "Print for packaging"
+        ]
+      }
     ]
   },
   {
@@ -446,6 +1330,58 @@
       {
         "title": "Custom app development",
         "description": "Event kitchen dashboard, headcount costing, staffing, inventory and service checklists."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Truck Location & Schedule Page",
+        "description": "Show this week's locations and hours with a live map.",
+        "kind": "web",
+        "steps": [
+          "Owner updates the schedule",
+          "Customers see today's location",
+          "Followers get location alerts"
+        ]
+      },
+      {
+        "title": "Catering Quote Builder",
+        "description": "Clients choose menu, headcount and date to request a quote.",
+        "kind": "web",
+        "steps": [
+          "Client picks menu and headcount",
+          "Owner reviews and sends a quote",
+          "Deposit confirms the date"
+        ]
+      },
+      {
+        "title": "Prep List & Ingredient Tracker",
+        "description": "Turn orders and event counts into prep lists and shopping lists.",
+        "kind": "software",
+        "steps": [
+          "Enter upcoming orders",
+          "Generate prep quantities",
+          "Build the shopping list"
+        ]
+      },
+      {
+        "title": "Event Booking Calendar",
+        "description": "Show open dates and take event booking requests.",
+        "kind": "web",
+        "steps": [
+          "Client checks dates",
+          "Submits event details",
+          "Owner confirms and invoices"
+        ]
+      },
+      {
+        "title": "Commissary & Inventory Tracker",
+        "description": "Track stock at the commissary and on the truck.",
+        "kind": "app",
+        "steps": [
+          "Count stock before service",
+          "Log what was used",
+          "Build the restock list"
+        ]
       }
     ]
   },
@@ -472,6 +1408,58 @@
         "title": "Custom app development",
         "description": "Kitchen display integration, delivery tracking, topping usage and loyalty rewards app."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Direct Online Ordering",
+        "description": "Commission-free ordering on your own site with pickup and delivery.",
+        "kind": "web",
+        "steps": [
+          "Customer builds an order",
+          "Kitchen receives the ticket",
+          "Pickup or delivery is tracked"
+        ]
+      },
+      {
+        "title": "Delivery Driver Tracker",
+        "description": "Assign orders to drivers and show customers delivery status.",
+        "kind": "app",
+        "steps": [
+          "Order is assigned to a driver",
+          "Driver marks out for delivery",
+          "Customer gets status texts"
+        ]
+      },
+      {
+        "title": "Game Day & Family Deal Ads",
+        "description": "Promote specials around games, school events and weekends.",
+        "kind": "ads",
+        "steps": [
+          "Pick the special",
+          "Target nearby households",
+          "Track orders from the ad"
+        ]
+      },
+      {
+        "title": "Ingredient & Dough Inventory",
+        "description": "Track cheese, dough and toppings with daily prep par levels.",
+        "kind": "software",
+        "steps": [
+          "Count at close",
+          "Compare to par levels",
+          "Build prep and order lists"
+        ]
+      },
+      {
+        "title": "Online Reviews Follow-up",
+        "description": "Approved review requests after delivery or pickup.",
+        "kind": "automation",
+        "steps": [
+          "Order is completed",
+          "Approved request is sent",
+          "Feedback goes to the manager"
+        ]
+      }
     ]
   },
   {
@@ -496,6 +1484,58 @@
       {
         "title": "Custom app development",
         "description": "Flavor batch tracker, freezer inventory, catering orders and loyalty stamp app."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Flavor of the Day Board",
+        "description": "A live flavor board on your website and Google profile.",
+        "kind": "web",
+        "steps": [
+          "Staff updates today's flavors",
+          "Website shows the list",
+          "Customers check before visiting"
+        ]
+      },
+      {
+        "title": "Party & Catering Orders",
+        "description": "Order cakes, pints and party packs online for pickup.",
+        "kind": "web",
+        "steps": [
+          "Customer picks the order",
+          "Chooses a pickup time",
+          "Gets a ready text"
+        ]
+      },
+      {
+        "title": "Seasonal Promotions",
+        "description": "Ads for summer specials, new flavors and events.",
+        "kind": "ads",
+        "steps": [
+          "Pick the promotion",
+          "Target families nearby",
+          "Track visits and orders"
+        ]
+      },
+      {
+        "title": "Flavor & Supply Inventory",
+        "description": "Track tubs, cones, toppings and supplies with reorder alerts.",
+        "kind": "software",
+        "steps": [
+          "Count tubs and supplies",
+          "Flag low items",
+          "Build the order"
+        ]
+      },
+      {
+        "title": "Loyalty & Birthday Club",
+        "description": "Customers join to get birthday treats and loyalty rewards.",
+        "kind": "automation",
+        "steps": [
+          "Customer signs up",
+          "Visits are tracked",
+          "Approved birthday offer goes out"
+        ]
       }
     ]
   },
@@ -522,6 +1562,58 @@
         "title": "Custom app development",
         "description": "Batch and lot traceability, distributor orders, demand planning and recall-support records."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Wholesale & Retailer Ordering Portal",
+        "description": "Stores and distributors place repeat orders online.",
+        "kind": "app",
+        "steps": [
+          "Retailer logs in",
+          "Places a repeat order",
+          "Tracks shipping and invoices"
+        ]
+      },
+      {
+        "title": "Store Locator",
+        "description": "Show customers which stores carry your products.",
+        "kind": "web",
+        "steps": [
+          "Upload retailer list",
+          "Customers search by area",
+          "Track locator searches"
+        ]
+      },
+      {
+        "title": "Batch & Lot Tracking",
+        "description": "Track batches, ingredients and lot numbers for quality records.",
+        "kind": "software",
+        "steps": [
+          "Record each batch",
+          "Link ingredients and lots",
+          "Search records when needed"
+        ]
+      },
+      {
+        "title": "Distributor Sales Dashboard",
+        "description": "Track depletion, reorders and sales by distributor and region.",
+        "kind": "software",
+        "steps": [
+          "Import distributor reports",
+          "See sales by region",
+          "Spot accounts to follow up"
+        ]
+      },
+      {
+        "title": "Sampling & Event Scheduler",
+        "description": "Schedule in-store tastings and track results by location.",
+        "kind": "app",
+        "steps": [
+          "Book a tasting",
+          "Staff log results",
+          "Compare stores"
+        ]
+      }
     ]
   },
   {
@@ -546,6 +1638,58 @@
       {
         "title": "Custom app development",
         "description": "Guest portal, turnover scheduling, maintenance tickets and occupancy dashboard integrated with booking systems."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Direct Booking Website",
+        "description": "Book direct with real-time availability instead of only through third-party sites.",
+        "kind": "web",
+        "steps": [
+          "Guest checks availability",
+          "Books and pays online",
+          "Receives confirmation"
+        ]
+      },
+      {
+        "title": "Guest Messaging & Check-in Guide",
+        "description": "Automated, approved messages with check-in details, Wi-Fi and local tips.",
+        "kind": "automation",
+        "steps": [
+          "Booking is confirmed",
+          "Approved messages go out on schedule",
+          "Guest gets a digital guidebook"
+        ]
+      },
+      {
+        "title": "Cleaning & Turnover Scheduler",
+        "description": "Assign cleanings between stays and track completion with photos.",
+        "kind": "app",
+        "steps": [
+          "Checkout triggers a cleaning task",
+          "Cleaner marks it done with photos",
+          "Owner sees the unit is ready"
+        ]
+      },
+      {
+        "title": "Maintenance Request Tracker",
+        "description": "Guests and staff report issues that get assigned and tracked to completion.",
+        "kind": "app",
+        "steps": [
+          "Issue is reported with a photo",
+          "Maintenance is assigned",
+          "Fix is confirmed"
+        ]
+      },
+      {
+        "title": "Owner Statement Reports",
+        "description": "Monthly statements for property owners with bookings and expenses.",
+        "kind": "software",
+        "steps": [
+          "Sync bookings and expenses",
+          "Generate the statement",
+          "Share with the owner"
+        ]
       }
     ]
   },
@@ -572,6 +1716,58 @@
         "title": "Custom app development",
         "description": "Venue CRM with shared availability, floor plans, e-signature integrations, deposits and event-day checklists."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Availability & Tour Booking",
+        "description": "Couples check open dates and book a tour online.",
+        "kind": "web",
+        "steps": [
+          "Couple checks open dates",
+          "Books a venue tour",
+          "Gets a confirmation and reminder"
+        ]
+      },
+      {
+        "title": "Event Planning Portal",
+        "description": "Share timelines, vendor lists and payment schedules with each couple.",
+        "kind": "app",
+        "steps": [
+          "Couple logs in",
+          "Reviews timeline and vendors",
+          "Tracks payments due"
+        ]
+      },
+      {
+        "title": "Inquiry Follow-up Workflow",
+        "description": "Follow up with every inquiry quickly with approved messages.",
+        "kind": "automation",
+        "steps": [
+          "Inquiry arrives",
+          "Approved follow-ups are sent",
+          "Coordinator is reminded to call"
+        ]
+      },
+      {
+        "title": "Vendor Coordination Hub",
+        "description": "Share load-in times, contacts and rules with every vendor.",
+        "kind": "app",
+        "steps": [
+          "Add vendors to the event",
+          "Share the timeline",
+          "Send day-before reminders"
+        ]
+      },
+      {
+        "title": "Virtual Venue Tour Page",
+        "description": "Photo and video tour pages with floor plans and capacities.",
+        "kind": "web",
+        "steps": [
+          "Publish the tour",
+          "Couples explore spaces",
+          "Book an in-person visit"
+        ]
+      }
     ]
   },
   {
@@ -596,6 +1792,58 @@
       {
         "title": "Custom app development",
         "description": "Ticket scanning, table reservation dashboard, event staffing and nightly sales reconciliation."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Bottle Service & VIP Booking",
+        "description": "Guests reserve tables and bottle packages with deposits online.",
+        "kind": "web",
+        "steps": [
+          "Guest picks a table package",
+          "Pays a deposit",
+          "Host sees the night's bookings"
+        ]
+      },
+      {
+        "title": "Bar Inventory & Pour Tracking",
+        "description": "Track liquor, beer and mixers by night and compare to sales.",
+        "kind": "app",
+        "steps": [
+          "Count stock at open and close",
+          "Compare usage to sales",
+          "Flag variances and reorder"
+        ]
+      },
+      {
+        "title": "Event & Guest List Promotions",
+        "description": "Promote events and collect guest list sign-ups.",
+        "kind": "ads",
+        "steps": [
+          "Announce the event",
+          "Collect guest list sign-ups",
+          "Track attendance"
+        ]
+      },
+      {
+        "title": "Promoter Tracking & Payouts",
+        "description": "Track guest list counts and payouts by promoter.",
+        "kind": "software",
+        "steps": [
+          "Assign promo codes",
+          "Count guests per promoter",
+          "Calculate payouts"
+        ]
+      },
+      {
+        "title": "Ticketing & Door Check-in",
+        "description": "Sell tickets online and scan them at the door.",
+        "kind": "app",
+        "steps": [
+          "Guest buys a ticket",
+          "Ticket is scanned at the door",
+          "Attendance is tracked"
+        ]
       }
     ]
   },
@@ -622,6 +1870,58 @@
         "title": "Custom app development",
         "description": "Roof inspection app, annotated photos, material takeoffs, crew scheduling and job costing."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Storm Damage Inspection Requests",
+        "description": "Homeowners request an inspection and upload photos after a storm.",
+        "kind": "web",
+        "steps": [
+          "Homeowner submits photos",
+          "Inspection is scheduled",
+          "Estimate follows the visit"
+        ]
+      },
+      {
+        "title": "Photo Report & Estimate App",
+        "description": "Build inspection reports with photos and measurements on site.",
+        "kind": "app",
+        "steps": [
+          "Inspector takes photos on the roof",
+          "Adds measurements and notes",
+          "Sends the report and estimate"
+        ]
+      },
+      {
+        "title": "Job Progress Updates",
+        "description": "Approved updates to homeowners on material delivery, install and cleanup.",
+        "kind": "automation",
+        "steps": [
+          "Job stage changes",
+          "Approved update is sent",
+          "Homeowner sees what's next"
+        ]
+      },
+      {
+        "title": "Insurance Claim Document Tracker",
+        "description": "Organize photos, estimates and adjuster notes for each claim job.",
+        "kind": "software",
+        "steps": [
+          "Upload claim documents",
+          "Track claim status",
+          "Share with the homeowner"
+        ]
+      },
+      {
+        "title": "Material Order & Delivery Scheduler",
+        "description": "Order materials per job and schedule delivery to the site.",
+        "kind": "automation",
+        "steps": [
+          "Job is approved",
+          "Materials are ordered",
+          "Delivery date is confirmed"
+        ]
+      }
     ]
   },
   {
@@ -646,6 +1946,58 @@
       {
         "title": "Custom app development",
         "description": "Technician app with equipment history, diagnostic checklists, parts inventory and recurring service contracts."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Maintenance Plan Memberships",
+        "description": "Sell and manage seasonal maintenance plans with automatic scheduling.",
+        "kind": "software",
+        "steps": [
+          "Customer joins a plan",
+          "Visits are scheduled each season",
+          "Renewals are tracked"
+        ]
+      },
+      {
+        "title": "Emergency Service Request",
+        "description": "Customers report no-heat or no-AC issues and get dispatched faster.",
+        "kind": "web",
+        "steps": [
+          "Customer describes the problem",
+          "Dispatcher assigns a tech",
+          "Customer gets arrival time"
+        ]
+      },
+      {
+        "title": "Technician Field App",
+        "description": "Techs see job history, equipment details and parts on their phone.",
+        "kind": "app",
+        "steps": [
+          "Tech opens the job",
+          "Reviews equipment history",
+          "Logs parts and work done"
+        ]
+      },
+      {
+        "title": "Equipment Install Records",
+        "description": "Keep model, serial and warranty info for every unit installed.",
+        "kind": "software",
+        "steps": [
+          "Log the install",
+          "Store warranty details",
+          "Pull records on service calls"
+        ]
+      },
+      {
+        "title": "Repair-or-Replace Proposal Builder",
+        "description": "Show customers good, better and best options on a tablet.",
+        "kind": "app",
+        "steps": [
+          "Tech builds options",
+          "Customer reviews on the tablet",
+          "Customer signs the choice"
+        ]
       }
     ]
   },
@@ -672,6 +2024,58 @@
         "title": "Custom app development",
         "description": "Job dispatch, fixture inventory, inspection reports, service history and technician time tracking."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking & Arrival Windows",
+        "description": "Customers book a visit and get a technician arrival window.",
+        "kind": "web",
+        "steps": [
+          "Customer picks a time",
+          "Job is assigned",
+          "Arrival window is texted"
+        ]
+      },
+      {
+        "title": "Photo-Based Estimate Requests",
+        "description": "Customers send photos of leaks or fixtures for a faster estimate.",
+        "kind": "web",
+        "steps": [
+          "Customer uploads photos",
+          "Plumber reviews the issue",
+          "Estimate or visit is scheduled"
+        ]
+      },
+      {
+        "title": "Water Heater Replacement Reminders",
+        "description": "Approved reminders based on install dates for flushes and replacements.",
+        "kind": "automation",
+        "steps": [
+          "Record install date",
+          "Send approved reminders",
+          "Customer books service"
+        ]
+      },
+      {
+        "title": "Service Truck Inventory",
+        "description": "Track parts on every truck and restock automatically.",
+        "kind": "app",
+        "steps": [
+          "Tech logs parts used",
+          "Truck stock updates",
+          "Restock list is built"
+        ]
+      },
+      {
+        "title": "Emergency After-Hours Dispatch",
+        "description": "Route after-hours calls to the on-call plumber.",
+        "kind": "automation",
+        "steps": [
+          "Customer submits an emergency",
+          "On-call plumber is alerted",
+          "Customer gets an ETA"
+        ]
+      }
     ]
   },
   {
@@ -696,6 +2100,58 @@
       {
         "title": "Custom app development",
         "description": "Field app for circuit documentation, material lists, job photos, work orders and crew time."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Panel Upgrade & EV Charger Quote Form",
+        "description": "Homeowners upload panel photos to request quotes for upgrades and EV chargers.",
+        "kind": "web",
+        "steps": [
+          "Homeowner uploads panel photos",
+          "Electrician reviews",
+          "Quote or visit is scheduled"
+        ]
+      },
+      {
+        "title": "Permit & Inspection Tracker",
+        "description": "Track permits, inspection dates and results for every job.",
+        "kind": "software",
+        "steps": [
+          "Log the permit",
+          "Schedule inspections",
+          "Record results and close out"
+        ]
+      },
+      {
+        "title": "Job Costing Dashboard",
+        "description": "Compare estimated vs. actual labor and materials per job.",
+        "kind": "software",
+        "steps": [
+          "Log hours and materials",
+          "Compare to the estimate",
+          "Spot over-budget jobs"
+        ]
+      },
+      {
+        "title": "Field Service App",
+        "description": "Electricians see job details, photos and checklists on their phone.",
+        "kind": "app",
+        "steps": [
+          "Open today's jobs",
+          "Complete checklists with photos",
+          "Send the job summary"
+        ]
+      },
+      {
+        "title": "Generator Service Reminders",
+        "description": "Approved reminders for generator maintenance before storm season.",
+        "kind": "automation",
+        "steps": [
+          "Record generator installs",
+          "Send approved reminders",
+          "Customer books service"
+        ]
       }
     ]
   },
@@ -722,6 +2178,58 @@
         "title": "Custom app development",
         "description": "Laser measurement intake, gutter elevations, CAD handoff, panel counts, fabrication lists, payroll and job tracking."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Rescreen Estimate From Photos",
+        "description": "Homeowners send photos and rough dimensions of their cage for a fast estimate.",
+        "kind": "web",
+        "steps": [
+          "Homeowner uploads cage photos",
+          "Estimator reviews panels and damage",
+          "Quote or site visit is scheduled"
+        ]
+      },
+      {
+        "title": "Screen Roll & Material Inventory",
+        "description": "Track screen rolls, spline, aluminum and hardware by truck and warehouse.",
+        "kind": "app",
+        "steps": [
+          "Log materials used per job",
+          "Update truck stock",
+          "Build the supplier order"
+        ]
+      },
+      {
+        "title": "Crew Job Board & Photo Log",
+        "description": "Crews see the day's jobs and upload before and after photos.",
+        "kind": "app",
+        "steps": [
+          "Crew opens today's jobs",
+          "Uploads before and after photos",
+          "Office closes the job"
+        ]
+      },
+      {
+        "title": "Storm Season Promotions",
+        "description": "Promote rescreening and repairs to nearby homeowners after storms.",
+        "kind": "ads",
+        "steps": [
+          "Choose the service area",
+          "Run storm repair ads",
+          "Track estimate requests"
+        ]
+      },
+      {
+        "title": "Permit & HOA Approval Tracker",
+        "description": "Track permits and HOA approvals for new enclosures.",
+        "kind": "software",
+        "steps": [
+          "Log permit and HOA submissions",
+          "Track approval status",
+          "Schedule the install"
+        ]
+      }
     ]
   },
   {
@@ -746,6 +2254,58 @@
       {
         "title": "Custom app development",
         "description": "Route optimization, property maps, crew checklists, equipment logs and per-property profitability."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Recurring Service Scheduler",
+        "description": "Schedule weekly mowing routes and recurring services.",
+        "kind": "software",
+        "steps": [
+          "Add customers and frequency",
+          "Build daily routes",
+          "Crews mark stops complete"
+        ]
+      },
+      {
+        "title": "Property Measurement Quote Tool",
+        "description": "Quote lawn care using property size from maps.",
+        "kind": "web",
+        "steps": [
+          "Customer enters the address",
+          "Lawn area is measured",
+          "Quote is sent"
+        ]
+      },
+      {
+        "title": "Autopay & Invoicing",
+        "description": "Bill recurring customers automatically after each visit.",
+        "kind": "automation",
+        "steps": [
+          "Visit is completed",
+          "Invoice is sent",
+          "Card on file is charged"
+        ]
+      },
+      {
+        "title": "Crew Route & Time Tracker",
+        "description": "Track crew time on site and drive time between stops.",
+        "kind": "app",
+        "steps": [
+          "Crew checks in at the property",
+          "Time is logged",
+          "Owner reviews the day"
+        ]
+      },
+      {
+        "title": "Seasonal Upsell Campaigns",
+        "description": "Promote mulch, aeration and holiday lighting to existing customers.",
+        "kind": "ads",
+        "steps": [
+          "Pick the seasonal service",
+          "Target past customers",
+          "Track bookings"
+        ]
       }
     ]
   },
@@ -772,6 +2332,58 @@
         "title": "Custom app development",
         "description": "Room measurements, paint quantities, selection sheets, change orders and project cost tracking."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Color & Finish Selection Portal",
+        "description": "Clients pick colors and finishes and approve them online.",
+        "kind": "app",
+        "steps": [
+          "Share color options",
+          "Client selects and approves",
+          "Crew gets the final list"
+        ]
+      },
+      {
+        "title": "Project Photo Timeline",
+        "description": "Clients see daily progress photos of their remodel.",
+        "kind": "app",
+        "steps": [
+          "Crew uploads daily photos",
+          "Client gets updates",
+          "Final gallery is shared"
+        ]
+      },
+      {
+        "title": "Estimate Builder",
+        "description": "Build room-by-room estimates with materials and labor.",
+        "kind": "software",
+        "steps": [
+          "Measure each room",
+          "Pick materials and labor",
+          "Send the estimate"
+        ]
+      },
+      {
+        "title": "Before & After Showcase Ads",
+        "description": "Ads featuring your real before and after work.",
+        "kind": "ads",
+        "steps": [
+          "Choose project photos",
+          "Target nearby homeowners",
+          "Track inquiries"
+        ]
+      },
+      {
+        "title": "Warranty & Touch-Up Requests",
+        "description": "Clients request warranty touch-ups that get scheduled.",
+        "kind": "web",
+        "steps": [
+          "Client submits the request",
+          "Office schedules a visit",
+          "Completion is logged"
+        ]
+      }
     ]
   },
   {
@@ -796,6 +2408,58 @@
       {
         "title": "Custom app development",
         "description": "Cleaner checklists, property access controls, supply usage, routes and recurring billing integrations."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking & Instant Quotes",
+        "description": "Customers get a price by home size and book a cleaning.",
+        "kind": "web",
+        "steps": [
+          "Customer enters home details",
+          "Gets an instant price",
+          "Books a time"
+        ]
+      },
+      {
+        "title": "Cleaner Checklist App",
+        "description": "Cleaners complete room checklists with photos for quality control.",
+        "kind": "app",
+        "steps": [
+          "Open the job checklist",
+          "Check off each room with photos",
+          "Manager reviews"
+        ]
+      },
+      {
+        "title": "Recurring Client Billing",
+        "description": "Automatic invoices and payments for recurring cleanings.",
+        "kind": "automation",
+        "steps": [
+          "Cleaning is completed",
+          "Invoice is sent",
+          "Payment is collected"
+        ]
+      },
+      {
+        "title": "Supply Inventory Tracker",
+        "description": "Track cleaning supplies by team and reorder before running out.",
+        "kind": "software",
+        "steps": [
+          "Teams log supply use",
+          "Low stock is flagged",
+          "Reorder list is built"
+        ]
+      },
+      {
+        "title": "Commercial Contract Proposal Page",
+        "description": "Businesses request walkthroughs and proposals for office cleaning.",
+        "kind": "web",
+        "steps": [
+          "Business submits details",
+          "Walkthrough is booked",
+          "Proposal is sent"
+        ]
       }
     ]
   },
@@ -822,6 +2486,58 @@
         "title": "Custom app development",
         "description": "Technician records for treatments, property maps, product usage, inspection photos and service contracts."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Service Plan Memberships",
+        "description": "Manage quarterly and monthly plans with automatic scheduling.",
+        "kind": "software",
+        "steps": [
+          "Customer joins a plan",
+          "Visits are scheduled",
+          "Renewals are tracked"
+        ]
+      },
+      {
+        "title": "Treatment Log & Report App",
+        "description": "Techs log products used and send treatment reports.",
+        "kind": "app",
+        "steps": [
+          "Tech records the treatment",
+          "Products and areas are logged",
+          "Customer gets the report"
+        ]
+      },
+      {
+        "title": "Termite Inspection Requests",
+        "description": "Homeowners and realtors book inspections online.",
+        "kind": "web",
+        "steps": [
+          "Request is submitted",
+          "Inspection is scheduled",
+          "Report is delivered"
+        ]
+      },
+      {
+        "title": "Seasonal Pest Alerts",
+        "description": "Approved alerts about seasonal pests with booking links.",
+        "kind": "automation",
+        "steps": [
+          "Pick the seasonal message",
+          "Send to opted-in customers",
+          "Track bookings"
+        ]
+      },
+      {
+        "title": "Chemical Inventory Tracker",
+        "description": "Track chemical stock and usage by truck.",
+        "kind": "app",
+        "steps": [
+          "Log product used per job",
+          "Update truck stock",
+          "Reorder supplies"
+        ]
+      }
     ]
   },
   {
@@ -846,6 +2562,58 @@
       {
         "title": "Custom app development",
         "description": "Concrete takeoff calculator, mix-order tracking, equipment scheduling, crew hours and job margin reports."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Driveway & Patio Quote Request",
+        "description": "Customers send measurements and photos for a quote.",
+        "kind": "web",
+        "steps": [
+          "Customer uploads photos and size",
+          "Estimator reviews",
+          "Quote is sent"
+        ]
+      },
+      {
+        "title": "Pour Day Scheduler",
+        "description": "Coordinate pour dates with crews, pump trucks and ready-mix deliveries.",
+        "kind": "software",
+        "steps": [
+          "Set the pour date",
+          "Confirm trucks and crew",
+          "Notify the customer"
+        ]
+      },
+      {
+        "title": "Weather Delay Notifications",
+        "description": "Automatically notify customers when weather moves a pour.",
+        "kind": "automation",
+        "steps": [
+          "Weather changes the plan",
+          "Approved notice goes out",
+          "New date is confirmed"
+        ]
+      },
+      {
+        "title": "Project Gallery & Finishes",
+        "description": "Show stamped, stained and decorative finishes by project.",
+        "kind": "web",
+        "steps": [
+          "Upload finished projects",
+          "Filter by finish type",
+          "Visitors request quotes"
+        ]
+      },
+      {
+        "title": "Job Costing Tracker",
+        "description": "Track yards poured, labor and materials against estimates.",
+        "kind": "software",
+        "steps": [
+          "Log yards and hours",
+          "Compare to the estimate",
+          "Review margins"
+        ]
       }
     ]
   },
@@ -872,6 +2640,58 @@
         "title": "Custom app development",
         "description": "Linear-foot takeoffs, gate inventory, site photos, crew scheduling and installation checklists."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Fence Design & Price Estimator",
+        "description": "Customers pick style, height and length to get a price range.",
+        "kind": "web",
+        "steps": [
+          "Customer picks style and length",
+          "Gets a price range",
+          "Requests a site visit"
+        ]
+      },
+      {
+        "title": "Property Line Photo Markup",
+        "description": "Customers mark where the fence goes on an aerial photo.",
+        "kind": "web",
+        "steps": [
+          "Customer draws the fence line",
+          "Estimator reviews",
+          "Measurements are confirmed"
+        ]
+      },
+      {
+        "title": "Material Order Tracker",
+        "description": "Order panels, posts and gates per job and track deliveries.",
+        "kind": "software",
+        "steps": [
+          "Job is approved",
+          "Materials are ordered",
+          "Delivery is tracked"
+        ]
+      },
+      {
+        "title": "Install Crew Schedule",
+        "description": "Schedule crews and notify customers of install dates.",
+        "kind": "automation",
+        "steps": [
+          "Job is scheduled",
+          "Customer is notified",
+          "Day-before reminder is sent"
+        ]
+      },
+      {
+        "title": "HOA Approval Packet Builder",
+        "description": "Generate drawings and specs customers can submit to their HOA.",
+        "kind": "software",
+        "steps": [
+          "Enter fence specs",
+          "Generate the packet",
+          "Customer submits to the HOA"
+        ]
+      }
     ]
   },
   {
@@ -896,6 +2716,58 @@
       {
         "title": "Custom app development",
         "description": "Room takeoffs, waste allowances, product lots, installer assignments and order tracking."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Room Measurement & Quote Tool",
+        "description": "Customers enter room sizes and pick materials for an estimate.",
+        "kind": "web",
+        "steps": [
+          "Enter room sizes",
+          "Pick flooring type",
+          "Receive an estimate"
+        ]
+      },
+      {
+        "title": "Sample Request & Showroom Booking",
+        "description": "Customers request samples or book showroom visits.",
+        "kind": "web",
+        "steps": [
+          "Customer picks samples",
+          "Shop ships or holds them",
+          "Visit is booked"
+        ]
+      },
+      {
+        "title": "Install Scheduling & Prep Checklist",
+        "description": "Schedule installs and send prep instructions.",
+        "kind": "automation",
+        "steps": [
+          "Install is scheduled",
+          "Prep checklist is sent",
+          "Reminder the day before"
+        ]
+      },
+      {
+        "title": "Material & Remnant Inventory",
+        "description": "Track flooring stock and remnants for smaller jobs.",
+        "kind": "software",
+        "steps": [
+          "Log stock and remnants",
+          "Search by size and style",
+          "Reserve for jobs"
+        ]
+      },
+      {
+        "title": "Room Visualizer",
+        "description": "Show customers flooring options in a photo of their room.",
+        "kind": "app",
+        "steps": [
+          "Customer uploads a room photo",
+          "Tries different floors",
+          "Saves favorites"
+        ]
       }
     ]
   },
@@ -922,6 +2794,58 @@
         "title": "Custom app development",
         "description": "Opening measurement sheets, product configuration, supplier orders and warranty service records."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Window Measurement Request",
+        "description": "Customers request in-home measuring appointments.",
+        "kind": "web",
+        "steps": [
+          "Customer books a time",
+          "Tech measures",
+          "Quote is sent"
+        ]
+      },
+      {
+        "title": "Product Configurator",
+        "description": "Pick window styles, glass and frame colors for a price range.",
+        "kind": "web",
+        "steps": [
+          "Choose style and options",
+          "See a price range",
+          "Request a quote"
+        ]
+      },
+      {
+        "title": "Order & Install Tracker",
+        "description": "Track manufacturer orders through delivery and install.",
+        "kind": "software",
+        "steps": [
+          "Order is placed",
+          "Delivery is tracked",
+          "Install is scheduled"
+        ]
+      },
+      {
+        "title": "Impact Window & Hurricane Promotions",
+        "description": "Promote impact windows ahead of hurricane season.",
+        "kind": "ads",
+        "steps": [
+          "Target coastal homeowners",
+          "Promote impact products",
+          "Track quote requests"
+        ]
+      },
+      {
+        "title": "Warranty Registration Portal",
+        "description": "Customers register products and request service.",
+        "kind": "web",
+        "steps": [
+          "Customer registers the product",
+          "Records are stored",
+          "Service requests are tracked"
+        ]
+      }
     ]
   },
   {
@@ -946,6 +2870,58 @@
       {
         "title": "Custom app development",
         "description": "Property measurement estimates, chemical usage records, equipment checks and crew route dashboard."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Instant Quote by Surface",
+        "description": "Customers pick driveway, house or roof and get a price.",
+        "kind": "web",
+        "steps": [
+          "Pick surfaces and size",
+          "Get a price",
+          "Book a time"
+        ]
+      },
+      {
+        "title": "Before & After Photo Reports",
+        "description": "Send customers before and after photos after each job.",
+        "kind": "app",
+        "steps": [
+          "Take before photos",
+          "Take after photos",
+          "Report is sent automatically"
+        ]
+      },
+      {
+        "title": "Recurring Commercial Routes",
+        "description": "Schedule recurring washes for storefronts and lots.",
+        "kind": "software",
+        "steps": [
+          "Add commercial accounts",
+          "Build recurring routes",
+          "Track completed visits"
+        ]
+      },
+      {
+        "title": "Neighborhood Promotions",
+        "description": "Promote discounts when working in a neighborhood.",
+        "kind": "ads",
+        "steps": [
+          "Choose the neighborhood",
+          "Run nearby ads",
+          "Book additional homes"
+        ]
+      },
+      {
+        "title": "Review Request Follow-up",
+        "description": "Approved review requests after each job.",
+        "kind": "automation",
+        "steps": [
+          "Job is finished",
+          "Approved request is sent",
+          "Reviews are tracked"
+        ]
       }
     ]
   },
@@ -972,6 +2948,58 @@
         "title": "Custom app development",
         "description": "Multi-task job planner, materials receipts, time tracking and customer approval records."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Task List Quote Request",
+        "description": "Customers list small jobs and upload photos for one combined quote.",
+        "kind": "web",
+        "steps": [
+          "Customer lists tasks",
+          "Uploads photos",
+          "Receives a quote"
+        ]
+      },
+      {
+        "title": "Online Booking by Hour",
+        "description": "Book handyman time in hourly blocks.",
+        "kind": "web",
+        "steps": [
+          "Choose hours needed",
+          "Pick a time",
+          "Get a confirmation"
+        ]
+      },
+      {
+        "title": "Job Notes & Materials App",
+        "description": "Track tasks done, materials used and time per visit.",
+        "kind": "app",
+        "steps": [
+          "Log tasks and materials",
+          "Record time",
+          "Send the invoice"
+        ]
+      },
+      {
+        "title": "Property Manager Portal",
+        "description": "Property managers submit and track work orders.",
+        "kind": "app",
+        "steps": [
+          "Manager submits a work order",
+          "Job is scheduled",
+          "Completion photos are shared"
+        ]
+      },
+      {
+        "title": "Repeat Customer Reminders",
+        "description": "Approved seasonal maintenance reminders.",
+        "kind": "automation",
+        "steps": [
+          "Pick seasonal tasks",
+          "Send approved reminders",
+          "Customer books"
+        ]
+      }
     ]
   },
   {
@@ -996,6 +3024,58 @@
       {
         "title": "Custom app development",
         "description": "Buyer portal, construction schedule, allowance tracking, change orders and subcontractor documentation."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Buyer Selection Portal",
+        "description": "Buyers choose finishes and upgrades and see costs.",
+        "kind": "app",
+        "steps": [
+          "Buyer reviews options",
+          "Selects finishes",
+          "Approves the totals"
+        ]
+      },
+      {
+        "title": "Construction Progress Updates",
+        "description": "Share milestones and photos with buyers.",
+        "kind": "app",
+        "steps": [
+          "Milestone is reached",
+          "Photos are posted",
+          "Buyer is notified"
+        ]
+      },
+      {
+        "title": "Available Homes & Floor Plans",
+        "description": "Show available lots, plans and pricing.",
+        "kind": "web",
+        "steps": [
+          "Browse plans and lots",
+          "Compare options",
+          "Request information"
+        ]
+      },
+      {
+        "title": "Subcontractor Schedule Board",
+        "description": "Coordinate trades and inspections across homes.",
+        "kind": "software",
+        "steps": [
+          "Set each home's schedule",
+          "Notify trades",
+          "Track inspections"
+        ]
+      },
+      {
+        "title": "Warranty Request Portal",
+        "description": "Homeowners submit warranty items with photos.",
+        "kind": "web",
+        "steps": [
+          "Owner submits the issue",
+          "Item is assigned",
+          "Completion is confirmed"
+        ]
       }
     ]
   },
@@ -1022,6 +3102,58 @@
         "title": "Custom app development",
         "description": "Moisture readings, drying logs, equipment inventory, photo evidence and claim-document workflows."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Emergency Response Request",
+        "description": "24/7 request form for water, fire and mold emergencies.",
+        "kind": "web",
+        "steps": [
+          "Customer submits the emergency",
+          "On-call team is alerted",
+          "ETA is sent"
+        ]
+      },
+      {
+        "title": "Moisture & Drying Log App",
+        "description": "Track moisture readings and equipment on each job.",
+        "kind": "app",
+        "steps": [
+          "Record daily readings",
+          "Log equipment on site",
+          "Generate drying reports"
+        ]
+      },
+      {
+        "title": "Insurance Documentation Package",
+        "description": "Organize photos, readings and scope for adjusters.",
+        "kind": "software",
+        "steps": [
+          "Collect job documentation",
+          "Build the report",
+          "Share with the adjuster"
+        ]
+      },
+      {
+        "title": "Equipment Tracker",
+        "description": "Track dehumidifiers and air movers across job sites.",
+        "kind": "app",
+        "steps": [
+          "Assign equipment to a job",
+          "Track pickup dates",
+          "See available equipment"
+        ]
+      },
+      {
+        "title": "Customer Job Status Portal",
+        "description": "Homeowners see each stage of their restoration.",
+        "kind": "app",
+        "steps": [
+          "Job stages are updated",
+          "Customer checks status",
+          "Questions go to the manager"
+        ]
+      }
     ]
   },
   {
@@ -1046,6 +3178,58 @@
       {
         "title": "Custom app development",
         "description": "Door measurement app, model and serial records, technician checklists and parts inventory."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Same-Day Repair Booking",
+        "description": "Customers book repair visits with arrival windows.",
+        "kind": "web",
+        "steps": [
+          "Customer describes the issue",
+          "Picks a time",
+          "Gets the arrival window"
+        ]
+      },
+      {
+        "title": "Door Style Visualizer",
+        "description": "Show new door styles on a photo of the home.",
+        "kind": "app",
+        "steps": [
+          "Upload a house photo",
+          "Try door styles",
+          "Request a quote"
+        ]
+      },
+      {
+        "title": "Parts & Spring Inventory",
+        "description": "Track springs, openers and parts on each truck.",
+        "kind": "app",
+        "steps": [
+          "Log parts used",
+          "Update truck stock",
+          "Restock list is built"
+        ]
+      },
+      {
+        "title": "Maintenance Plan Reminders",
+        "description": "Approved yearly tune-up reminders.",
+        "kind": "automation",
+        "steps": [
+          "Record service dates",
+          "Send approved reminders",
+          "Customer books"
+        ]
+      },
+      {
+        "title": "Builder & Commercial Accounts",
+        "description": "Track builder orders and commercial service contracts.",
+        "kind": "software",
+        "steps": [
+          "Add accounts",
+          "Track orders and visits",
+          "Invoice per account"
+        ]
       }
     ]
   },
@@ -1072,6 +3256,58 @@
         "title": "Custom app development",
         "description": "Tree inventory, site risk checklist, equipment dispatch, crew time and disposal documentation."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Tree Removal Quote From Photos",
+        "description": "Customers upload photos for removal or trimming quotes.",
+        "kind": "web",
+        "steps": [
+          "Customer uploads photos",
+          "Arborist reviews",
+          "Quote or visit is scheduled"
+        ]
+      },
+      {
+        "title": "Storm Cleanup Request Line",
+        "description": "Prioritized storm damage requests after storms.",
+        "kind": "web",
+        "steps": [
+          "Customer submits damage",
+          "Requests are prioritized",
+          "Crew is dispatched"
+        ]
+      },
+      {
+        "title": "Crew & Equipment Scheduling",
+        "description": "Schedule crews, bucket trucks and chippers per job.",
+        "kind": "software",
+        "steps": [
+          "Assign crew and equipment",
+          "Send the schedule",
+          "Track job completion"
+        ]
+      },
+      {
+        "title": "Job Hazard Checklist App",
+        "description": "Crews complete safety checklists before each job.",
+        "kind": "app",
+        "steps": [
+          "Open the job",
+          "Complete the checklist",
+          "Supervisor reviews"
+        ]
+      },
+      {
+        "title": "Firewood & Mulch Sales",
+        "description": "Sell firewood and mulch online with delivery.",
+        "kind": "web",
+        "steps": [
+          "Customer orders",
+          "Delivery is scheduled",
+          "Payment is collected"
+        ]
+      }
     ]
   },
   {
@@ -1096,6 +3332,58 @@
       {
         "title": "Custom app development",
         "description": "Project pipeline, system configuration records, inspection checklist and customer monitoring integrations."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Solar Savings Estimate Request",
+        "description": "Homeowners share address and bills to request a proposal.",
+        "kind": "web",
+        "steps": [
+          "Homeowner submits bills",
+          "Designer reviews",
+          "Proposal meeting is booked"
+        ]
+      },
+      {
+        "title": "Project Status Portal",
+        "description": "Customers track permits, install and utility approval.",
+        "kind": "app",
+        "steps": [
+          "Each stage is updated",
+          "Customer sees status",
+          "Questions go to the team"
+        ]
+      },
+      {
+        "title": "System Monitoring Alerts",
+        "description": "Alert customers and your team when production drops.",
+        "kind": "automation",
+        "steps": [
+          "Connect monitoring data",
+          "Detect issues",
+          "Notify the service team"
+        ]
+      },
+      {
+        "title": "Referral Program",
+        "description": "Track customer referrals and rewards.",
+        "kind": "software",
+        "steps": [
+          "Customer shares a link",
+          "Referral is tracked",
+          "Reward is issued"
+        ]
+      },
+      {
+        "title": "Permit & Interconnection Tracker",
+        "description": "Track permits and utility applications for every job.",
+        "kind": "software",
+        "steps": [
+          "Log submissions",
+          "Track approvals",
+          "Schedule the install"
+        ]
       }
     ]
   },
@@ -1122,6 +3410,58 @@
         "title": "Custom app development",
         "description": "Pool service app with readings, chemical dosing records, equipment history and recurring billing."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Weekly Route Scheduler",
+        "description": "Plan efficient weekly routes for pool techs.",
+        "kind": "software",
+        "steps": [
+          "Add pools to routes",
+          "Optimize the order",
+          "Techs mark stops complete"
+        ]
+      },
+      {
+        "title": "Water Chemistry Log & Report",
+        "description": "Techs log readings and send service reports with photos.",
+        "kind": "app",
+        "steps": [
+          "Record chemical readings",
+          "Take a photo",
+          "Customer gets the report"
+        ]
+      },
+      {
+        "title": "Chemical Inventory Tracker",
+        "description": "Track chlorine, acid and supplies per truck.",
+        "kind": "app",
+        "steps": [
+          "Log chemicals used",
+          "Update truck stock",
+          "Reorder supplies"
+        ]
+      },
+      {
+        "title": "Repair & Equipment Upsell Quotes",
+        "description": "Send repair quotes for pumps, filters and heaters.",
+        "kind": "app",
+        "steps": [
+          "Tech notes the issue",
+          "Quote is sent",
+          "Customer approves"
+        ]
+      },
+      {
+        "title": "Autopay Billing",
+        "description": "Charge monthly service automatically.",
+        "kind": "automation",
+        "steps": [
+          "Month closes",
+          "Invoice is generated",
+          "Card is charged"
+        ]
+      }
     ]
   },
   {
@@ -1146,6 +3486,58 @@
       {
         "title": "Custom app development",
         "description": "Shop management with VIN records, work orders, technician hours, parts inventory and job margins."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Digital Vehicle Inspection",
+        "description": "Send customers photos and notes of recommended repairs.",
+        "kind": "app",
+        "steps": [
+          "Tech inspects with photos",
+          "Report is sent",
+          "Customer approves repairs"
+        ]
+      },
+      {
+        "title": "Online Service Booking",
+        "description": "Book oil changes and repairs online.",
+        "kind": "web",
+        "steps": [
+          "Customer picks service and time",
+          "Gets confirmation",
+          "Reminder before visit"
+        ]
+      },
+      {
+        "title": "Parts Ordering & Inventory",
+        "description": "Track parts on hand and order from suppliers per job.",
+        "kind": "software",
+        "steps": [
+          "Add parts to the job",
+          "Order missing parts",
+          "Track arrivals"
+        ]
+      },
+      {
+        "title": "Service Reminders",
+        "description": "Approved reminders for oil changes and maintenance.",
+        "kind": "automation",
+        "steps": [
+          "Record mileage and dates",
+          "Send approved reminders",
+          "Customer books"
+        ]
+      },
+      {
+        "title": "Repair Status Texts",
+        "description": "Customers get updates as their car moves through the shop.",
+        "kind": "automation",
+        "steps": [
+          "Status changes",
+          "Approved text is sent",
+          "Pickup is scheduled"
+        ]
       }
     ]
   },
@@ -1172,6 +3564,58 @@
         "title": "Custom app development",
         "description": "Vehicle intake app, paint-condition photos, tint specifications, bay schedule and package costing."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Package Builder & Booking",
+        "description": "Customers choose vehicle size and package and book online.",
+        "kind": "web",
+        "steps": [
+          "Choose vehicle and package",
+          "See the price",
+          "Book a time"
+        ]
+      },
+      {
+        "title": "Mobile Detail Route Planner",
+        "description": "Plan the day's mobile detail stops.",
+        "kind": "software",
+        "steps": [
+          "Add bookings",
+          "Plan the route",
+          "Notify customers of arrival"
+        ]
+      },
+      {
+        "title": "Ceramic & Tint Warranty Records",
+        "description": "Store warranty info and photos for each vehicle.",
+        "kind": "software",
+        "steps": [
+          "Record the job",
+          "Store photos and film used",
+          "Look up warranties"
+        ]
+      },
+      {
+        "title": "Maintenance Detail Memberships",
+        "description": "Monthly wash and detail memberships.",
+        "kind": "automation",
+        "steps": [
+          "Customer joins",
+          "Visits are scheduled",
+          "Payment recurs"
+        ]
+      },
+      {
+        "title": "Before & After Reels",
+        "description": "Turn your best work into short video ads.",
+        "kind": "ads",
+        "steps": [
+          "Capture before and after",
+          "Build the reel",
+          "Promote locally"
+        ]
+      }
     ]
   },
   {
@@ -1196,6 +3640,58 @@
       {
         "title": "Custom app development",
         "description": "Tire inventory by size and SKU, installation queue, supplier orders and alignment report archive."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Tire Finder & Quote",
+        "description": "Customers enter size or vehicle to see available tires and prices.",
+        "kind": "web",
+        "steps": [
+          "Enter tire size",
+          "See options and prices",
+          "Book install"
+        ]
+      },
+      {
+        "title": "Tire Inventory Tracker",
+        "description": "Track tires by size and brand with reorder alerts.",
+        "kind": "software",
+        "steps": [
+          "Log stock",
+          "Flag low sizes",
+          "Order from distributors"
+        ]
+      },
+      {
+        "title": "Install Appointment Booking",
+        "description": "Book mount and balance appointments online.",
+        "kind": "web",
+        "steps": [
+          "Pick a time",
+          "Get confirmation",
+          "Reminder before visit"
+        ]
+      },
+      {
+        "title": "Rotation & Alignment Reminders",
+        "description": "Approved reminders for rotations and alignments.",
+        "kind": "automation",
+        "steps": [
+          "Record service",
+          "Send approved reminders",
+          "Customer books"
+        ]
+      },
+      {
+        "title": "Fleet Account Portal",
+        "description": "Manage tire service for business fleets.",
+        "kind": "app",
+        "steps": [
+          "Fleet manager logs in",
+          "Requests service",
+          "Reviews invoices"
+        ]
       }
     ]
   },
@@ -1222,6 +3718,58 @@
         "title": "Custom app development",
         "description": "Repair order board, photo documentation, supplement approvals, labor stages and paint material costing."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Photo Estimate Requests",
+        "description": "Drivers send damage photos for an initial estimate.",
+        "kind": "web",
+        "steps": [
+          "Upload damage photos",
+          "Estimator reviews",
+          "Appointment is booked"
+        ]
+      },
+      {
+        "title": "Repair Status Updates",
+        "description": "Customers get updates through each repair stage.",
+        "kind": "automation",
+        "steps": [
+          "Stage changes",
+          "Approved update is sent",
+          "Pickup is scheduled"
+        ]
+      },
+      {
+        "title": "Insurance Claim Document Hub",
+        "description": "Organize photos, estimates and supplements per claim.",
+        "kind": "software",
+        "steps": [
+          "Upload claim documents",
+          "Track approvals",
+          "Share with the insurer"
+        ]
+      },
+      {
+        "title": "Parts Tracking Board",
+        "description": "Track parts orders that hold up repairs.",
+        "kind": "software",
+        "steps": [
+          "Order parts",
+          "Track arrival dates",
+          "Flag delays"
+        ]
+      },
+      {
+        "title": "Rental Car Coordination",
+        "description": "Coordinate rental cars for customers during repairs.",
+        "kind": "automation",
+        "steps": [
+          "Repair starts",
+          "Rental is arranged",
+          "Return is scheduled"
+        ]
+      }
     ]
   },
   {
@@ -1246,6 +3794,58 @@
       {
         "title": "Custom app development",
         "description": "Dispatcher dashboard with truck availability, driver assignments, authorized release records and invoice exports."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Tow Request With Live Location",
+        "description": "Drivers in need share their GPS location and vehicle details.",
+        "kind": "web",
+        "steps": [
+          "Customer shares location",
+          "Dispatcher assigns a truck",
+          "Customer gets the ETA"
+        ]
+      },
+      {
+        "title": "Dispatch Board",
+        "description": "See every truck and call in one view.",
+        "kind": "software",
+        "steps": [
+          "Calls are logged",
+          "Trucks are assigned",
+          "Status is tracked"
+        ]
+      },
+      {
+        "title": "Impound Lot Inventory",
+        "description": "Track impounded vehicles, fees and release paperwork.",
+        "kind": "software",
+        "steps": [
+          "Log the vehicle",
+          "Track fees",
+          "Process the release"
+        ]
+      },
+      {
+        "title": "Motor Club & Account Billing",
+        "description": "Track motor club and commercial account jobs for billing.",
+        "kind": "software",
+        "steps": [
+          "Log the job",
+          "Assign to the account",
+          "Generate invoices"
+        ]
+      },
+      {
+        "title": "Driver App",
+        "description": "Drivers get job details, photos and signatures on their phone.",
+        "kind": "app",
+        "steps": [
+          "Accept the job",
+          "Take vehicle photos",
+          "Get the signature"
+        ]
       }
     ]
   },
@@ -1272,6 +3872,58 @@
         "title": "Custom app development",
         "description": "Unit inventory, accessory fitment, service history, sales pipeline and reconditioning workflow."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Bike Inventory Ads",
+        "description": "Promote in-stock bikes to local riders.",
+        "kind": "ads",
+        "steps": [
+          "Connect inventory",
+          "Run model-specific ads",
+          "Track inquiries"
+        ]
+      },
+      {
+        "title": "Service Department Booking",
+        "description": "Book service and track bikes in the shop.",
+        "kind": "web",
+        "steps": [
+          "Book a service",
+          "Track status",
+          "Pickup text when ready"
+        ]
+      },
+      {
+        "title": "Parts & Gear Online Store",
+        "description": "Sell parts, apparel and gear online.",
+        "kind": "web",
+        "steps": [
+          "Browse products",
+          "Order online",
+          "Pick up or ship"
+        ]
+      },
+      {
+        "title": "Test Ride Scheduling",
+        "description": "Riders book test rides with license upload.",
+        "kind": "web",
+        "steps": [
+          "Pick a bike and time",
+          "Upload license",
+          "Get confirmation"
+        ]
+      },
+      {
+        "title": "Rider Events & Group Rides",
+        "description": "Promote group rides and events with sign-ups.",
+        "kind": "automation",
+        "steps": [
+          "Post the event",
+          "Riders sign up",
+          "Reminders go out"
+        ]
+      }
     ]
   },
   {
@@ -1296,6 +3948,58 @@
       {
         "title": "Custom app development",
         "description": "Fleet calendar, inspection photos, mileage logs, maintenance and rental agreement integrations."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking & Availability",
+        "description": "Customers see available vehicles and book online.",
+        "kind": "web",
+        "steps": [
+          "Pick dates and vehicle",
+          "Pay a deposit",
+          "Get confirmation"
+        ]
+      },
+      {
+        "title": "Digital Check-in & Damage Photos",
+        "description": "Record vehicle condition with photos at pickup and return.",
+        "kind": "app",
+        "steps": [
+          "Take pickup photos",
+          "Customer signs",
+          "Compare at return"
+        ]
+      },
+      {
+        "title": "Fleet Maintenance Tracker",
+        "description": "Track mileage, oil changes and repairs per vehicle.",
+        "kind": "software",
+        "steps": [
+          "Log mileage",
+          "Flag service due",
+          "Record repairs"
+        ]
+      },
+      {
+        "title": "License & Insurance Verification",
+        "description": "Collect license and insurance uploads before pickup.",
+        "kind": "web",
+        "steps": [
+          "Customer uploads documents",
+          "Staff verifies",
+          "Pickup is approved"
+        ]
+      },
+      {
+        "title": "Turo & Marketplace Sync",
+        "description": "Keep availability matched across your site and rental marketplaces.",
+        "kind": "software",
+        "steps": [
+          "Connect listings",
+          "Sync bookings",
+          "Prevent double bookings"
+        ]
       }
     ]
   },
@@ -1322,6 +4026,58 @@
         "title": "Custom app development",
         "description": "Dispatch board, driver assignments, proof of delivery, maintenance alerts and cost-per-mile dashboard."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Load Tracking Portal",
+        "description": "Customers see shipment status and delivery proof.",
+        "kind": "app",
+        "steps": [
+          "Load is dispatched",
+          "Status updates are posted",
+          "Proof of delivery is shared"
+        ]
+      },
+      {
+        "title": "Driver Document App",
+        "description": "Drivers upload BOLs, receipts and photos from the road.",
+        "kind": "app",
+        "steps": [
+          "Snap documents",
+          "Upload to the office",
+          "Office processes billing"
+        ]
+      },
+      {
+        "title": "Dispatch & Load Board",
+        "description": "Assign loads to drivers and track availability.",
+        "kind": "software",
+        "steps": [
+          "Enter loads",
+          "Assign drivers",
+          "Track status"
+        ]
+      },
+      {
+        "title": "Compliance Reminders",
+        "description": "Track license, inspection and permit expiration dates.",
+        "kind": "automation",
+        "steps": [
+          "Record expiration dates",
+          "Send reminders",
+          "Log renewals"
+        ]
+      },
+      {
+        "title": "Fuel & Expense Tracking",
+        "description": "Track fuel, tolls and expenses per truck.",
+        "kind": "software",
+        "steps": [
+          "Import fuel data",
+          "Log expenses",
+          "Review cost per mile"
+        ]
+      }
     ]
   },
   {
@@ -1346,6 +4102,58 @@
       {
         "title": "Custom app development",
         "description": "Moving inventory app, truck capacity planner, crew hours, storage assignments and damage documentation."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Instant Moving Quote",
+        "description": "Customers list rooms and items to get an estimate.",
+        "kind": "web",
+        "steps": [
+          "Enter home size and items",
+          "Get an estimate",
+          "Book a survey"
+        ]
+      },
+      {
+        "title": "Storage Unit Booking",
+        "description": "Rent storage units online with move-in instructions.",
+        "kind": "web",
+        "steps": [
+          "Pick a unit size",
+          "Pay and sign online",
+          "Get access details"
+        ]
+      },
+      {
+        "title": "Inventory & Box Tracking",
+        "description": "Track items and boxes during moves.",
+        "kind": "app",
+        "steps": [
+          "Label boxes",
+          "Scan in and out",
+          "Confirm delivery"
+        ]
+      },
+      {
+        "title": "Crew & Truck Scheduling",
+        "description": "Schedule crews and trucks for each move.",
+        "kind": "software",
+        "steps": [
+          "Book the move",
+          "Assign crew and truck",
+          "Send day-before reminders"
+        ]
+      },
+      {
+        "title": "Payment Reminders for Storage",
+        "description": "Approved reminders for upcoming storage payments.",
+        "kind": "automation",
+        "steps": [
+          "Payment comes due",
+          "Approved reminder is sent",
+          "Payment is collected"
+        ]
       }
     ]
   },
@@ -1372,6 +4180,58 @@
         "title": "Custom app development",
         "description": "Vessel maintenance logs, engine hours, work orders, marina schedules and parts inventory."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Service Request With Boat Details",
+        "description": "Boat owners request service with make, engine and photos.",
+        "kind": "web",
+        "steps": [
+          "Owner submits boat details",
+          "Shop reviews",
+          "Service is scheduled"
+        ]
+      },
+      {
+        "title": "Haul-Out & Slip Scheduling",
+        "description": "Schedule haul-outs, storage and slip assignments.",
+        "kind": "software",
+        "steps": [
+          "Book the haul-out",
+          "Assign space",
+          "Notify the owner"
+        ]
+      },
+      {
+        "title": "Engine Service History",
+        "description": "Keep engine hours and service records per boat.",
+        "kind": "software",
+        "steps": [
+          "Log service and hours",
+          "Store records",
+          "Send due reminders"
+        ]
+      },
+      {
+        "title": "Parts Inventory Tracker",
+        "description": "Track marine parts, oil and filters.",
+        "kind": "software",
+        "steps": [
+          "Log parts used",
+          "Flag low stock",
+          "Order from suppliers"
+        ]
+      },
+      {
+        "title": "Seasonal Prep Promotions",
+        "description": "Promote winterizing and spring prep.",
+        "kind": "ads",
+        "steps": [
+          "Pick the season",
+          "Target boat owners nearby",
+          "Track bookings"
+        ]
+      }
     ]
   },
   {
@@ -1396,6 +4256,58 @@
       {
         "title": "Custom app development",
         "description": "Client booking app, room and therapist calendar, package credits, retail inventory and membership dashboard."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking & Packages",
+        "description": "Book treatments and buy packages or memberships online.",
+        "kind": "web",
+        "steps": [
+          "Choose a treatment",
+          "Book a time",
+          "Pay or use a package"
+        ]
+      },
+      {
+        "title": "Gift Card Store",
+        "description": "Sell digital gift cards for holidays and occasions.",
+        "kind": "web",
+        "steps": [
+          "Buy a gift card",
+          "Recipient gets it digitally",
+          "Redeem at the spa"
+        ]
+      },
+      {
+        "title": "Membership Billing",
+        "description": "Manage monthly memberships and credits automatically.",
+        "kind": "automation",
+        "steps": [
+          "Member joins",
+          "Billing recurs",
+          "Credits are tracked"
+        ]
+      },
+      {
+        "title": "Intake Forms Before Visits",
+        "description": "Clients complete approved intake forms before arriving.",
+        "kind": "web",
+        "steps": [
+          "Booking triggers the form",
+          "Client completes it",
+          "Staff reviews"
+        ]
+      },
+      {
+        "title": "Retail Product Inventory",
+        "description": "Track skincare and retail products with reorder alerts.",
+        "kind": "software",
+        "steps": [
+          "Log sales",
+          "Flag low stock",
+          "Reorder products"
+        ]
       }
     ]
   },
@@ -1422,6 +4334,58 @@
         "title": "Custom app development",
         "description": "Member app, class capacity, access-control integration, training logs and recurring revenue dashboard."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Class Booking & Waitlists",
+        "description": "Members book classes and join waitlists.",
+        "kind": "app",
+        "steps": [
+          "Member books a class",
+          "Waitlist fills openings",
+          "Reminder before class"
+        ]
+      },
+      {
+        "title": "Membership Sign-Up & Billing",
+        "description": "Join online with recurring billing.",
+        "kind": "web",
+        "steps": [
+          "Choose a plan",
+          "Sign up online",
+          "Billing recurs"
+        ]
+      },
+      {
+        "title": "Free Trial Follow-up",
+        "description": "Approved follow-ups for trial members.",
+        "kind": "automation",
+        "steps": [
+          "Trial starts",
+          "Approved messages go out",
+          "Staff call before it ends"
+        ]
+      },
+      {
+        "title": "Attendance & Retention Dashboard",
+        "description": "See who is attending less and may cancel.",
+        "kind": "software",
+        "steps": [
+          "Track check-ins",
+          "Flag declining members",
+          "Plan outreach"
+        ]
+      },
+      {
+        "title": "Trainer Scheduling",
+        "description": "Book personal training sessions with trainers.",
+        "kind": "web",
+        "steps": [
+          "Pick a trainer",
+          "Book a session",
+          "Get reminders"
+        ]
+      }
     ]
   },
   {
@@ -1446,6 +4410,58 @@
       {
         "title": "Custom app development",
         "description": "Technician schedule, service timing, polish stock, loyalty credits and commission records."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking by Technician",
+        "description": "Clients book services with a specific nail tech.",
+        "kind": "web",
+        "steps": [
+          "Pick service and tech",
+          "Choose a time",
+          "Get a reminder"
+        ]
+      },
+      {
+        "title": "Design Gallery",
+        "description": "Show nail designs clients can choose from.",
+        "kind": "web",
+        "steps": [
+          "Upload approved designs",
+          "Clients browse",
+          "Book the look"
+        ]
+      },
+      {
+        "title": "Walk-In Waitlist",
+        "description": "Customers join the waitlist from their phone.",
+        "kind": "app",
+        "steps": [
+          "Join the waitlist",
+          "Get a text when ready",
+          "Check in"
+        ]
+      },
+      {
+        "title": "Polish & Supply Inventory",
+        "description": "Track polish, gel and supplies with reorders.",
+        "kind": "software",
+        "steps": [
+          "Log supplies used",
+          "Flag low items",
+          "Reorder"
+        ]
+      },
+      {
+        "title": "Rebooking Reminders",
+        "description": "Approved reminders for fills and touch-ups.",
+        "kind": "automation",
+        "steps": [
+          "Track last visit",
+          "Send approved reminder",
+          "Client books"
+        ]
       }
     ]
   },
@@ -1472,6 +4488,58 @@
         "title": "Custom app development",
         "description": "Consultation pipeline, private reference images, consent records, session calendar and deposit tracking."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Consultation & Deposit Booking",
+        "description": "Clients submit ideas and pay a deposit to book.",
+        "kind": "web",
+        "steps": [
+          "Submit design idea",
+          "Artist reviews",
+          "Deposit secures the date"
+        ]
+      },
+      {
+        "title": "Artist Portfolio Pages",
+        "description": "Portfolio pages per artist by style.",
+        "kind": "web",
+        "steps": [
+          "Artists upload work",
+          "Visitors browse by style",
+          "Request a consult"
+        ]
+      },
+      {
+        "title": "Consent & Release Forms",
+        "description": "Digital consent forms signed before the session.",
+        "kind": "web",
+        "steps": [
+          "Client receives the form",
+          "Signs online",
+          "Studio keeps records"
+        ]
+      },
+      {
+        "title": "Aftercare Messages",
+        "description": "Approved aftercare instructions after each session.",
+        "kind": "automation",
+        "steps": [
+          "Session completes",
+          "Aftercare info is sent",
+          "Follow-up check-in"
+        ]
+      },
+      {
+        "title": "Flash Day Promotions",
+        "description": "Promote flash days and guest artists.",
+        "kind": "ads",
+        "steps": [
+          "Announce the event",
+          "Target local followers",
+          "Track visits"
+        ]
+      }
     ]
   },
   {
@@ -1496,6 +4564,58 @@
       {
         "title": "Custom app development",
         "description": "Client training app with workout logs, progress records, package balances and trainer dashboard."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Client Workout App",
+        "description": "Clients see workouts and log progress.",
+        "kind": "app",
+        "steps": [
+          "Trainer assigns workouts",
+          "Client logs sessions",
+          "Trainer reviews"
+        ]
+      },
+      {
+        "title": "Session Booking & Packages",
+        "description": "Book sessions and track package balances.",
+        "kind": "web",
+        "steps": [
+          "Client books a session",
+          "Package is deducted",
+          "Reminder is sent"
+        ]
+      },
+      {
+        "title": "Progress Check-ins",
+        "description": "Approved weekly check-in messages.",
+        "kind": "automation",
+        "steps": [
+          "Week ends",
+          "Check-in is sent",
+          "Trainer reviews responses"
+        ]
+      },
+      {
+        "title": "Online Coaching Sign-Up",
+        "description": "Sell online coaching programs.",
+        "kind": "web",
+        "steps": [
+          "Choose a program",
+          "Sign up and pay",
+          "Onboarding begins"
+        ]
+      },
+      {
+        "title": "Lead Capture Landing Page",
+        "description": "Landing page for free consultations.",
+        "kind": "web",
+        "steps": [
+          "Visitor requests a consult",
+          "Trainer follows up",
+          "Session is booked"
+        ]
       }
     ]
   },
@@ -1522,6 +4642,58 @@
         "title": "Custom app development",
         "description": "Private intake integration, therapist calendar, package tracking and client booking portal."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking",
+        "description": "Clients book massage types and lengths.",
+        "kind": "web",
+        "steps": [
+          "Pick a massage and time",
+          "Confirm",
+          "Get a reminder"
+        ]
+      },
+      {
+        "title": "Intake & Health Form",
+        "description": "Approved intake forms before the first visit.",
+        "kind": "web",
+        "steps": [
+          "Client fills the form",
+          "Therapist reviews",
+          "Notes are stored securely"
+        ]
+      },
+      {
+        "title": "Package & Gift Card Sales",
+        "description": "Sell packages and gift cards online.",
+        "kind": "web",
+        "steps": [
+          "Buy a package",
+          "Credits are tracked",
+          "Redeem at visits"
+        ]
+      },
+      {
+        "title": "Rebooking Reminders",
+        "description": "Approved reminders based on visit frequency.",
+        "kind": "automation",
+        "steps": [
+          "Track last visit",
+          "Send reminder",
+          "Client books"
+        ]
+      },
+      {
+        "title": "Corporate Chair Massage Requests",
+        "description": "Businesses request on-site chair massage events.",
+        "kind": "web",
+        "steps": [
+          "Business submits the request",
+          "Quote is sent",
+          "Event is scheduled"
+        ]
+      }
     ]
   },
   {
@@ -1546,6 +4718,58 @@
       {
         "title": "Custom app development",
         "description": "Integrate existing practice systems, staff workflows and patient portals with applicable safeguards and BAAs."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Appointment Requests",
+        "description": "Patients request appointments through a secure system.",
+        "kind": "web",
+        "steps": [
+          "Patient requests a time",
+          "Staff confirms",
+          "Reminder is sent"
+        ]
+      },
+      {
+        "title": "Digital Intake Forms",
+        "description": "Patients complete forms before arriving using approved secure tools.",
+        "kind": "web",
+        "steps": [
+          "Form link is sent",
+          "Patient completes it",
+          "Staff reviews"
+        ]
+      },
+      {
+        "title": "Recall & Cleaning Reminders",
+        "description": "Approved reminders for cleanings and checkups.",
+        "kind": "automation",
+        "steps": [
+          "Track recall dates",
+          "Send approved reminders",
+          "Patient books"
+        ]
+      },
+      {
+        "title": "Review & Feedback Requests",
+        "description": "Approved feedback requests after visits.",
+        "kind": "automation",
+        "steps": [
+          "Visit is complete",
+          "Approved request is sent",
+          "Feedback is reviewed"
+        ]
+      },
+      {
+        "title": "Service Pages & Local Visibility",
+        "description": "Pages for each service and location.",
+        "kind": "seo",
+        "steps": [
+          "Publish service pages",
+          "Update Google profile",
+          "Track calls"
+        ]
       }
     ]
   },
@@ -1572,6 +4796,58 @@
         "title": "Custom app development",
         "description": "Appointment and care-plan tracking tools integrated with existing compliant practice software."
       }
+    ],
+    "ideas": [
+      {
+        "title": "New Patient Booking",
+        "description": "Book first visits online.",
+        "kind": "web",
+        "steps": [
+          "Choose a time",
+          "Complete intake",
+          "Get a reminder"
+        ]
+      },
+      {
+        "title": "Care Plan Tracker",
+        "description": "Track visits in each care plan.",
+        "kind": "software",
+        "steps": [
+          "Create the plan",
+          "Track visits",
+          "Remind about next visit"
+        ]
+      },
+      {
+        "title": "Missed Visit Follow-up",
+        "description": "Approved follow-ups when patients miss appointments.",
+        "kind": "automation",
+        "steps": [
+          "Visit is missed",
+          "Approved message is sent",
+          "Patient rebooks"
+        ]
+      },
+      {
+        "title": "Exercise Instruction Library",
+        "description": "Share approved home exercise videos with patients.",
+        "kind": "app",
+        "steps": [
+          "Assign exercises",
+          "Patient views videos",
+          "Progress is logged"
+        ]
+      },
+      {
+        "title": "Workshop & Event Promotions",
+        "description": "Promote community workshops.",
+        "kind": "ads",
+        "steps": [
+          "Announce the workshop",
+          "Target locally",
+          "Track sign-ups"
+        ]
+      }
     ]
   },
   {
@@ -1596,6 +4872,58 @@
       {
         "title": "Custom app development",
         "description": "Therapist scheduling, exercise resource delivery and referral tracking integrated with approved clinical systems."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Referral Intake Portal",
+        "description": "Doctors and patients submit referrals online.",
+        "kind": "web",
+        "steps": [
+          "Referral is submitted",
+          "Staff verifies",
+          "First visit is booked"
+        ]
+      },
+      {
+        "title": "Home Exercise Program App",
+        "description": "Patients follow assigned exercises at home.",
+        "kind": "app",
+        "steps": [
+          "Therapist assigns exercises",
+          "Patient logs completion",
+          "Therapist reviews"
+        ]
+      },
+      {
+        "title": "Appointment Reminders",
+        "description": "Approved reminders to reduce missed visits.",
+        "kind": "automation",
+        "steps": [
+          "Visit is scheduled",
+          "Reminder is sent",
+          "Patient confirms"
+        ]
+      },
+      {
+        "title": "Insurance Authorization Tracker",
+        "description": "Track authorized visits and expiration dates.",
+        "kind": "software",
+        "steps": [
+          "Log authorizations",
+          "Track visits used",
+          "Flag renewals"
+        ]
+      },
+      {
+        "title": "Outcome Survey Collector",
+        "description": "Collect approved patient outcome surveys.",
+        "kind": "automation",
+        "steps": [
+          "Discharge occurs",
+          "Survey is sent",
+          "Results are summarized"
+        ]
       }
     ]
   },
@@ -1622,6 +4950,58 @@
         "title": "Custom app development",
         "description": "Privacy-first provider scheduling and client resource portal integrated with appropriate clinical systems; no automated diagnosis."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Secure Consultation Requests",
+        "description": "Prospective clients request consultations through approved secure systems.",
+        "kind": "web",
+        "steps": [
+          "Client submits a request",
+          "Staff reviews",
+          "Consultation is booked"
+        ]
+      },
+      {
+        "title": "Therapist Matching Page",
+        "description": "Profiles that help clients choose a therapist.",
+        "kind": "web",
+        "steps": [
+          "Browse therapists",
+          "Filter by specialty",
+          "Request a consult"
+        ]
+      },
+      {
+        "title": "Appointment Reminders",
+        "description": "Approved reminders that avoid sensitive details.",
+        "kind": "automation",
+        "steps": [
+          "Session is scheduled",
+          "Reminder is sent",
+          "Client confirms"
+        ]
+      },
+      {
+        "title": "Waitlist Management",
+        "description": "Manage waitlists and notify when openings appear.",
+        "kind": "software",
+        "steps": [
+          "Client joins the waitlist",
+          "Opening appears",
+          "Client is contacted"
+        ]
+      },
+      {
+        "title": "Group Session Registration",
+        "description": "Register clients for groups and workshops.",
+        "kind": "web",
+        "steps": [
+          "Choose a group",
+          "Register",
+          "Get reminders"
+        ]
+      }
     ]
   },
   {
@@ -1646,6 +5026,58 @@
       {
         "title": "Custom app development",
         "description": "Pet profiles, service due dates, boarding records and approved practice-management integrations."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Appointment Booking",
+        "description": "Pet owners book visits online.",
+        "kind": "web",
+        "steps": [
+          "Choose pet and reason",
+          "Pick a time",
+          "Get confirmation"
+        ]
+      },
+      {
+        "title": "Vaccine & Checkup Reminders",
+        "description": "Approved reminders for vaccines and checkups.",
+        "kind": "automation",
+        "steps": [
+          "Track due dates",
+          "Send reminders",
+          "Owner books"
+        ]
+      },
+      {
+        "title": "Pet Medical Records Portal",
+        "description": "Owners view vaccine records and visit summaries.",
+        "kind": "app",
+        "steps": [
+          "Owner logs in",
+          "Views records",
+          "Downloads certificates"
+        ]
+      },
+      {
+        "title": "Prescription Refill Requests",
+        "description": "Owners request refills online for vet approval.",
+        "kind": "web",
+        "steps": [
+          "Owner requests a refill",
+          "Vet approves",
+          "Pickup or ship"
+        ]
+      },
+      {
+        "title": "Boarding & Surgery Updates",
+        "description": "Approved updates to owners during stays.",
+        "kind": "automation",
+        "steps": [
+          "Status changes",
+          "Update is sent",
+          "Pickup is scheduled"
+        ]
       }
     ]
   },
@@ -1672,6 +5104,58 @@
         "title": "Custom app development",
         "description": "Pet profile and care instructions, kennel calendar, grooming queue and staff task dashboard."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking & Vaccine Upload",
+        "description": "Book grooming or boarding and upload vaccine records.",
+        "kind": "web",
+        "steps": [
+          "Pick service and dates",
+          "Upload records",
+          "Get confirmation"
+        ]
+      },
+      {
+        "title": "Pet Report Cards",
+        "description": "Send photos and notes after each groom or stay.",
+        "kind": "app",
+        "steps": [
+          "Staff take photos",
+          "Add notes",
+          "Owner gets the report"
+        ]
+      },
+      {
+        "title": "Kennel Availability Calendar",
+        "description": "See kennel availability by date.",
+        "kind": "software",
+        "steps": [
+          "Bookings fill the calendar",
+          "See open spots",
+          "Avoid overbooking"
+        ]
+      },
+      {
+        "title": "Rebooking Reminders",
+        "description": "Approved reminders for regular grooms.",
+        "kind": "automation",
+        "steps": [
+          "Track last groom",
+          "Send reminder",
+          "Owner books"
+        ]
+      },
+      {
+        "title": "Retail & Food Inventory",
+        "description": "Track pet food and retail items.",
+        "kind": "software",
+        "steps": [
+          "Log sales",
+          "Flag low stock",
+          "Reorder"
+        ]
+      }
     ]
   },
   {
@@ -1696,6 +5180,58 @@
       {
         "title": "Custom app development",
         "description": "Matter task lists, deadlines, time entries, secure file sharing and existing practice-management integrations."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Case Inquiry Intake Form",
+        "description": "Prospective clients submit case details for conflict review.",
+        "kind": "web",
+        "steps": [
+          "Submit inquiry",
+          "Staff reviews",
+          "Consultation is booked"
+        ]
+      },
+      {
+        "title": "Consultation Scheduling",
+        "description": "Book consultations by practice area.",
+        "kind": "web",
+        "steps": [
+          "Pick practice area",
+          "Choose time",
+          "Get confirmation"
+        ]
+      },
+      {
+        "title": "Client Document Portal",
+        "description": "Clients upload documents securely.",
+        "kind": "app",
+        "steps": [
+          "Client uploads documents",
+          "Staff reviews",
+          "Case file updates"
+        ]
+      },
+      {
+        "title": "Case Status Updates",
+        "description": "Approved status updates to clients.",
+        "kind": "automation",
+        "steps": [
+          "Case milestone occurs",
+          "Update is sent",
+          "Client knows next steps"
+        ]
+      },
+      {
+        "title": "Practice Area Pages",
+        "description": "Pages for each practice area and location.",
+        "kind": "seo",
+        "steps": [
+          "Publish pages",
+          "Update Google profile",
+          "Track inquiries"
+        ]
       }
     ]
   },
@@ -1722,6 +5258,58 @@
         "title": "Custom app development",
         "description": "Client document checklist, monthly close dashboard, time tracking and accounting-system integrations."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Client Document Upload Portal",
+        "description": "Clients upload receipts, statements and tax forms.",
+        "kind": "app",
+        "steps": [
+          "Client uploads documents",
+          "Staff organizes",
+          "Missing items are flagged"
+        ]
+      },
+      {
+        "title": "Tax Season Reminders",
+        "description": "Approved reminders for documents and deadlines.",
+        "kind": "automation",
+        "steps": [
+          "Set deadlines",
+          "Send reminders",
+          "Track responses"
+        ]
+      },
+      {
+        "title": "Engagement & E-Signature",
+        "description": "Send engagement letters for signature online.",
+        "kind": "web",
+        "steps": [
+          "Send the engagement letter",
+          "Client signs",
+          "File is stored"
+        ]
+      },
+      {
+        "title": "Monthly Close Checklist",
+        "description": "Track each client's monthly close.",
+        "kind": "software",
+        "steps": [
+          "Checklist per client",
+          "Tasks are completed",
+          "Manager reviews"
+        ]
+      },
+      {
+        "title": "Service Packages Page",
+        "description": "Clear packages for bookkeeping, payroll and tax.",
+        "kind": "web",
+        "steps": [
+          "Visitors compare packages",
+          "Request a consult",
+          "Lead is tracked"
+        ]
+      }
     ]
   },
   {
@@ -1746,6 +5334,58 @@
       {
         "title": "Custom app development",
         "description": "Policy renewal dashboard, carrier integrations, client document workflows and agent task management."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Quote Request",
+        "description": "Prospects request auto, home or business quotes.",
+        "kind": "web",
+        "steps": [
+          "Enter basic details",
+          "Agent reviews",
+          "Quote is sent"
+        ]
+      },
+      {
+        "title": "Renewal Reminders",
+        "description": "Approved renewal and review reminders.",
+        "kind": "automation",
+        "steps": [
+          "Policy renewal approaches",
+          "Reminder is sent",
+          "Review is booked"
+        ]
+      },
+      {
+        "title": "Certificate Request Portal",
+        "description": "Business clients request certificates of insurance.",
+        "kind": "web",
+        "steps": [
+          "Client submits the request",
+          "Staff prepares it",
+          "Certificate is sent"
+        ]
+      },
+      {
+        "title": "Claims Help Page",
+        "description": "Guide clients to report claims and contact carriers.",
+        "kind": "web",
+        "steps": [
+          "Client picks the claim type",
+          "Sees steps and contacts",
+          "Agent is notified"
+        ]
+      },
+      {
+        "title": "Cross-Sell Campaigns",
+        "description": "Approved messages about bundling policies.",
+        "kind": "automation",
+        "steps": [
+          "Identify single-policy clients",
+          "Send approved message",
+          "Agent follows up"
+        ]
       }
     ]
   },
@@ -1772,6 +5412,58 @@
         "title": "Custom app development",
         "description": "Resident and owner portals, inspection photos, work orders, lease records and rent-system integrations."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Tenant Portal",
+        "description": "Tenants pay rent and submit maintenance requests.",
+        "kind": "app",
+        "steps": [
+          "Tenant logs in",
+          "Pays rent or requests repair",
+          "Gets updates"
+        ]
+      },
+      {
+        "title": "Maintenance Work Orders",
+        "description": "Assign and track repairs with vendors.",
+        "kind": "software",
+        "steps": [
+          "Request comes in",
+          "Vendor is assigned",
+          "Completion is confirmed"
+        ]
+      },
+      {
+        "title": "Vacancy Listings & Showings",
+        "description": "List units and book showings online.",
+        "kind": "web",
+        "steps": [
+          "Publish the listing",
+          "Prospects book showings",
+          "Applications are collected"
+        ]
+      },
+      {
+        "title": "Owner Reporting Dashboard",
+        "description": "Owners see rent, expenses and occupancy.",
+        "kind": "software",
+        "steps": [
+          "Sync financials",
+          "Generate reports",
+          "Share with owners"
+        ]
+      },
+      {
+        "title": "Lease Renewal Reminders",
+        "description": "Approved reminders for upcoming lease renewals.",
+        "kind": "automation",
+        "steps": [
+          "Lease end approaches",
+          "Reminder is sent",
+          "Renewal is tracked"
+        ]
+      }
     ]
   },
   {
@@ -1796,6 +5488,58 @@
       {
         "title": "Custom app development",
         "description": "Borrower checklist, loan pipeline, document status and integrations with approved loan origination systems."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Pre-Approval Application Start",
+        "description": "Secure form to start a pre-approval.",
+        "kind": "web",
+        "steps": [
+          "Borrower submits basics",
+          "Broker reviews",
+          "Documents are requested"
+        ]
+      },
+      {
+        "title": "Document Checklist Portal",
+        "description": "Borrowers upload required documents.",
+        "kind": "app",
+        "steps": [
+          "See the checklist",
+          "Upload documents",
+          "Track what is missing"
+        ]
+      },
+      {
+        "title": "Loan Status Updates",
+        "description": "Approved updates as loans move to closing.",
+        "kind": "automation",
+        "steps": [
+          "Status changes",
+          "Update is sent",
+          "Borrower knows next steps"
+        ]
+      },
+      {
+        "title": "Realtor Partner Updates",
+        "description": "Keep referring agents informed.",
+        "kind": "automation",
+        "steps": [
+          "Milestone occurs",
+          "Agent is notified",
+          "Closing is coordinated"
+        ]
+      },
+      {
+        "title": "Rate Watch Alerts",
+        "description": "Opt-in alerts when rates reach a target.",
+        "kind": "automation",
+        "steps": [
+          "Client sets a target",
+          "Broker monitors",
+          "Alert is sent"
+        ]
       }
     ]
   },
@@ -1822,6 +5566,58 @@
         "title": "Custom app development",
         "description": "Client engagement dashboard, deliverable approvals, utilization tracking and reporting tools."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Discovery Call Booking",
+        "description": "Prospects book discovery calls online.",
+        "kind": "web",
+        "steps": [
+          "Pick a time",
+          "Answer intake questions",
+          "Get confirmation"
+        ]
+      },
+      {
+        "title": "Client Project Portal",
+        "description": "Share deliverables, timelines and updates.",
+        "kind": "app",
+        "steps": [
+          "Post deliverables",
+          "Client reviews",
+          "Feedback is tracked"
+        ]
+      },
+      {
+        "title": "Proposal Builder",
+        "description": "Build proposals from templates.",
+        "kind": "software",
+        "steps": [
+          "Pick services",
+          "Generate the proposal",
+          "Client signs"
+        ]
+      },
+      {
+        "title": "Case Study Pages",
+        "description": "Pages describing approved past work.",
+        "kind": "web",
+        "steps": [
+          "Publish case studies",
+          "Visitors read",
+          "Request a call"
+        ]
+      },
+      {
+        "title": "Lead Nurture Emails",
+        "description": "Approved emails for leads not ready yet.",
+        "kind": "automation",
+        "steps": [
+          "Lead opts in",
+          "Emails go out",
+          "Ready leads are flagged"
+        ]
+      }
     ]
   },
   {
@@ -1846,6 +5642,58 @@
       {
         "title": "Custom app development",
         "description": "Drawing revision register, submittal workflows, project hours and client review dashboards."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Project Inquiry Form",
+        "description": "Clients submit project scope and site details.",
+        "kind": "web",
+        "steps": [
+          "Submit project details",
+          "Firm reviews",
+          "Meeting is booked"
+        ]
+      },
+      {
+        "title": "Project Portfolio",
+        "description": "Showcase projects by type.",
+        "kind": "web",
+        "steps": [
+          "Upload approved projects",
+          "Filter by type",
+          "Request info"
+        ]
+      },
+      {
+        "title": "Drawing Review & Approval Portal",
+        "description": "Clients review and comment on drawings.",
+        "kind": "app",
+        "steps": [
+          "Upload drawings",
+          "Client comments",
+          "Revisions are tracked"
+        ]
+      },
+      {
+        "title": "Project Time & Billing Tracker",
+        "description": "Track hours by project and phase.",
+        "kind": "software",
+        "steps": [
+          "Log hours",
+          "Compare to fees",
+          "Generate invoices"
+        ]
+      },
+      {
+        "title": "Permit Submission Tracker",
+        "description": "Track permits and review comments.",
+        "kind": "software",
+        "steps": [
+          "Log submissions",
+          "Track comments",
+          "Record approvals"
+        ]
       }
     ]
   },
@@ -1872,6 +5720,58 @@
         "title": "Custom app development",
         "description": "Applicant tracking, shift assignments, credential expiry, timesheets and employer reporting."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Job Board & Applications",
+        "description": "Post jobs and collect applications.",
+        "kind": "web",
+        "steps": [
+          "Post jobs",
+          "Candidates apply",
+          "Recruiters review"
+        ]
+      },
+      {
+        "title": "Candidate Onboarding Portal",
+        "description": "Candidates complete paperwork online.",
+        "kind": "app",
+        "steps": [
+          "Send onboarding",
+          "Candidate completes forms",
+          "Recruiter approves"
+        ]
+      },
+      {
+        "title": "Shift Scheduling App",
+        "description": "Workers accept shifts on their phones.",
+        "kind": "app",
+        "steps": [
+          "Post shifts",
+          "Workers accept",
+          "Client is notified"
+        ]
+      },
+      {
+        "title": "Timesheet & Approval Workflow",
+        "description": "Collect and approve hours for payroll.",
+        "kind": "automation",
+        "steps": [
+          "Worker submits hours",
+          "Client approves",
+          "Payroll is prepared"
+        ]
+      },
+      {
+        "title": "Client Job Order Portal",
+        "description": "Clients request workers online.",
+        "kind": "web",
+        "steps": [
+          "Client submits an order",
+          "Recruiter fills it",
+          "Client is notified"
+        ]
+      }
     ]
   },
   {
@@ -1896,6 +5796,58 @@
       {
         "title": "Custom app development",
         "description": "Guard shift scheduling, checkpoint logs, incident reporting and client dashboards with access controls."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Guard Tour & Patrol App",
+        "description": "Guards check in at checkpoints and log incidents.",
+        "kind": "app",
+        "steps": [
+          "Scan checkpoints",
+          "Log incidents",
+          "Supervisor reviews"
+        ]
+      },
+      {
+        "title": "Incident Reporting",
+        "description": "Digital incident reports with photos.",
+        "kind": "app",
+        "steps": [
+          "Guard fills report",
+          "Photos are attached",
+          "Client receives it"
+        ]
+      },
+      {
+        "title": "Shift Scheduling",
+        "description": "Schedule guards across sites.",
+        "kind": "software",
+        "steps": [
+          "Build schedules",
+          "Guards confirm",
+          "Fill open shifts"
+        ]
+      },
+      {
+        "title": "Client Service Portal",
+        "description": "Clients see patrol logs and reports.",
+        "kind": "app",
+        "steps": [
+          "Client logs in",
+          "Views reports",
+          "Requests service"
+        ]
+      },
+      {
+        "title": "Security Quote Request",
+        "description": "Businesses request a security assessment.",
+        "kind": "web",
+        "steps": [
+          "Submit site details",
+          "Assessment is booked",
+          "Proposal is sent"
+        ]
       }
     ]
   },
@@ -1922,6 +5874,58 @@
         "title": "Custom app development",
         "description": "Multi-site service dashboard, inspections, subcontractor records, recurring tasks and performance reporting."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Service Request Portal",
+        "description": "Business clients submit and track service requests.",
+        "kind": "app",
+        "steps": [
+          "Client submits a request",
+          "Tech is assigned",
+          "Completion is confirmed"
+        ]
+      },
+      {
+        "title": "Preventive Maintenance Scheduler",
+        "description": "Schedule recurring service for contract clients.",
+        "kind": "software",
+        "steps": [
+          "Set service intervals",
+          "Visits are scheduled",
+          "Records are kept"
+        ]
+      },
+      {
+        "title": "Contract & Renewal Tracker",
+        "description": "Track service contracts and renewal dates.",
+        "kind": "software",
+        "steps": [
+          "Log contracts",
+          "Track renewals",
+          "Send reminders"
+        ]
+      },
+      {
+        "title": "Technician Mobile App",
+        "description": "Techs see job details and complete reports on site.",
+        "kind": "app",
+        "steps": [
+          "Open the job",
+          "Complete the report",
+          "Client signs"
+        ]
+      },
+      {
+        "title": "Commercial Proposal Page",
+        "description": "Businesses request bids online.",
+        "kind": "web",
+        "steps": [
+          "Submit facility details",
+          "Walkthrough is booked",
+          "Bid is sent"
+        ]
+      }
     ]
   },
   {
@@ -1946,6 +5950,58 @@
       {
         "title": "Custom app development",
         "description": "Client gallery delivery, proof selection, editing queue, contracts and production calendar."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Session Booking & Deposits",
+        "description": "Book sessions and pay deposits online.",
+        "kind": "web",
+        "steps": [
+          "Pick a package",
+          "Book a date",
+          "Pay a deposit"
+        ]
+      },
+      {
+        "title": "Client Gallery Delivery",
+        "description": "Deliver photos in private online galleries.",
+        "kind": "app",
+        "steps": [
+          "Upload the gallery",
+          "Client views and selects",
+          "Downloads or orders prints"
+        ]
+      },
+      {
+        "title": "Contract & Questionnaire",
+        "description": "Send contracts and planning questionnaires.",
+        "kind": "automation",
+        "steps": [
+          "Booking triggers contract",
+          "Client signs",
+          "Questionnaire is completed"
+        ]
+      },
+      {
+        "title": "Portfolio by Category",
+        "description": "Showcase weddings, portraits and commercial work.",
+        "kind": "web",
+        "steps": [
+          "Upload work",
+          "Visitors filter",
+          "Request info"
+        ]
+      },
+      {
+        "title": "Mini Session Promotions",
+        "description": "Promote seasonal mini sessions.",
+        "kind": "ads",
+        "steps": [
+          "Announce dates",
+          "Target locally",
+          "Fill time slots"
+        ]
       }
     ]
   },
@@ -1972,6 +6028,58 @@
         "title": "Custom app development",
         "description": "Learning portal, attendance, assignments, progress reports and tutor scheduling with appropriate privacy protections."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Session Booking",
+        "description": "Students book tutoring sessions.",
+        "kind": "web",
+        "steps": [
+          "Choose subject and tutor",
+          "Book a time",
+          "Get reminders"
+        ]
+      },
+      {
+        "title": "Student Progress Reports",
+        "description": "Share progress notes with parents.",
+        "kind": "app",
+        "steps": [
+          "Tutor logs progress",
+          "Report is generated",
+          "Parent views it"
+        ]
+      },
+      {
+        "title": "Online Course Platform",
+        "description": "Sell and deliver online courses.",
+        "kind": "web",
+        "steps": [
+          "Enroll in a course",
+          "Watch lessons",
+          "Track completion"
+        ]
+      },
+      {
+        "title": "Package Billing",
+        "description": "Bill for session packages automatically.",
+        "kind": "automation",
+        "steps": [
+          "Package is purchased",
+          "Sessions are tracked",
+          "Renewal is prompted"
+        ]
+      },
+      {
+        "title": "Placement Assessment",
+        "description": "Short online assessment to place students.",
+        "kind": "web",
+        "steps": [
+          "Student takes assessment",
+          "Results are reviewed",
+          "Plan is recommended"
+        ]
+      }
     ]
   },
   {
@@ -1996,6 +6104,58 @@
       {
         "title": "Custom app development",
         "description": "Authorized pickup check-in, attendance, staff ratio alerts, tuition integrations and secure parent messaging."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Enrollment & Waitlist",
+        "description": "Families apply and join waitlists online.",
+        "kind": "web",
+        "steps": [
+          "Submit application",
+          "Join waitlist",
+          "Get notified of openings"
+        ]
+      },
+      {
+        "title": "Parent Daily Report App",
+        "description": "Share meals, naps and photos with parents.",
+        "kind": "app",
+        "steps": [
+          "Staff log activities",
+          "Add photos",
+          "Parents see updates"
+        ]
+      },
+      {
+        "title": "Tuition Billing",
+        "description": "Recurring tuition billing and receipts.",
+        "kind": "automation",
+        "steps": [
+          "Billing date arrives",
+          "Invoice is sent",
+          "Payment is collected"
+        ]
+      },
+      {
+        "title": "Check-In & Check-Out",
+        "description": "Digital sign-in with authorized pickup list.",
+        "kind": "app",
+        "steps": [
+          "Parent checks in",
+          "Staff verify pickup",
+          "Records are kept"
+        ]
+      },
+      {
+        "title": "Tour Booking",
+        "description": "Families book center tours.",
+        "kind": "web",
+        "steps": [
+          "Pick a time",
+          "Get confirmation",
+          "Reminder is sent"
+        ]
       }
     ]
   },
@@ -2022,6 +6182,58 @@
         "title": "Custom app development",
         "description": "Student attendance, tuition, rehearsal calendar, practice resources and costume or instrument inventory."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Class Registration",
+        "description": "Students register for classes and terms.",
+        "kind": "web",
+        "steps": [
+          "Choose classes",
+          "Register and pay",
+          "Get schedule"
+        ]
+      },
+      {
+        "title": "Recital & Event Ticketing",
+        "description": "Sell recital tickets online.",
+        "kind": "web",
+        "steps": [
+          "Buy tickets",
+          "Get digital ticket",
+          "Scan at the door"
+        ]
+      },
+      {
+        "title": "Tuition & Autopay",
+        "description": "Recurring tuition payments.",
+        "kind": "automation",
+        "steps": [
+          "Term starts",
+          "Billing recurs",
+          "Receipts are sent"
+        ]
+      },
+      {
+        "title": "Attendance Tracking",
+        "description": "Track attendance and makeup classes.",
+        "kind": "app",
+        "steps": [
+          "Teacher marks attendance",
+          "Makeups are tracked",
+          "Parents are notified"
+        ]
+      },
+      {
+        "title": "Teacher Scheduling",
+        "description": "Schedule private lessons by teacher.",
+        "kind": "software",
+        "steps": [
+          "Set availability",
+          "Students book",
+          "Reminders go out"
+        ]
+      }
     ]
   },
   {
@@ -2046,6 +6258,58 @@
       {
         "title": "Custom app development",
         "description": "Event workspace with budget, guest counts, seating, vendor contracts and run-of-show checklist."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Event Inquiry & Budget Form",
+        "description": "Clients share event type, guest count and budget.",
+        "kind": "web",
+        "steps": [
+          "Submit event details",
+          "Planner reviews",
+          "Consultation is booked"
+        ]
+      },
+      {
+        "title": "Client Planning Portal",
+        "description": "Share timelines, vendors and checklists.",
+        "kind": "app",
+        "steps": [
+          "Client logs in",
+          "Reviews plan",
+          "Approves choices"
+        ]
+      },
+      {
+        "title": "Vendor Directory & Coordination",
+        "description": "Manage vendor contacts and confirmations.",
+        "kind": "software",
+        "steps": [
+          "Add vendors",
+          "Confirm details",
+          "Send day-of timeline"
+        ]
+      },
+      {
+        "title": "Day-Of Timeline App",
+        "description": "Share run-of-show with staff and vendors.",
+        "kind": "app",
+        "steps": [
+          "Publish timeline",
+          "Team sees updates",
+          "Tasks are checked off"
+        ]
+      },
+      {
+        "title": "Budget Tracker",
+        "description": "Track event spending against budget.",
+        "kind": "software",
+        "steps": [
+          "Log expenses",
+          "Compare to budget",
+          "Share with the client"
+        ]
       }
     ]
   },
@@ -2072,6 +6336,58 @@
         "title": "Custom app development",
         "description": "Booking calendar, equipment checklist, playlist request portal and performance balance tracker."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Availability & Booking Form",
+        "description": "Clients check dates and request booking.",
+        "kind": "web",
+        "steps": [
+          "Check the date",
+          "Submit details",
+          "Get a quote"
+        ]
+      },
+      {
+        "title": "Song Request & Planning Portal",
+        "description": "Clients submit must-play and do-not-play lists.",
+        "kind": "app",
+        "steps": [
+          "Client fills planner",
+          "DJ reviews",
+          "Timeline is finalized"
+        ]
+      },
+      {
+        "title": "Contract & Deposit",
+        "description": "Send contracts and collect deposits online.",
+        "kind": "automation",
+        "steps": [
+          "Booking is confirmed",
+          "Contract is signed",
+          "Deposit is paid"
+        ]
+      },
+      {
+        "title": "Equipment Inventory",
+        "description": "Track speakers, lights and gear per event.",
+        "kind": "software",
+        "steps": [
+          "Assign gear to events",
+          "Check out and back",
+          "Flag repairs"
+        ]
+      },
+      {
+        "title": "Event Highlight Reels",
+        "description": "Promote performances with short video ads.",
+        "kind": "ads",
+        "steps": [
+          "Capture highlights",
+          "Build reels",
+          "Promote locally"
+        ]
+      }
     ]
   },
   {
@@ -2096,6 +6412,58 @@
       {
         "title": "Custom app development",
         "description": "White-label client dashboard, content calendar, creative approvals and campaign data integrations."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Client Reporting Dashboard",
+        "description": "Share campaign results with clients in one dashboard.",
+        "kind": "software",
+        "steps": [
+          "Connect data sources",
+          "Build dashboards",
+          "Share with clients"
+        ]
+      },
+      {
+        "title": "Content Approval Workflow",
+        "description": "Clients approve posts and ads before publishing.",
+        "kind": "app",
+        "steps": [
+          "Upload drafts",
+          "Client approves",
+          "Content is scheduled"
+        ]
+      },
+      {
+        "title": "Lead Intake & Proposal",
+        "description": "Prospects request proposals online.",
+        "kind": "web",
+        "steps": [
+          "Submit needs",
+          "Discovery call is booked",
+          "Proposal is sent"
+        ]
+      },
+      {
+        "title": "Task & Project Tracker",
+        "description": "Track deliverables per client.",
+        "kind": "software",
+        "steps": [
+          "Create tasks",
+          "Assign team",
+          "Track deadlines"
+        ]
+      },
+      {
+        "title": "Case Study Pages",
+        "description": "Pages showing approved client results.",
+        "kind": "web",
+        "steps": [
+          "Publish case studies",
+          "Visitors read",
+          "Request a call"
+        ]
       }
     ]
   },
@@ -2122,6 +6490,58 @@
         "title": "Custom app development",
         "description": "Sponsor CRM, production calendar, asset approvals, link tracking and revenue dashboard."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Link-in-Bio Website",
+        "description": "A branded page with links, products and contact.",
+        "kind": "web",
+        "steps": [
+          "Add links and products",
+          "Share the page",
+          "Track clicks"
+        ]
+      },
+      {
+        "title": "Brand Partnership Inquiry Form",
+        "description": "Brands submit collaboration requests.",
+        "kind": "web",
+        "steps": [
+          "Brand submits request",
+          "Creator reviews",
+          "Rates are sent"
+        ]
+      },
+      {
+        "title": "Merch Store",
+        "description": "Sell merch online.",
+        "kind": "web",
+        "steps": [
+          "List products",
+          "Fans order",
+          "Orders are fulfilled"
+        ]
+      },
+      {
+        "title": "Content Calendar",
+        "description": "Plan and schedule posts across platforms.",
+        "kind": "software",
+        "steps": [
+          "Plan posts",
+          "Schedule",
+          "Track performance"
+        ]
+      },
+      {
+        "title": "Email & Fan List",
+        "description": "Build an email list and send updates.",
+        "kind": "automation",
+        "steps": [
+          "Fans sign up",
+          "Updates go out",
+          "Track opens"
+        ]
+      }
     ]
   },
   {
@@ -2146,6 +6566,58 @@
       {
         "title": "Custom app development",
         "description": "Production queue, material yield estimates, job tickets, machine scheduling and order costing."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Order & File Upload",
+        "description": "Customers order and upload print files.",
+        "kind": "web",
+        "steps": [
+          "Choose product",
+          "Upload file",
+          "Approve proof"
+        ]
+      },
+      {
+        "title": "Proof Approval Workflow",
+        "description": "Send proofs for customer approval.",
+        "kind": "automation",
+        "steps": [
+          "Proof is created",
+          "Customer approves",
+          "Job goes to print"
+        ]
+      },
+      {
+        "title": "Job Status Tracker",
+        "description": "Track jobs from proof to pickup.",
+        "kind": "software",
+        "steps": [
+          "Job stages update",
+          "Customer is notified",
+          "Pickup is confirmed"
+        ]
+      },
+      {
+        "title": "Price Calculator",
+        "description": "Instant prices by size, quantity and material.",
+        "kind": "web",
+        "steps": [
+          "Pick options",
+          "See price",
+          "Place order"
+        ]
+      },
+      {
+        "title": "Business Reorder Portal",
+        "description": "Business customers reorder cards and signs.",
+        "kind": "app",
+        "steps": [
+          "Customer logs in",
+          "Reorders",
+          "Proof is skipped if unchanged"
+        ]
       }
     ]
   },
@@ -2172,6 +6644,58 @@
         "title": "Custom app development",
         "description": "Donor and volunteer management, attendance, grant reporting and role-based program dashboards."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Online Donations",
+        "description": "Accept one-time and recurring donations.",
+        "kind": "web",
+        "steps": [
+          "Donor picks amount",
+          "Gives online",
+          "Receipt is sent"
+        ]
+      },
+      {
+        "title": "Volunteer Sign-Up & Scheduling",
+        "description": "Volunteers sign up for shifts.",
+        "kind": "app",
+        "steps": [
+          "Post shifts",
+          "Volunteers sign up",
+          "Reminders go out"
+        ]
+      },
+      {
+        "title": "Event Registration",
+        "description": "Register attendees for events and fundraisers.",
+        "kind": "web",
+        "steps": [
+          "Publish event",
+          "Attendees register",
+          "Check in at the door"
+        ]
+      },
+      {
+        "title": "Donor Thank-You Workflow",
+        "description": "Approved thank-you messages and updates.",
+        "kind": "automation",
+        "steps": [
+          "Donation arrives",
+          "Thank-you is sent",
+          "Impact update follows"
+        ]
+      },
+      {
+        "title": "Impact Reporting Page",
+        "description": "Share program results and stories.",
+        "kind": "web",
+        "steps": [
+          "Publish updates",
+          "Supporters read",
+          "Share and donate"
+        ]
+      }
     ]
   },
   {
@@ -2196,6 +6720,58 @@
       {
         "title": "Custom app development",
         "description": "MVP development, customer dashboard, secure accounts, payments and analytics integrations as needed."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "MVP Web App",
+        "description": "Build a first version of your product to test with users.",
+        "kind": "app",
+        "steps": [
+          "Define core features",
+          "Build the MVP",
+          "Gather user feedback"
+        ]
+      },
+      {
+        "title": "Landing Page & Waitlist",
+        "description": "Validate demand with a landing page and waitlist.",
+        "kind": "web",
+        "steps": [
+          "Publish the page",
+          "Collect sign-ups",
+          "Measure interest"
+        ]
+      },
+      {
+        "title": "Investor Update Dashboard",
+        "description": "Track metrics for investor updates.",
+        "kind": "software",
+        "steps": [
+          "Connect data",
+          "Build dashboard",
+          "Share updates"
+        ]
+      },
+      {
+        "title": "Onboarding Email Sequence",
+        "description": "Approved onboarding emails for new users.",
+        "kind": "automation",
+        "steps": [
+          "User signs up",
+          "Emails go out",
+          "Track activation"
+        ]
+      },
+      {
+        "title": "Admin Panel",
+        "description": "Internal tools to manage users and data.",
+        "kind": "software",
+        "steps": [
+          "Manage users",
+          "Review data",
+          "Handle support"
+        ]
       }
     ]
   },
@@ -2222,6 +6798,58 @@
         "title": "Custom app development",
         "description": "Client workspace, project tracking, time logs, invoice integrations and resource delivery."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Personal Booking Page",
+        "description": "Clients book time with you online.",
+        "kind": "web",
+        "steps": [
+          "Share your page",
+          "Client books",
+          "Reminders go out"
+        ]
+      },
+      {
+        "title": "Invoice & Payment Automation",
+        "description": "Send invoices and collect payments automatically.",
+        "kind": "automation",
+        "steps": [
+          "Work is completed",
+          "Invoice is sent",
+          "Payment is collected"
+        ]
+      },
+      {
+        "title": "Client Portal",
+        "description": "Share files and updates with clients.",
+        "kind": "app",
+        "steps": [
+          "Upload files",
+          "Client reviews",
+          "Messages are tracked"
+        ]
+      },
+      {
+        "title": "Portfolio Website",
+        "description": "Show your work and services.",
+        "kind": "web",
+        "steps": [
+          "Publish portfolio",
+          "Visitors browse",
+          "Request contact"
+        ]
+      },
+      {
+        "title": "Referral Tracker",
+        "description": "Track referrals and thank-yous.",
+        "kind": "software",
+        "steps": [
+          "Log referrals",
+          "Track outcomes",
+          "Send thanks"
+        ]
+      }
     ]
   },
   {
@@ -2246,6 +6874,58 @@
       {
         "title": "Custom app development",
         "description": "Bill-of-materials tracking, work orders, quality checks, lot traceability and inventory or ERP integrations."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Dealer & Distributor Portal",
+        "description": "Dealers place orders and check availability.",
+        "kind": "app",
+        "steps": [
+          "Dealer logs in",
+          "Checks stock",
+          "Places order"
+        ]
+      },
+      {
+        "title": "Production Scheduling Board",
+        "description": "Plan production runs and track progress.",
+        "kind": "software",
+        "steps": [
+          "Enter orders",
+          "Schedule production",
+          "Track completion"
+        ]
+      },
+      {
+        "title": "Raw Material Inventory",
+        "description": "Track raw materials and reorder points.",
+        "kind": "software",
+        "steps": [
+          "Log usage",
+          "Flag low stock",
+          "Create purchase orders"
+        ]
+      },
+      {
+        "title": "Quality Inspection App",
+        "description": "Record inspections with photos.",
+        "kind": "app",
+        "steps": [
+          "Inspect batch",
+          "Record results",
+          "Flag issues"
+        ]
+      },
+      {
+        "title": "Product Catalog & Spec Sheets",
+        "description": "Online catalog with downloadable specs.",
+        "kind": "web",
+        "steps": [
+          "Browse products",
+          "Download specs",
+          "Request a quote"
+        ]
       }
     ]
   },
@@ -2272,6 +6952,58 @@
         "title": "Custom app development",
         "description": "Buyer portal, purchase orders, warehouse stock, pick lists and supplier performance dashboard."
       }
+    ],
+    "ideas": [
+      {
+        "title": "B2B Ordering Portal",
+        "description": "Customers place orders with their pricing.",
+        "kind": "app",
+        "steps": [
+          "Customer logs in",
+          "Sees their pricing",
+          "Places order"
+        ]
+      },
+      {
+        "title": "Warehouse Pick & Pack App",
+        "description": "Pick orders by scanning barcodes.",
+        "kind": "app",
+        "steps": [
+          "Order is released",
+          "Items are scanned",
+          "Order ships"
+        ]
+      },
+      {
+        "title": "Backorder Notifications",
+        "description": "Approved notices when items are back in stock.",
+        "kind": "automation",
+        "steps": [
+          "Item is restocked",
+          "Customers are notified",
+          "Orders resume"
+        ]
+      },
+      {
+        "title": "Sales Rep Route Planner",
+        "description": "Plan rep visits and log orders on the road.",
+        "kind": "app",
+        "steps": [
+          "Plan visits",
+          "Log orders",
+          "Sync to the office"
+        ]
+      },
+      {
+        "title": "Credit & Invoice Tracker",
+        "description": "Track credit limits and overdue invoices.",
+        "kind": "software",
+        "steps": [
+          "Sync invoices",
+          "Flag overdue",
+          "Send reminders"
+        ]
+      }
     ]
   },
   {
@@ -2297,6 +7029,58 @@
         "title": "Custom app development",
         "description": "Multi-location management with permissions, operational checklists, sales reporting and franchise resource portal."
       }
+    ],
+    "ideas": [
+      {
+        "title": "Multi-Location Website",
+        "description": "Location pages with local details under one brand.",
+        "kind": "web",
+        "steps": [
+          "Add each location",
+          "Local pages publish",
+          "Visitors find nearest"
+        ]
+      },
+      {
+        "title": "Location Performance Dashboard",
+        "description": "Compare sales and metrics across locations.",
+        "kind": "software",
+        "steps": [
+          "Sync data",
+          "Compare locations",
+          "Spot trends"
+        ]
+      },
+      {
+        "title": "Operations Checklist App",
+        "description": "Daily checklists and audits for each location.",
+        "kind": "app",
+        "steps": [
+          "Staff complete checklists",
+          "Managers review",
+          "Issues are flagged"
+        ]
+      },
+      {
+        "title": "Franchise Inquiry Pipeline",
+        "description": "Track prospective franchisee inquiries.",
+        "kind": "software",
+        "steps": [
+          "Inquiry arrives",
+          "Stages are tracked",
+          "Follow-ups are scheduled"
+        ]
+      },
+      {
+        "title": "Local Ads by Location",
+        "description": "Run ads for each location from one account.",
+        "kind": "ads",
+        "steps": [
+          "Set budgets per location",
+          "Launch local ads",
+          "Compare results"
+        ]
+      }
     ]
   },
   {
@@ -2321,6 +7105,58 @@
       {
         "title": "Custom app development",
         "description": "Build custom mobile apps, customer portals, dashboards or internal software around your biggest workflow bottleneck."
+      }
+    ],
+    "ideas": [
+      {
+        "title": "Online Booking or Quote Form",
+        "description": "Let customers book or request a quote online.",
+        "kind": "web",
+        "steps": [
+          "Customer submits the request",
+          "You review",
+          "Appointment is set"
+        ]
+      },
+      {
+        "title": "Customer Follow-up Automation",
+        "description": "Approved follow-ups after inquiries and jobs.",
+        "kind": "automation",
+        "steps": [
+          "Inquiry or job ends",
+          "Follow-up is sent",
+          "Responses are tracked"
+        ]
+      },
+      {
+        "title": "Simple Inventory or Job Tracker",
+        "description": "Track stock or jobs in one place.",
+        "kind": "software",
+        "steps": [
+          "Add items or jobs",
+          "Update status",
+          "Review reports"
+        ]
+      },
+      {
+        "title": "Google Profile Optimization",
+        "description": "Keep hours, photos and services accurate on Google.",
+        "kind": "seo",
+        "steps": [
+          "Audit the profile",
+          "Update details",
+          "Track calls"
+        ]
+      },
+      {
+        "title": "Local Promotions",
+        "description": "Promote your business to nearby customers.",
+        "kind": "ads",
+        "steps": [
+          "Pick the offer",
+          "Target locally",
+          "Track results"
+        ]
       }
     ]
   }
