@@ -123,8 +123,8 @@ export default function CityLanding({ city }: { city: City }) {
               ))}
             </ul>
             <div className="border-t border-[#e5e7eb] pt-5">
-              <p className="text-[13px] text-dark"><strong className="text-[20px] font-extrabold">$599</strong> + $150/mo for simple sites</p>
-              <p className="text-[12px] text-muted mt-1">Custom builds and web apps are quoted individually. You get the price before any work starts.</p>
+              <p className="text-[15px] font-bold text-dark">Fixed quote before any work starts</p>
+              <p className="text-[12px] text-muted mt-1">Start with a free 30-minute call. Hosting, updates and support are available on a monthly plan.</p>
             </div>
           </div>
         </div>

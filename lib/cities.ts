@@ -72,7 +72,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with businesses in Port Orange, or only Daytona Beach?', a: "Port Orange is right next door, so yes. I'm based in Daytona Beach and work with businesses across Volusia County. Most of the process happens by phone and email anyway, and I can meet in person when that helps." },
       { q: 'How long until my Port Orange business shows up on Google?', a: "It depends on your trade and how many competitors are already well set up nearby. A new site can be indexed within days, but ranking well in the map results usually takes steady work over months, not weeks. Before you spend anything, I'll show you where you stand today and what it would take." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Bigger custom builds and web apps are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Bigger custom builds and web apps are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'Web design in Port Orange: what local businesses need', href: '/blog/web-design-port-orange-what-local-businesses-need' },
   },
@@ -104,7 +104,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with Ormond Beach businesses?', a: "Yes. I'm based in Daytona Beach, a few minutes south, and work with businesses on both the beachside and the mainland." },
       { q: 'My business gets most of its work from referrals. Do I still need a better website?', a: "Referrals still check you out online before they call. If your site is slow, out of date or hard to use on a phone, some of them won't call. A good site turns referrals into booked work and helps new people find you too." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'Web design in Ormond Beach: what local businesses need', href: '/blog/web-design-ormond-beach-what-local-businesses-need' },
   },
@@ -136,7 +136,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Can a website help my vacation rental get direct bookings?', a: "It can give repeat guests and referrals a way to book with you directly, which avoids some platform fees, and it lets you present the property your own way. Most owners keep their listings too; the site works alongside them. I'll be honest about whether it's worth it for your property before you spend anything." },
       { q: 'Do you work with shops and restaurants on Flagler Ave and Canal St?', a: "Yes. For shops and restaurants the essentials are simple: fast on a phone, current hours, a real menu or product photos, and directions. I'll tell you plainly whether you need a custom site or whether a simpler setup will do." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Booking systems and bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Booking systems and bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'Web design in New Smyrna Beach: what local businesses need', href: '/blog/web-design-new-smyrna-beach-what-local-businesses-need' },
   },
@@ -168,7 +168,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with DeLand and West Volusia businesses?', a: "Yes. I'm based in Daytona Beach and work with businesses across Volusia County, including DeLand, Lake Helen and Orange City. Most of the process happens by phone and email, and I can meet in person when that helps." },
       { q: 'I mostly get customers from word of mouth. Why invest in a website?', a: "People who hear about you still look you up before they call. A clear, fast site turns that word of mouth into booked work, and it helps people outside your circle find you too." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'Web design in DeLand: what local businesses need', href: '/blog/web-design-deland-what-local-businesses-need' },
   },
@@ -200,7 +200,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with Palm Coast businesses?', a: "Yes. I'm based in Daytona Beach and work with businesses up the coast in Flagler County, including Palm Coast and Flagler Beach. Most of the process happens by phone and email." },
       { q: 'How do I get my Palm Coast business to show up on Google Maps?', a: "It comes down to a complete, accurate Google Business Profile, a website that clearly says what you do and where, consistent business details across the web, and real reviews. I set up the website and profile side properly and show you how to keep the reviews coming." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'Web design in Palm Coast: what local businesses need', href: '/blog/web-design-palm-coast-what-local-businesses-need' },
   },
@@ -232,7 +232,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with Deltona businesses?', a: "Yes. I'm based in Daytona Beach and work with businesses across Volusia County, including Deltona, DeBary and Orange City. Most of the process happens by phone and email, and I can meet in person when that helps." },
       { q: 'Can you build my website in English and Spanish?', a: "Yes. For a lot of Deltona businesses a Spanish version is worth having, because it reaches customers your competitors aren't talking to. I'll set it up so Google can show the right language to the right searcher. If you have someone who can check the Spanish copy, even better." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Bilingual sites and bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Bilingual sites and bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'The website checklist for home service businesses', href: '/blog/home-services-website-checklist' },
   },
@@ -264,7 +264,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with Edgewater businesses?', a: "Yes. I'm based in Daytona Beach and work with businesses across Volusia County, including Edgewater, New Smyrna Beach and Oak Hill. Most of the process happens by phone and email, and I can meet in person when that helps." },
       { q: 'Can you build a website for my fishing charter?', a: "Yes. A charter site needs real photos, clear trip options and prices, and an easy way to book or check dates. I'll also set up your Google Business Profile so you show up when visitors search for charters near New Smyrna and the Mosquito Lagoon." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Online booking and bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Online booking and bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'Google Business Profile checklist for Florida businesses', href: '/blog/google-business-profile-checklist-florida' },
   },
@@ -295,7 +295,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with DeBary businesses?', a: "Yes. I'm based in Daytona Beach and work with businesses across Volusia County, including DeBary, Deltona and Orange City. Most of the process happens by phone and email, and I can meet in person when that helps." },
       { q: 'Can customers book or request a quote from my site after hours?', a: "Yes. Online booking, quote request forms and instant text or email notifications are all things I build, so a commuter who finds you at 9pm can still become a customer that night." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Booking systems and bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Booking systems and bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'The website checklist for home service businesses', href: '/blog/home-services-website-checklist' },
   },
@@ -327,7 +327,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with Orange City businesses?', a: "Yes. I'm based in Daytona Beach and work with businesses across Volusia County, including Orange City, DeLand and Deltona. Most of the process happens by phone and email, and I can meet in person when that helps." },
       { q: 'I run a medical or dental office. Can you build a site for that?', a: "Yes. A practice site needs clear services, hours, insurance information and a simple way to request an appointment. Patient forms that collect health information need extra care, and I'll tell you plainly what's appropriate for your setup before we build anything." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'Google Business Profile checklist for Florida businesses', href: '/blog/google-business-profile-checklist-florida' },
   },
@@ -359,7 +359,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with South Daytona businesses?', a: "Yes. I'm based in Daytona Beach, a few minutes away, and work with businesses across Volusia County. I'm happy to meet in person." },
       { q: 'How do I compete with Daytona Beach and Port Orange businesses in search?', a: "Make your location and service area unmistakable: a complete Google Business Profile, a site that names South Daytona and the neighborhoods you serve, and steady real reviews. I set up the website and profile side and show you how to keep reviews coming." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'Google Business Profile checklist for Florida businesses', href: '/blog/google-business-profile-checklist-florida' },
   },
@@ -391,7 +391,7 @@ export const cities: Record<string, City> = {
     faqs: [
       { q: 'Do you work with Holly Hill businesses?', a: "Yes. I'm based in Daytona Beach, right next door, and work with businesses across Volusia County. I'm happy to meet in person." },
       { q: 'I get most of my work from referrals. Do I need a better website?', a: "Referrals still check you out online before they call. If your site is slow, out of date or hard to use on a phone, some of them won't call. A good site turns referrals into booked work and helps new customers find you too." },
-      { q: 'What does a website cost?', a: 'Simple sites start at $599 plus $150 a month, which covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
+      { q: 'What does a website cost?', a: 'Every project gets a fixed quote after a free call, and an optional monthly plan covers hosting, updates and support. Bigger custom builds are quoted individually after a free call, so you know the price before any work starts.' },
     ],
     guide: { title: 'The contractor website checklist', href: '/blog/contractor-website-checklist' },
   },
