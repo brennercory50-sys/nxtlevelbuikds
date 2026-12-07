@@ -65,20 +65,20 @@ export default function Home() {
           </div>
 
           {/* Display headline — Bebas, already loaded for the other page H1s.
-              Keeps "Daytona Beach" in the H1: the reference hero this is modeled
-              on has no city, but dropping it would undo the local SEO fix. */}
+              The owner's chosen line. "Daytona Beach" stays in the eyebrow above,
+              the paragraph below and the page title, which carry the local SEO. */}
           <h1
             className="font-normal uppercase text-white max-w-[18ch] mb-5 md:mb-6 text-[clamp(44px,8.5vw,104px)] leading-[0.88] tracking-[0.01em] [text-shadow:0_2px_30px_rgba(0,0,0,0.5)]"
             style={{ fontFamily: 'var(--font-bebas)' }}
           >
-            Take your Daytona Beach business
+            Take your business
             <span className="block bg-gradient-to-r from-[#8ec5ff] via-[#3b8cff] to-[#1a6eff] bg-clip-text text-transparent [text-shadow:none]">
-              to the next level.
+              to the NXT level.
             </span>
           </h1>
 
           <p className="text-[16px] md:text-[17px] text-white/75 leading-relaxed max-w-xl mb-3">
-            Websites, web apps, and local SEO for trades, salons, and bars across Volusia County — built to get you found and get the phone ringing.
+            Custom websites, local SEO and automation for Daytona Beach and Volusia County businesses. Built by one local guy, live in about a week.
           </p>
 
           <p className="text-[13px] md:text-[14px] text-white/50 mb-7 max-w-xl">
@@ -86,18 +86,18 @@ export default function Home() {
           </p>
 
           {/* CTAs — phone is a first-class action, not a footnote */}
-          <div className="flex gap-3 flex-wrap items-center">
-            <Link href="/contact" className="inline-flex items-center gap-2.5 bg-accent hover:bg-accent2 text-white font-bold text-[15px] px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 shadow-[0_6px_28px_rgba(26,110,255,0.45)]">
+          <div className="flex flex-col sm:flex-row gap-3 sm:flex-wrap sm:items-center">
+            <Link href="/contact" className="inline-flex justify-center items-center gap-2.5 bg-accent hover:bg-accent2 text-white font-bold text-[15px] px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 shadow-[0_6px_28px_rgba(26,110,255,0.45)]">
               Get a Quote
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </Link>
 
-            <a href="tel:+13863164008" className="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold text-[15px] px-8 py-4 rounded-full border border-white/25 transition-all">
+            <a href="tel:+13863164008" className="inline-flex justify-center items-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold text-[15px] px-8 py-4 rounded-full border border-white/25 transition-all">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               Call (386) 316-4008
             </a>
 
-            <Link href="/work" className="inline-flex items-center gap-2 text-white/80 hover:text-white font-bold text-[15px] px-3 py-4 transition-colors">
+            <Link href="/work" className="inline-flex justify-center items-center gap-2 text-white/80 hover:text-white font-bold text-[15px] px-3 py-4 transition-colors">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
               View Our Work
             </Link>
@@ -127,20 +127,19 @@ export default function Home() {
               {[
                 { icon: (
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+                  </svg>
+                ), number:'$599', label:'Sites From' },
+                { icon: (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                   </svg>
-                ), number:'7 Days', label:'Avg Website Launch' },
+                ), number:'~7 Days', label:'To Launch' },
                 { icon: (
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
                   </svg>
                 ), number:'90+', label:'PageSpeed Target' },
-                { icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
-                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-                  </svg>
-                ), number:'3 Yrs', label:'Industry Experience' },
               ].map((s, i) => (
                 <div key={s.label} className={`flex flex-col md:flex-row md:items-center md:gap-3 py-1 text-center md:text-left ${i > 0 ? 'border-l border-white/10 md:ml-10 md:pl-10 pl-2' : ''}`}>
                   <span className="hidden md:block text-[#5b9bff] opacity-80">{s.icon}</span>
@@ -166,7 +165,7 @@ export default function Home() {
             <div className="w-px h-4 bg-[#e5e7eb] hidden sm:block" />
             <div className="flex items-center gap-1.5">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6eff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span className="text-[13px] font-semibold text-dark">Live in 7 Days</span>
+              <span className="text-[13px] font-semibold text-dark">Price Before Work Starts</span>
             </div>
             <div className="w-px h-4 bg-[#e5e7eb] hidden sm:block" />
             <div className="flex items-center gap-1.5">
