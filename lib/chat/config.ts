@@ -22,7 +22,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'web-design',
     triggers: ['how much', 'how much does a website cost', 'website pricing', 'web design cost', 'how much for a website', 'price of a website', 'what does a website cost', 'website package', 'pricing website', 'cost to build a website'],
     priority: 5,
-    response: "Great question! Simple sites start at **$599** with a **$150/mo** growth plan — or you can pay upfront for a one-time build. Custom builds are quoted individually based on scope.\n\nMost of our clients invest in a site that starts paying for itself right away. What kind of business do you run?",
+    response: "Great question! Every site is quoted individually after a free call, so you get a fixed price before any work starts. You can pay upfront for a one-time build or use a monthly growth plan that covers hosting, updates and support.\n\nMost of our clients invest in a site that starts paying for itself right away. What kind of business do you run?",
     service: 'web-design',
     qualifyingQuestion: 'What industry is your business in?',
   },
@@ -234,7 +234,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'pricing',
     triggers: ['pricing', 'how much', 'cost', 'price', 'investment', 'what are your rates', 'packages', 'plans', 'how much do you charge', 'what do you charge', 'fee', 'fees', 'rate'],
     priority: 2,
-    response: "Our pricing depends on the service. Here's a quick overview:\n\n**🌐 Web Design** — Simple sites from $599 + $150/mo growth plan; custom builds quoted individually\n**📈 SEO** — $497/mo+\n**📊 Google Ads** — $497/mo + ad spend\n**🤖 AI Automation** — $1,500 to $15,000+\n\nWhich service are you most interested in? I can give you more specific details.",
+    response: "Our pricing depends on the service. Here's a quick overview:\n\n**🌐 Web Design** — Fixed quote after a free call; monthly growth plan available\n**📈 SEO** — $497/mo+\n**📊 Google Ads** — $497/mo + ad spend\n**🤖 AI Automation** — $1,500 to $15,000+\n\nWhich service are you most interested in? I can give you more specific details.",
   },
   {
     id: 'payment-plans',
@@ -319,7 +319,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'objections',
     triggers: ['too expensive', 'too much', 'cant afford', 'out of my budget', 'expensive', 'overpriced', 'pricey', 'not cheap', 'budget tight'],
     priority: 5,
-    response: "I understand budget is always a consideration. Here's the thing — a professional website and marketing aren't an expense, they're an **investment** that pays for itself.\n\n• A $599 website that brings in 5 new clients = **huge ROI**\n• SEO at $497/mo that doubles your traffic = **pays for itself in one client**\n\nWe also offer **payment plans** to make it manageable. And we start with a free consultation to make sure there's a fit before any investment.\n\nWhat would make the investment work for you?",
+    response: "I understand budget is always a consideration. Here's the thing — a professional website and marketing aren't an expense, they're an **investment** that pays for itself.\n\n• A website that brings in 5 new clients = **huge ROI**\n• SEO at $497/mo that doubles your traffic = **pays for itself in one client**\n\nWe also offer **payment plans** to make it manageable. And we start with a free consultation to make sure there's a fit before any investment.\n\nWhat would make the investment work for you?",
   },
   {
     id: 'objection-not-now',

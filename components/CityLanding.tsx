@@ -123,8 +123,8 @@ export default function CityLanding({ city }: { city: City }) {
               ))}
             </ul>
             <div className="border-t border-[#e5e7eb] pt-5">
-              <p className="text-[13px] text-dark"><strong className="text-[20px] font-extrabold">$599</strong> + $150/mo for simple sites</p>
-              <p className="text-[12px] text-muted mt-1">Custom builds and web apps are quoted individually. You get the price before any work starts.</p>
+              <p className="text-[15px] font-bold text-dark">Fixed quote before any work starts</p>
+              <p className="text-[12px] text-muted mt-1">Start with a free 30-minute call. Hosting, updates and support are available on a monthly plan.</p>
             </div>
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function CityLanding({ city }: { city: City }) {
                 <h3 className="font-bold text-[16px] text-dark mb-2">{ind.name}</h3>
                 <p className="text-[14px] text-muted leading-relaxed flex-1">{ind.note}</p>
                 {ind.guide && (
-                  <Link href={ind.guide.href} className="mt-4 text-[13px] font-semibold text-accent hover:underline">{ind.guide.label} →</Link>
+                  <Link href={ind.guide.href} className="min-h-[44px] inline-flex items-center mt-4 text-[13px] font-semibold text-accent hover:underline">{ind.guide.label} →</Link>
                 )}
               </div>
             ))}
@@ -211,7 +211,7 @@ export default function CityLanding({ city }: { city: City }) {
           <h2 className="text-[32px] font-normal text-white mb-3" style={{ fontFamily: 'var(--font-bebas)' }}>Ready to Grow Your {city.name} Business?</h2>
           <p className="text-white text-[15px] mb-8 max-w-md mx-auto">Free 30-minute call, no commitment. I&apos;ll look at your current site and your local competition and tell you honestly what would help.</p>
           <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-accent font-bold text-[14px] px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors">Book a Free Call →</Link>
-          <a href="tel:+13863164008" className="inline-flex items-center gap-2 text-white text-[14px] font-semibold ml-4">or call (386) 316-4008</a>
+          <a href="tel:+13863164008" className="min-h-[44px] inline-flex items-center gap-2 text-white text-[14px] font-semibold ml-4">or call (386) 316-4008</a>
         </div>
       </section>
     </main>

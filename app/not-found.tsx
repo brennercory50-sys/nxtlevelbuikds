@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="min-h-[80vh] flex items-center justify-center bg-white">
-      <div className="container-site max-w-lg mx-auto text-center py-20">
+      <div className="container-site w-full max-w-lg mx-auto text-center py-20">
         <span className="text-[120px] font-extrabold text-[#e5e7eb] leading-none block mb-2">404</span>
         <p className="eyebrow text-center" style={{marginBottom:'8px'}}>Page Not Found</p>
         <h1 className="text-[clamp(24px,3.5vw,36px)] font-extrabold text-dark leading-tight mb-4">

@@ -183,3 +183,9 @@ input[type='range']::-moz-range-thumb {
   a[href]::after { content: ' (' attr(href) ')'; font-size: 0.8em; }
   a[href^="#"]::after, a[href^="tel:"]::after, a[href^="mailto:"]::after { content: none; }
 }
+
+/* iOS Safari zooms the page into any form field with text under 16px and
+   leaves it zoomed. Keep every field at 16px on phones. */
+@media (max-width: 639px) {
+  input, select, textarea { font-size: 16px !important; }
+}

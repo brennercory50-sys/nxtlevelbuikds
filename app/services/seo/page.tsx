@@ -65,7 +65,7 @@ export default function SEO() {
         <HeroBackdrop />
         <div className="container-site relative z-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-x-14 items-center">
           <div>
-          <Link href="/services" className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
+          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
             ← All Services
           </Link>
           <p className="hero-eyebrow">Local SEO · Daytona Beach, FL</p>
@@ -186,7 +186,7 @@ export default function SEO() {
           <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-accent font-bold text-[14px] px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors">
             Book a Free SEO Consultation →
           </Link>
-          <Link href="/free-seo-audit" className="inline-flex items-center gap-2 text-white text-[14px] font-semibold ml-4 underline underline-offset-4">
+          <Link href="/free-seo-audit" className="min-h-[44px] inline-flex items-center gap-2 text-white text-[14px] font-semibold ml-4 underline underline-offset-4">
             or get a free SEO audit
           </Link>
         </div>
