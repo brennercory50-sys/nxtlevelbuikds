@@ -72,7 +72,7 @@ export default function Work() {
             Real businesses, real builds. Results get added to each project once there&apos;s enough data to report them honestly.
           </p>
 
-          <DeviceShowcase projects={projects.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, image: p.image, industry: p.industry }))} />
+          <DeviceShowcase projects={allProjects.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, image: p.image, industry: p.industry }))} />
 
           {categories.length > 1 && (
           <div className="flex gap-2 flex-wrap mb-10 justify-center">

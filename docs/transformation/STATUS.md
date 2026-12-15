@@ -26,3 +26,8 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - V2 GitHub CI 49621225759 passed. Add solid NXT letter geometry to the native WebGL renderer; retain CSS word when GPU unavailable. Simulated metal, not photorealistic environment maps.
 - Extend dimensional service scenes to web design, AI, SEO and Google Ads; add showroom to work page; refine shared nav and keyboard dropdown controls.
 - No dependency or hosting changes. Browser/physical iPhone validation pending; no deployment. Replacing existing service hero photos on web design and SEO is an intentional design decision for the signature aesthetic; original assets remain in git.
+
+## Fifth increment — acceptance and fixes
+- Correct portfolio showroom data binding to existing allProjects alias; improve Escape and focus-exit navigation behavior; avoid redundant canvas resize clears.
+- Add isolated browser CI: 8 local routes × desktop Chromium, emulated iPhone WebKit and 320px reduced-motion Chromium, screenshots and JSON evidence. Tests check HTTP response, visible heading, overflow, JavaScript errors, interactive controls and desktop WebGL initialization. Test-only Playwright version pinned; no application dependency or lockfile changes.
+- Browser suite is newly authored, not yet run at commit time. WebKit emulation is not a physical iPhone test. No external calls or actual form submissions in this suite. Standard public-repository GitHub-hosted runner selected; no Railway service created.

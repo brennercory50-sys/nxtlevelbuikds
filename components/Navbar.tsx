@@ -64,8 +64,8 @@ export default function Navbar() {
           </li>
 
           {/* Services dropdown trigger */}
-          <li className="relative" onMouseEnter={onServicesEnter} onMouseLeave={onServicesLeave}>
-            <button type="button" aria-expanded={servicesOpen} aria-controls="nxt-desktop-services" onClick={() => setServicesOpen(v => !v)} onKeyDown={e => { if (e.key === "Escape") setServicesOpen(false); }} className="flex items-center gap-1 text-[13px] font-semibold text-white/80 hover:text-white transition-colors">
+          <li className="relative" onMouseEnter={onServicesEnter} onMouseLeave={onServicesLeave} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setServicesOpen(false); }} onKeyDown={e => { if (e.key === "Escape") { setServicesOpen(false); e.currentTarget.querySelector("button")?.focus(); } }}>
+            <button type="button" aria-expanded={servicesOpen} aria-controls="nxt-desktop-services" onClick={() => setServicesOpen(v => !v)} className="flex items-center gap-1 text-[13px] font-semibold text-white/80 hover:text-white transition-colors">
               Services
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
                 className={`mt-px transition-transform duration-200 ${servicesOpen ? 'rotate-180' : ''}`}>

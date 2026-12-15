@@ -189,7 +189,8 @@ export default function RealtimeScene({variant}:{variant:Variant}){
       if(!el)return;
       const r=el.getBoundingClientRect();
       const ratio=Math.min(devicePixelRatio||1,1.5,850/Math.max(r.width,r.height,1));
-      el.width=Math.max(1,Math.round(r.width*ratio));el.height=Math.max(1,Math.round(r.height*ratio));
+      const width=Math.max(1,Math.round(r.width*ratio)),height=Math.max(1,Math.round(r.height*ratio));
+      if(el.width!==width||el.height!==height){el.width=width;el.height=height;}
       schedule();
     }
     function configure(){
