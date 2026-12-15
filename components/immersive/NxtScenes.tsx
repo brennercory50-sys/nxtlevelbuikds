@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useRef, type PointerEvent } from 'react';
+import dynamic from 'next/dynamic';
+import { useScrollDepth } from './useScrollDepth';
+const RealtimeScene = dynamic(() => import('./RealtimeScene'), { ssr: false });
 import Link from 'next/link';
 import Image from 'next/image';
 import styles from './immersive.module.css';
@@ -23,6 +26,7 @@ export function ChromeHero() {
   return (
     <div className={styles.chromeStage} onPointerMove={move} onPointerLeave={reset} aria-hidden="true">
       <div className={styles.halo} />
+      <RealtimeScene variant="chrome" />
       <div className={styles.orbit} />
       <div className={styles.orbitTwo} />
       <div className={styles.pedestal} />
@@ -55,6 +59,7 @@ export function IntelligenceSphere() {
     <section className={styles.aiSection} aria-labelledby="nxt-ai-heading">
       <div className={`container-site ${styles.aiGrid}`}>
         <div className={styles.sphereStage} aria-hidden="true">
+          <RealtimeScene variant="network" />
           <svg viewBox="0 0 320 320" className={styles.sphere} fill="none">
             <defs><radialGradient id="nxt-sphere-glow"><stop stopColor="#1677ff" stopOpacity=".5"/><stop offset="1" stopColor="#071427" stopOpacity=".12"/></radialGradient></defs>
             <circle cx="160" cy="160" r="107" fill="url(#nxt-sphere-glow)" stroke="#4d9bff" strokeWidth="1"/>
@@ -86,10 +91,11 @@ type ShowcaseProject = { slug:string; title:string; image?:string; industry:stri
 export function DeviceShowcase({ projects }: { projects:ShowcaseProject[] }) {
   const [active, setActive] = useState(0);
   const project = projects[active];
+  const depth = useScrollDepth();
   if (!project) return null;
   return (
     <div className={styles.showroom}>
-      <div className={styles.deviceStage}>
+      <div ref={depth} className={styles.deviceStage}>
         <div className={styles.devicePlatform} aria-hidden="true"/>
         <div className={styles.laptop} aria-hidden="true">
           <div className={styles.screen}>{project.image && <Image src={project.image} alt="" fill sizes="(max-width: 700px) 80vw, 560px" className={styles.screenImage}/>}</div>

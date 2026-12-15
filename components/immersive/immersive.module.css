@@ -54,3 +54,16 @@
 @media(max-width:900px){.heroLayout,.aiGrid,.showroom{grid-template-columns:1fr}.heroCopy h1{font-size:clamp(46px,9vw,88px)}.chromeStage{min-height:300px}.chromeWord{font-size:clamp(105px,26vw,200px)}.aiGrid{gap:20px}.showroom{gap:15px}.deviceStage{max-width:560px;width:100%;margin:auto}}
 @media(max-width:480px){.chromeStage{min-height:235px}.stageLabel{font-size:9px}.logoScene{margin-bottom:25px}.sphereStage{min-height:260px}.deviceStage{min-height:205px;padding-bottom:30px}.phone{border-width:3px;border-radius:13px}.screen{border-width:4px}.keyboard{height:12px}.showroom{padding:16px}.logoCaption{letter-spacing:.3em}.modeButtons button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.logoScene,.glassCard,.glassCard:hover,.iconTile{transition:none;transform:none}.laptop,.phone{transform:none}}
+
+/* V2: bounded WebGL enhancement and scroll-driven device perspective. */
+.realtimeCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;z-index:0}
+.realtimeCanvas[data-ready=true]{opacity:1}
+.realtimeCanvas[data-variant=chrome]{z-index:-1}
+.realtimeCanvas[data-variant=network][data-ready=true]+.sphere{opacity:.32}
+.sphereStage .nodeGrid{z-index:1}
+.deviceStage{--scroll-turn:0deg;--scroll-rise:0px}
+.laptop{transform:translateY(var(--scroll-rise)) rotateY(calc(-12deg + var(--scroll-turn))) rotateX(4deg)}
+.phone{transform:translateY(calc(var(--scroll-rise) * -1)) rotateY(calc(-15deg - var(--scroll-turn))) rotateZ(7deg)}
+.darkSection,.aiSection,.showroom{position:relative}
+.aiSection:before{content:'';position:absolute;top:0;left:15%;width:70%;height:1px;background:linear-gradient(90deg,transparent,#63c5ff,transparent);box-shadow:0 0 18px #338aff88;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.realtimeCanvas{display:none}.laptop,.phone{transform:none}}
