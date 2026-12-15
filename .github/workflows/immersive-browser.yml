@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -30,8 +30,9 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
       - name: Install isolated browser test dependency
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
-          npx playwright install --with-deps chromium webkit
+          npm install --prefix "$RUNNER_TEMP/nxt-browser" --no-save --package-lock=false playwright@1.56.1
+          ln -s "$RUNNER_TEMP/nxt-browser/node_modules" tests/node_modules
+          "$RUNNER_TEMP/nxt-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
       - name: Start and test local production build
         run: |
           npm run start -- --hostname 127.0.0.1 > /tmp/nxt-preview.log 2>&1 &
