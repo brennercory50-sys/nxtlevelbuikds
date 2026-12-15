@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
 import ServiceScene from '@/components/immersive/ServiceScene';
+import HeroPhoto from '@/components/HeroPhoto';
 import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
@@ -93,7 +94,10 @@ export default function SEO() {
             ))}
           </div>
           </div>
-          <ServiceScene variant="seo" />
+          <div className={immersive.photoScene}>
+            <HeroPhoto src="/images/hero-pier-aerial.webp" alt="Aerial view of Daytona Beach and the Main Street Pier" />
+            <div className={immersive.photoOverlay}><ServiceScene variant="seo" /></div>
+          </div>
         </div>
       </section>
 

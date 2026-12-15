@@ -36,3 +36,8 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Commit aa2cf4a87ce56c7ba511bca1f356797fed92e87e: lint and build passed (CI 49621962909); explicit tsc and build also passed in browser run 49621963192. Browser installation failed before tests because ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.56.1.
 - Pin browser runner to Ubuntu 24.04 and isolate Playwright installation in runner temp, so installing test tooling cannot mutate the application dependency tree. Re-run browser checks on the new commit. Previous test installation reported dependency advisories; actual locked application dependencies require separate audit and triage, not forced upgrades.
 - Existing Railway preview belongs to the separate coaster service. Do not repurpose it. No new hosting service or production deployment made. Standalone HTML concept preview was separately delivered in chat; its Chromium checks do not validate the full Next.js application.
+
+## Seventh increment — founder and original brand preservation
+- Restore original Daytona hero video behind the new dimensional hero, with original static photo retained. Rebalance overlays to show the photography.
+- Add existing founder portrait to the founder introduction, and restore the original desk and Daytona SEO photography together with dimensional graphics on those service pages.
+- Preserve all original pages, public business information, logo, footer, project records, images and videos. No invented portrait or client image. These changes are on the development branch; browser visual verification pending.

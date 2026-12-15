@@ -5,6 +5,7 @@ import { canonical, ogImage } from '@/lib/seo';
 import { CaseStudyCard } from '@/components/case-studies';
 import { projects } from '@/app/work/projects';
 import IntroLoader from '@/components/IntroLoader';
+import HeroVideo from '@/components/HeroVideo';
 import { ChromeHero, IntelligenceSphere, DeviceShowcase } from '@/components/immersive/NxtScenes';
 import immersive from '@/components/immersive/immersive.module.css';
 import Reviews from '@/components/Reviews';
@@ -43,6 +44,7 @@ export default function Home() {
       <section className={`relative min-h-[85vh] flex flex-col justify-between overflow-hidden bg-[#0d0f14] ${immersive.hero}`}>
         {/* Base layer — static image. Shows while the video loads, if it fails, and for reduced-motion users. */}
         <Image fill src="/images/hero-daytona-v2.webp" alt="Aerial view of the Main Street Pier in Daytona Beach" className="object-cover object-center md:object-[center_15%]" priority quality={75} sizes="100vw" />
+        <HeroVideo src="/videos/hero-daytona-v2.mp4" className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_15%] pointer-events-none" />
         <div className={immersive.heroWash} aria-hidden="true" />
 
         <div className={`container-site relative z-10 flex-1 py-10 md:py-20 ${immersive.heroLayout}`}>
@@ -169,7 +171,13 @@ export default function Home() {
       {/* WHAT I DO — carries the detail the hero signature can't hold */}
       <section className="bg-white py-12 md:py-14 border-b border-[#e5e7eb]">
         <div className="container-site">
-          <div className="max-w-2xl mx-auto text-center">
+          <div className={immersive.founderGrid}>
+            <div className={immersive.founderPhoto}>
+              <Image src="/images/hero-about-cory.webp" alt="Cory Brenner, founder of NXT Level Builds" fill sizes="(min-width: 900px) 380px, 100vw" className={immersive.founderImage} />
+            </div>
+            <div>
+            <p className="eyebrow">Meet the founder</p>
+            <h2 className="section-title text-[clamp(28px,4vw,44px)] mb-4">Cory Brenner.</h2>
             <p className="text-[15px] md:text-[16px] text-dark leading-relaxed">
               I&apos;m Cory Brenner, and I build it all myself here in Daytona Beach — websites,
               web apps, and custom software. For three years I&apos;ve worked with trades, salons,
@@ -183,6 +191,8 @@ export default function Home() {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               Direct line: (386) 316-4008
             </a>
+            <div className="mt-3"><Link href="/about" className="inline-flex items-center min-h-[44px] text-accent font-semibold">More about NXT Level Builds →</Link></div>
+            </div>
           </div>
         </div>
       </section>

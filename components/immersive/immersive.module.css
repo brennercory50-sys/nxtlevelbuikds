@@ -87,3 +87,15 @@
 @media(max-width:900px){.serviceHeroGrid{grid-template-columns:1fr}.serviceScene{min-height:270px}}
 @media(max-width:480px){.serviceScene{min-height:245px}.scenePlanes{width:85%;transform:rotateX(6deg) rotateY(-9deg)}.scenePlane{padding:12px;gap:9px}}
 @media(prefers-reduced-motion:reduce){.scenePlanes,.scenePlane,.serviceCard,.serviceCard:hover{transform:none;transition:none}}
+
+/* Preserve original photography as an essential part of the NXT brand. */
+.heroWash{background:linear-gradient(90deg,rgba(3,8,17,.94) 0%,rgba(4,10,22,.80) 48%,rgba(3,14,33,.36) 100%),linear-gradient(0deg,#070d18b0,transparent 40%)}
+.founderGrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,64px);max-width:1000px;margin:auto}
+.founderPhoto{position:relative;aspect-ratio:4/3;isolation:isolate;border-radius:16px;border:1px solid #9ab7d9;background:#11243b;box-shadow:0 7px 0 #c7d9ef,0 20px 35px #14345d29;overflow:hidden}
+.founderImage{object-fit:cover;object-position:center}
+.photoScene{position:relative;min-width:0}
+.photoOverlay{position:relative;margin-top:-50px}
+.photoOverlay .serviceScene{min-height:230px;margin-top:0}
+.photoOverlay .scenePlanes{width:min(75%,300px);gap:9px}
+.photoOverlay .scenePlane{padding:10px 14px}
+@media(max-width:900px){.heroWash{background:linear-gradient(180deg,#030811ec 0%,#071225b8 60%,#07122570)}.founderGrid{grid-template-columns:1fr;max-width:620px}.founderPhoto{max-width:420px;width:100%}.photoOverlay{margin-top:-35px}}

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
 import ServiceScene from '@/components/immersive/ServiceScene';
+import HeroPhoto from '@/components/HeroPhoto';
 import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
@@ -76,7 +77,10 @@ export default function WebDesign() {
             ))}
           </div>
           </div>
-          <ServiceScene variant="web" />
+          <div className={immersive.photoScene}>
+            <HeroPhoto src="/images/hero-desk-wide.webp" alt="Desk setup with a website open on the monitor" />
+            <div className={immersive.photoOverlay}><ServiceScene variant="web" /></div>
+          </div>
         </div>
       </section>
 
