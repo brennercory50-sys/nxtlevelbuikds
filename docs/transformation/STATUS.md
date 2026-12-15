@@ -21,3 +21,8 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Add lazy-loaded native WebGL torus mesh with simulated reflective shading and a rotating 3D network point/edge mesh. CSS chrome lettering and SVG remain as fallback; not photorealistic environment-mapped reflections.
 - GPU rendering is desktop fine-pointer only, caps internal canvas dimension at 850 pixels, limits animation to 4.2 seconds, repaints on scroll, pauses offscreen and when document hidden, handles reduced motion and context loss. Scroll transforms also support the CSS device frames.
 - No new npm dependencies or deployment costs. Browser rendering, shader compilation on actual devices, accessibility and performance are not yet verified. Third increment CI pending.
+
+## Fourth increment — Signature edition
+- V2 GitHub CI 49621225759 passed. Add solid NXT letter geometry to the native WebGL renderer; retain CSS word when GPU unavailable. Simulated metal, not photorealistic environment maps.
+- Extend dimensional service scenes to web design, AI, SEO and Google Ads; add showroom to work page; refine shared nav and keyboard dropdown controls.
+- No dependency or hosting changes. Browser/physical iPhone validation pending; no deployment. Replacing existing service hero photos on web design and SEO is an intentional design decision for the signature aesthetic; original assets remain in git.

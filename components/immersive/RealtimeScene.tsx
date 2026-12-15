@@ -34,11 +34,11 @@ varying vec3 vNormal;
 varying vec3 vPosition;
 uniform float uMode;
 void main(){
-  if(uMode>1.5){
+  if(uMode>1.5 && uMode<2.5){
     float d=length(gl_PointCoord-vec2(.5));
     if(d>.5) discard;
     gl_FragColor=vec4(mix(vec3(.15,.5,1.),vec3(.85,1.,1.),1.-smoothstep(0.,.4,d)),1.-smoothstep(.28,.5,d));
-  }else if(uMode>.5){
+  }else if(uMode>.5 && uMode<1.5){
     gl_FragColor=vec4(.20,.62,1.,.40);
   }else{
     vec3 n=normalize(vNormal);
@@ -65,6 +65,28 @@ function torus() {
     vertices.push(...a,...b,...c,...a,...c,...d);
   }
   return new Float32Array(vertices);
+}
+// Solid extruded letterforms made from oriented rectangular prisms.
+// Coordinates and normals are stored together for the existing GPU pipeline.
+function letterMesh(){
+  const out:number[]=[];
+  function beam(x1:number,y1:number,x2:number,y2:number,width=.13){
+    const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy);
+    const ux=dx/length,uy=dy/length,vx=-uy,vy=ux;
+    const cx=(x1+x2)/2,cy=(y1+y2)/2;
+    const p=(a:number,b:number,c:number)=>[cx+ux*a*length/2+vx*b*width/2,cy+uy*a*length/2+vy*b*width/2,c*.12];
+    const face=(a:number[],b:number[],c:number[],d:number[],n:number[])=>{for(const v of [a,b,c,a,c,d])out.push(...v,...n);};
+    face(p(-1,-1,1),p(1,-1,1),p(1,1,1),p(-1,1,1),[0,0,1]);
+    face(p(-1,1,-1),p(1,1,-1),p(1,-1,-1),p(-1,-1,-1),[0,0,-1]);
+    face(p(1,-1,-1),p(1,1,-1),p(1,1,1),p(1,-1,1),[ux,uy,0]);
+    face(p(-1,1,-1),p(-1,-1,-1),p(-1,-1,1),p(-1,1,1),[-ux,-uy,0]);
+    face(p(-1,1,-1),p(-1,1,1),p(1,1,1),p(1,1,-1),[vx,vy,0]);
+    face(p(1,-1,-1),p(1,-1,1),p(-1,-1,1),p(-1,-1,-1),[-vx,-vy,0]);
+  }
+  beam(-.92,-.38,-.92,.38);beam(-.92,.38,-.48,-.38);beam(-.48,-.38,-.48,.38);
+  beam(-.27,.38,.27,-.38);beam(-.27,-.38,.27,.38);
+  beam(.48,.38,.99,.38);beam(.735,.38,.735,-.38);
+  return new Float32Array(out);
 }
 function network(){
   const nodes:number[][]=[], lines:number[]=[];
@@ -99,7 +121,7 @@ function createRenderer(canvas:HTMLCanvasElement,variant:Variant){
   const position=gl.getAttribLocation(program,'aPosition'),normal=gl.getAttribLocation(program,'aNormal');
   if(position<0||normal<0){gl.deleteProgram(program);return null;}
   const angle=gl.getUniformLocation(program,'uAngle'),aspect=gl.getUniformLocation(program,'uAspect'),scale=gl.getUniformLocation(program,'uScale'),pointSize=gl.getUniformLocation(program,'uPointSize'),tilt=gl.getUniformLocation(program,'uTilt'),mode=gl.getUniformLocation(program,'uMode');
-  const data=variant==='chrome'? [{vertices:torus(),kind:gl.TRIANGLES,mode:0}]: (()=>{const n=network();return [{vertices:n.lines,kind:gl.LINES,mode:1},{vertices:n.nodes,kind:gl.POINTS,mode:2}];})();
+  const data=variant==='chrome'? [{vertices:torus(),kind:gl.TRIANGLES,mode:0},{vertices:letterMesh(),kind:gl.TRIANGLES,mode:3}]: (()=>{const n=network();return [{vertices:n.lines,kind:gl.LINES,mode:1},{vertices:n.nodes,kind:gl.POINTS,mode:2}];})();
   const buffers=data.map(item=>{
     const buffer=gl.createBuffer();
     if(buffer){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,item.vertices,gl.STATIC_DRAW);}
@@ -125,6 +147,11 @@ function createRenderer(canvas:HTMLCanvasElement,variant:Variant){
       gl.vertexAttribPointer(position,3,gl.FLOAT,false,24,0);
       gl.vertexAttribPointer(normal,3,gl.FLOAT,false,24,12);
       gl.uniform1f(mode,item.mode);
+      if(variant==='chrome'){
+        gl.uniform1f(angle,item.mode===3? .12+Math.sin(t*.001)*.20+progress*.18 : t*.0003+progress*.4);
+        gl.uniform1f(tilt,item.mode===3? -.09+progress*.10 : .94+progress*.12);
+        gl.uniform1f(scale,Math.min(item.mode===3?4.0:3.0,(item.mode===3?4.0:3.0)*width/height));
+      }
       gl.drawArrays(item.kind,0,item.vertices.length/6);
     }
   }
@@ -171,8 +198,9 @@ export default function RealtimeScene({variant}:{variant:Variant}){
       if(!visible||document.hidden)return;
       if(!renderer){
         try{renderer=createRenderer(el,variant);}catch{renderer=null;}
-        setReady(Boolean(renderer));if(!renderer)return;
+        if(!renderer){setReady(false);return;}
         start=-1;last=0;size();
+        renderer.draw(0,0);setReady(true);
       }
       schedule();
     }

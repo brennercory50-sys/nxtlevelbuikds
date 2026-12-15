@@ -67,3 +67,23 @@
 .darkSection,.aiSection,.showroom{position:relative}
 .aiSection:before{content:'';position:absolute;top:0;left:15%;width:70%;height:1px;background:linear-gradient(90deg,transparent,#63c5ff,transparent);box-shadow:0 0 18px #338aff88;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.realtimeCanvas{display:none}.laptop,.phone{transform:none}}
+
+/* V3: actual GPU letter mesh replaces only the decorative CSS word when available. */
+.chromeStage .realtimeCanvas[data-variant=chrome]{z-index:1;top:-5%;height:90%}
+.chromeStage .realtimeCanvas[data-ready=true]~.logoScene .chromeWord{opacity:0}
+.logoCaption,.stageLabel{position:relative;z-index:2}
+.stageLabel{position:absolute}
+.serviceScene{position:relative;isolation:isolate;display:grid;place-items:center;min-height:300px;perspective:1000px;margin:24px auto 0;width:min(100%,460px)}
+.serviceScene:before{content:'';position:absolute;inset:3%;border-radius:50%;background:radial-gradient(ellipse,#246ed64d,transparent 68%);z-index:-1}
+.scenePlanes{width:min(76%,310px);display:grid;gap:14px;transform-style:preserve-3d;transform:rotateX(13deg) rotateY(-19deg)}
+.scenePlane{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:14px;padding:16px;border:1px solid #628ec4;background:linear-gradient(140deg,#315981,#102139 62%);border-radius:13px;box-shadow:0 8px 0 #0d1b31,0 18px 26px #0006,inset 0 1px 0 #b4e2ff66;color:#eaf7ff;transform:translateZ(var(--layer-depth));font-size:13px;font-weight:700}
+.scenePlane i{display:grid;place-items:center;width:40px;height:40px;background:linear-gradient(135deg,#92d0ff,#235b9d);border:1px solid #b1daff;border-radius:10px;color:#102b49;font-size:19px;font-style:normal;box-shadow:0 4px 0 #14365d}
+.scenePlane small{display:block;font-size:10px;letter-spacing:.12em;color:#b3d4fa;margin-bottom:3px}
+.serviceHeroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:32px;align-items:center}
+.serviceHeroGrid>div{min-width:0}
+.serviceCard{background:linear-gradient(145deg,#fff,#f0f6ff);box-shadow:0 5px 0 #e0eaf7,0 12px 22px #122d5612;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.serviceCard:hover{border-color:#8eafda}
+@media(hover:hover) and (pointer:fine){.serviceCard:hover{transform:perspective(900px) rotateX(3deg) translateY(-4px);box-shadow:0 8px 0 #dce9fa,0 20px 30px #163d6b20}}
+@media(max-width:900px){.serviceHeroGrid{grid-template-columns:1fr}.serviceScene{min-height:270px}}
+@media(max-width:480px){.serviceScene{min-height:245px}.scenePlanes{width:85%;transform:rotateX(6deg) rotateY(-9deg)}.scenePlane{padding:12px;gap:9px}}
+@media(prefers-reduced-motion:reduce){.scenePlanes,.scenePlane,.serviceCard,.serviceCard:hover{transform:none;transition:none}}

@@ -2,6 +2,7 @@
 import { useState, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
+import styles from './immersive/navigation.module.css';
 
 const serviceItems: { icon: ReactNode; label: string; desc: string; href: string; badge?: string }[] = [
   {
@@ -48,7 +49,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-white/10" style={{ background: '#0d0f14' }}>
+    <nav className={`sticky top-0 z-50 border-b border-white/10 ${styles.nav}`}>
       <div className="container-site flex items-center justify-between h-16">
         <Link href="/" aria-label="NXT Level Builds home" onClick={() => setOpen(false)}>
           <Logo variant="dark" size="sm" />
@@ -64,7 +65,7 @@ export default function Navbar() {
 
           {/* Services dropdown trigger */}
           <li className="relative" onMouseEnter={onServicesEnter} onMouseLeave={onServicesLeave}>
-            <button className="flex items-center gap-1 text-[13px] font-semibold text-white/60 hover:text-white transition-colors">
+            <button type="button" aria-expanded={servicesOpen} aria-controls="nxt-desktop-services" onClick={() => setServicesOpen(v => !v)} onKeyDown={e => { if (e.key === "Escape") setServicesOpen(false); }} className="flex items-center gap-1 text-[13px] font-semibold text-white/80 hover:text-white transition-colors">
               Services
               <svg width="11" height="11" viewBox="0 0 12 12" fill="none"
                 className={`mt-px transition-transform duration-200 ${servicesOpen ? 'rotate-180' : ''}`}>
@@ -74,12 +75,13 @@ export default function Navbar() {
 
             {/* Dropdown panel */}
             <div
+              id="nxt-desktop-services"
               onMouseEnter={onServicesEnter}
               onMouseLeave={onServicesLeave}
               className={`absolute top-full left-1/2 -translate-x-1/2 mt-3.5 w-[295px] rounded-2xl border border-white/10 transition-all duration-200 ${
                 servicesOpen
-                  ? 'opacity-100 translate-y-0 pointer-events-auto'
-                  : 'opacity-0 -translate-y-1.5 pointer-events-none'
+                  ? 'visible opacity-100 translate-y-0 pointer-events-auto'
+                  : 'invisible opacity-0 -translate-y-1.5 pointer-events-none'
               }`}
               style={{
                 background: '#0d0f14',
@@ -125,7 +127,7 @@ export default function Navbar() {
           </li>
 
           {navLinks.map(l => (
-            <li key={l.href}>
+            <li key={l.label}>
               <Link href={l.href} className="text-[13px] font-semibold text-white/60 hover:text-white transition-colors">
                 {l.label}
               </Link>

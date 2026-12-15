@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
-import HeroPhoto from '@/components/HeroPhoto';
+import ServiceScene from '@/components/immersive/ServiceScene';
+import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
   title: 'Custom Web Design in Daytona Beach, FL',
@@ -75,7 +76,7 @@ export default function WebDesign() {
             ))}
           </div>
           </div>
-          <HeroPhoto src="/images/hero-desk-wide.webp" alt="Desk setup with a website open on the monitor" />
+          <ServiceScene variant="web" />
         </div>
       </section>
 
@@ -88,7 +89,7 @@ export default function WebDesign() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {deliverables.map(d => (
-              <div key={d.title} className="border border-[#e5e7eb] rounded-2xl p-7 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1 transition-all">
+              <div key={d.title} className={`border border-[#e5e7eb] rounded-2xl p-7 ${immersive.serviceCard}`}>
                 <div className="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center mb-4 text-accent">{d.icon}</div>
                 <h3 className="font-bold text-[15px] text-dark mb-2">{d.title}</h3>
                 <p className="text-[13px] text-muted leading-relaxed">{d.desc}</p>
