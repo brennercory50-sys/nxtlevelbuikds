@@ -5,7 +5,8 @@ import { canonical, ogImage } from '@/lib/seo';
 import { CaseStudyCard } from '@/components/case-studies';
 import { projects } from '@/app/work/projects';
 import IntroLoader from '@/components/IntroLoader';
-import HeroVideo from '@/components/HeroVideo';
+import { ChromeHero, IntelligenceSphere, DeviceShowcase } from '@/components/immersive/NxtScenes';
+import immersive from '@/components/immersive/immersive.module.css';
 import Reviews from '@/components/Reviews';
 import { cityLinks } from '@/lib/cities';
 
@@ -39,23 +40,13 @@ export default function Home() {
     <main>
       <IntroLoader />
       {/* HERO */}
-      <section className="relative min-h-[85vh] md:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#0d0f14]">
+      <section className={`relative min-h-[85vh] flex flex-col justify-between overflow-hidden bg-[#0d0f14] ${immersive.hero}`}>
         {/* Base layer — static image. Shows while the video loads, if it fails, and for reduced-motion users. */}
         <Image fill src="/images/hero-daytona-v2.webp" alt="Aerial view of the Main Street Pier in Daytona Beach" className="object-cover object-center md:object-[center_15%]" priority quality={75} sizes="100vw" />
-        {/* Hero video — loads after the page finishes loading so it never delays the
-            hero image above; fades in over it once playing. Portrait source, so desktop
-            shows a horizontal band; 15% keeps the pier in frame. */}
-        <HeroVideo
-          src="/videos/hero-daytona-v2.mp4"
-          className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_15%] pointer-events-none [filter:contrast(1.05)]"
-        />
-        {/* Cinematic gradients — darker behind the left/center text, lighter to the right; bottom fade for readability */}
-        {/* Overlays — dark behind the text, opening up to the right on desktop so the pier
-            and water stay recognizable. Phones get an even wash since text spans the width. */}
-        <div className="absolute inset-0 bg-black/45 md:bg-transparent md:bg-gradient-to-r md:from-black/85 md:via-black/45 md:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
+        <div className={immersive.heroWash} aria-hidden="true" />
 
-        <div className="container-site relative z-10 flex-1 flex flex-col justify-center py-10 md:py-20">
+        <div className={`container-site relative z-10 flex-1 py-10 md:py-20 ${immersive.heroLayout}`}>
+          <div className={immersive.heroCopy}>
           {/* Pill eyebrow */}
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-accent/50 bg-accent/10 backdrop-blur-sm px-4 py-1.5 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
@@ -115,6 +106,8 @@ export default function Home() {
               <span className="font-bold text-white">Cory Brenner</span> — I build every site myself.
             </p>
           </div>
+          </div>
+          <ChromeHero />
         </div>
 
         {/* Stats bar */}
@@ -195,20 +188,20 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section className="bg-white py-20">
+      <section className={`py-20 ${immersive.darkSection}`}>
         <div className="container-site">
           <p className="eyebrow">Services</p>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
-            <h2 className="section-title text-[clamp(28px,4vw,44px)]">What I Build<br />For <span className="text-accent">Local Businesses.</span></h2>
-            <p className="text-muted text-[15px] leading-relaxed max-w-sm flex-shrink-0">Websites, web apps, and the systems behind them — built to get your phone ringing and take busywork off your plate.</p>
+            <h2 className={`section-title text-[clamp(28px,4vw,44px)] ${immersive.lightTitle}`}>What I Build<br />For <span className="text-accent">Local Businesses.</span></h2>
+            <p className={`text-[15px] leading-relaxed max-w-sm flex-shrink-0 ${immersive.subtle}`}>Websites, web apps, and the systems behind them — built to get your phone ringing and take busywork off your plate.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
             {services.map(s => (
-              <Link key={s.title} href={s.href} className="group border border-[#e5e7eb] rounded-2xl p-7 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1 transition-all block">
-                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-5 text-accent">{s.icon}</div>
-                <h3 className="font-bold text-[16px] text-dark mb-2">{s.title}</h3>
-                <p className="text-[14px] text-muted leading-relaxed mb-4">{s.desc}</p>
-                <span className="text-[13px] font-semibold text-accent">Learn More →</span>
+              <Link key={s.title} href={s.href} className={`group rounded-2xl p-7 block ${immersive.glassCard}`}>
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${immersive.iconTile}`}>{s.icon}</div>
+                <h3 className="font-bold text-[16px] text-white mb-2">{s.title}</h3>
+                <p className={`text-[14px] leading-relaxed mb-4 ${immersive.subtle}`}>{s.desc}</p>
+                <span className="text-[13px] font-semibold text-[#a8d9ff]">Learn More →</span>
               </Link>
             ))}
           </div>
@@ -222,6 +215,8 @@ export default function Home() {
         </div>
       </section>
 
+      <IntelligenceSphere />
+
       {/* RECENT WORK */}
       <section className="bg-[#f8f9fc] border-y border-[#e5e7eb] py-16 md:py-20">
         <div className="container-site">
@@ -232,6 +227,7 @@ export default function Home() {
           <p className="text-muted text-[14px] text-center mb-10 max-w-lg mx-auto">
             A short list on purpose — every project here is real, including one of our own businesses.
           </p>
+          <DeviceShowcase projects={projects.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, image: p.image, industry: p.industry }))} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {projects.slice(0, 2).map(p => (
               <CaseStudyCard key={p.slug} project={p} />
@@ -309,7 +305,7 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-accent py-16">
+      <section className={`py-16 ${immersive.finalCta}`}>
         <div className="container-site text-center">
           <h2 className="text-[clamp(28px,4vw,40px)] font-normal text-white mb-3" style={{ fontFamily: 'var(--font-bebas)' }}>Ready to Get the Phone Ringing?</h2>
           <p className="text-white text-[15px] mb-8 max-w-md mx-auto">Free 30-minute call, no commitment. You&apos;ll get an honest answer about what&apos;s worth building.</p>
