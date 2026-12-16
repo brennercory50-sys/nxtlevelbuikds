@@ -145,3 +145,16 @@
 @media(max-width:900px){.signatureHome .heroLayout,.showroom{grid-template-columns:minmax(0,1fr)}.chromeStage{min-height:365px}.chromeWord{font-size:clamp(98px,24vw,210px)}.heroCopy h1{font-size:clamp(44px,10vw,82px)}.deviceStage{min-height:300px}.signatureHome .container-site{min-width:0}}
 @media(max-width:480px){.signatureHome .heroLayout{padding-inline:20px}.signatureHome .heroCopy{min-width:0;max-width:100%}.chromeStage{min-height:280px;max-width:100%}.stageIndex{font-size:8px;top:1%}.stageLabel{font-size:8px}.chromeWord{font-size:clamp(85px,24vw,140px)}.deviceStage{min-height:235px;padding-inline:8px}.showroom{padding:14px;max-width:100%}.keyboard{height:25px}.phone{border-width:3px}.founderGrid{min-width:0}.founderPhoto{aspect-ratio:4/3}.signatureHome .heroCopy h1{overflow-wrap:anywhere}.signatureHome .heroCopy a{max-width:100%;padding-inline:15px}.stageGrid,.deviceFloor{inset-inline:0}.halo{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.laptop,.phone,.keyboard{transform:none}.stageGrid,.deviceFloor{transform:none}}
+
+/* Keep fallback letter faces in one explicitly bounded box. WebKit may otherwise
+   misplace coplanar grid children inside a preserve-3d stacking context. */
+.chromeWord{display:block;width:100%;min-width:0;height:.95em}
+.chromeLayer,.chromeFace{position:absolute;inset:0;width:100%;text-align:center;line-height:.95;grid-area:auto}
+@media(max-width:900px),(pointer:coarse){
+  .chromeStage{perspective:none;overflow:hidden;contain:paint}
+  .logoScene{transform:none;transform-style:flat;min-width:0;max-width:100%}
+  .chromeWord{transform-style:flat;font-size:clamp(76px,23vw,190px)}
+  .chromeLayer{display:none}
+  .chromeFace{transform:none;filter:drop-shadow(1px 2px 0 #456b99) drop-shadow(2px 3px 0 #173453) drop-shadow(0 0 12px #65baff99)}
+  .logoCaption{transform:none}
+}

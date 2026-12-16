@@ -46,3 +46,8 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Prior CI 49623501231 passed. Browser run 49623501247: 23/24 passed; desktop WebGL initialized; iPhone WebKit homepage overflowed 39px. The current changes constrain the hero/mobile geometry and add detailed overflow diagnostics; a rerun is required to verify the fix.
 - New beveled extruded letter beams, procedural studio reflection shader, larger stage with lit platform and grid, dimensional keyboard and phone frames, continuous dark founder and portfolio sections with existing photos and screenshots.
 - No external visual assets or packages added. The procedural render is not a photorealistic baked model; comparison against the approved reference is pending browser screenshots. Existing content, links, and public assets retained. Production not deployed.
+
+## Ninth increment — targeted iPhone WebKit correction
+- Cinematic commit 18be197695932bb3b165e84be587f1ec9e9f1954 passed CI 49690893424, explicit TypeScript and build. Browser run 49690893500 passed 23/24 scenarios including desktop WebGL. The sole failure remained homepage iPhone WebKit overflow (390px viewport, 429px scroll width); diagnostics identified chromeLayer and chromeFace spans beyond the viewport.
+- Replace implicit layered grid layout with a bounded absolute-positioned letter box. Mobile/coarse-pointer fallback uses a single gradient face with layered shadows and a paint-contained stage instead of coplanar 3D spans. Desktop GPU rendering remains unchanged. No original content/assets removed.
+- Latest correction requires a fresh browser run; no physical iPhone or production release claimed. Rollback: revert this commit on development branch.
