@@ -26,6 +26,10 @@ export function ChromeHero() {
   return (
     <div className={styles.chromeStage} onPointerMove={move} onPointerLeave={reset} aria-hidden="true">
       <div className={styles.halo} />
+      <div className={styles.stageGrid} />
+      <div className={styles.lightBeam} />
+      <div className={styles.platformRim} />
+      <div className={styles.platformCore} />
       <RealtimeScene variant="chrome" />
       <div className={styles.orbit} />
       <div className={styles.orbitTwo} />
@@ -37,6 +41,7 @@ export function ChromeHero() {
         </div>
         <div className={styles.logoCaption}>LEVEL BUILDS</div>
       </div>
+      <div className={styles.stageIndex}><span>01</span><i/> <span>NXT SIGNATURE</span></div>
       <span className={styles.stageLabel}>DESIGN / INTELLIGENCE / GROWTH</span>
     </div>
   );
@@ -97,11 +102,14 @@ export function DeviceShowcase({ projects }: { projects:ShowcaseProject[] }) {
     <div className={styles.showroom}>
       <div ref={depth} className={styles.deviceStage}>
         <div className={styles.devicePlatform} aria-hidden="true"/>
+        <div className={styles.deviceHalo} aria-hidden="true"/>
+        <div className={styles.deviceFloor} aria-hidden="true"/>
         <div className={styles.laptop} aria-hidden="true">
           <div className={styles.screen}>{project.image && <Image src={project.image} alt="" fill sizes="(max-width: 700px) 80vw, 560px" className={styles.screenImage}/>}</div>
-          <div className={styles.keyboard}/>
+          <div className={styles.keyboard}><div className={styles.keys}/><div className={styles.trackpad}/></div>
         </div>
         <div className={styles.phone} aria-hidden="true">
+          <div className={styles.phoneNotch}/>
           <div className={styles.phoneScreen}>{project.image && <Image src={project.image} alt="" fill sizes="180px" className={styles.screenImage}/>}</div>
         </div>
       </div>

@@ -46,9 +46,17 @@ void main(){
     vec3 r=reflect(-eye,n);
     float strip=pow(max(0.,dot(r,normalize(vec3(-.3,.8,1.)))),18.);
     float rim=pow(1.-max(0.,dot(n,eye)),2.);
-    float band=smoothstep(.1,.25,sin(r.y*13.+r.x*4.));
-    vec3 metal=mix(vec3(.018,.055,.13),vec3(.52,.72,.92),band*.8);
-    metal+=strip*vec3(.8,.94,1.)+rim*vec3(.08,.35,.85);
+    // Procedural studio environment: bright softboxes, cool floor and rim strips.
+    float overhead=pow(max(0.,dot(r,normalize(vec3(-.45,.9,.3)))),8.);
+    float softbox=pow(max(0.,dot(r,normalize(vec3(.5,.22,1.)))),24.);
+    float side=pow(max(0.,dot(r,normalize(vec3(-1.,.15,.2)))),14.);
+    float horizon=exp(-abs(r.y+.12)*14.);
+    float fresnel=.58+.42*pow(1.-max(0.,dot(n,eye)),5.);
+    vec3 env=mix(vec3(.012,.025,.065),vec3(.19,.29,.45),smoothstep(-.3,.8,r.y));
+    env+=overhead*vec3(1.6,1.8,2.)+softbox*vec3(2.8,3.1,3.5)+side*vec3(.18,.9,2.);
+    env+=horizon*vec3(.10,.42,1.15)+strip*vec3(.8,.94,1.);
+    vec3 metal=env*fresnel+rim*vec3(.05,.25,.75);
+    metal=pow(metal/(1.+metal),vec3(.4545));
     gl_FragColor=vec4(metal,1.);
   }
 }`;
@@ -70,18 +78,27 @@ function torus() {
 // Coordinates and normals are stored together for the existing GPU pipeline.
 function letterMesh(){
   const out:number[]=[];
-  function beam(x1:number,y1:number,x2:number,y2:number,width=.13){
+  function beam(x1:number,y1:number,x2:number,y2:number,width=.19){
     const dx=x2-x1,dy=y2-y1,length=Math.hypot(dx,dy);
     const ux=dx/length,uy=dy/length,vx=-uy,vy=ux;
     const cx=(x1+x2)/2,cy=(y1+y2)/2;
-    const p=(a:number,b:number,c:number)=>[cx+ux*a*length/2+vx*b*width/2,cy+uy*a*length/2+vy*b*width/2,c*.12];
-    const face=(a:number[],b:number[],c:number[],d:number[],n:number[])=>{for(const v of [a,b,c,a,c,d])out.push(...v,...n);};
-    face(p(-1,-1,1),p(1,-1,1),p(1,1,1),p(-1,1,1),[0,0,1]);
-    face(p(-1,1,-1),p(1,1,-1),p(1,-1,-1),p(-1,-1,-1),[0,0,-1]);
-    face(p(1,-1,-1),p(1,1,-1),p(1,1,1),p(1,-1,1),[ux,uy,0]);
-    face(p(-1,1,-1),p(-1,-1,-1),p(-1,-1,1),p(-1,1,1),[-ux,-uy,0]);
-    face(p(-1,1,-1),p(-1,1,1),p(1,1,1),p(1,1,-1),[vx,vy,0]);
-    face(p(1,-1,-1),p(1,-1,1),p(-1,-1,1),p(-1,-1,-1),[-vx,-vy,0]);
+    // Three bevel rings and a central extrusion yield real edge highlights.
+    const rings=[{z:-.16,inset:.026},{z:-.134,inset:0},{z:.134,inset:0},{z:.16,inset:.026}];
+    const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+    const ring=rings.map(({z,inset})=>corners.map(([a,b])=>[cx+ux*a*(length/2-inset)+vx*b*(width/2-inset),cy+uy*a*(length/2-inset)+vy*b*(width/2-inset),z]));
+    function quad(a:number[],b:number[],c:number[],d:number[],normal:number[]){
+      for(const v of [a,b,c,a,c,d])out.push(...v,...normal);
+    }
+    const front=ring[3],back=ring[0];
+    quad(front[0],front[1],front[2],front[3],[0,0,1]);
+    quad(back[3],back[2],back[1],back[0],[0,0,-1]);
+    for(let k=0;k<3;k++)for(let i=0;i<4;i++){
+      const j=(i+1)%4,a=ring[k][i],b=ring[k][j],c=ring[k+1][j],d=ring[k+1][i];
+      const normals=[[ -vx,-vy,0],[ux,uy,0],[vx,vy,0],[-ux,-uy,0]];
+      const n=normals[i].slice();n[2]=k===0?-.707:k===2?.707:0;
+      if(k!==1){n[0]*=.707;n[1]*=.707;}
+      quad(a,b,c,d,n);
+    }
   }
   beam(-.92,-.38,-.92,.38);beam(-.92,.38,-.48,-.38);beam(-.48,-.38,-.48,.38);
   beam(-.27,.38,.27,-.38);beam(-.27,-.38,.27,.38);
@@ -109,7 +126,7 @@ function shader(gl:WebGLRenderingContext,type:number,source:string){
   return result;
 }
 function createRenderer(canvas:HTMLCanvasElement,variant:Variant){
-  const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,powerPreference:'low-power'});
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power'});
   if(!gl)return null;
   const vs=shader(gl,gl.VERTEX_SHADER,vertex),fs=shader(gl,gl.FRAGMENT_SHADER,fragment);
   const program=gl.createProgram();
@@ -150,7 +167,7 @@ function createRenderer(canvas:HTMLCanvasElement,variant:Variant){
       if(variant==='chrome'){
         gl.uniform1f(angle,item.mode===3? .12+Math.sin(t*.001)*.20+progress*.18 : t*.0003+progress*.4);
         gl.uniform1f(tilt,item.mode===3? -.09+progress*.10 : .94+progress*.12);
-        gl.uniform1f(scale,Math.min(item.mode===3?4.0:3.0,(item.mode===3?4.0:3.0)*width/height));
+        gl.uniform1f(scale,Math.min(item.mode===3?4.3:3.0,(item.mode===3?4.3:3.0)*width/height));
       }
       gl.drawArrays(item.kind,0,item.vertices.length/6);
     }

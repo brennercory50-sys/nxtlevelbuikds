@@ -41,3 +41,8 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Restore original Daytona hero video behind the new dimensional hero, with original static photo retained. Rebalance overlays to show the photography.
 - Add existing founder portrait to the founder introduction, and restore the original desk and Daytona SEO photography together with dimensional graphics on those service pages.
 - Preserve all original pages, public business information, logo, footer, project records, images and videos. No invented portrait or client image. These changes are on the development branch; browser visual verification pending.
+
+## Eighth increment — cinematic signature upgrade
+- Prior CI 49623501231 passed. Browser run 49623501247: 23/24 passed; desktop WebGL initialized; iPhone WebKit homepage overflowed 39px. The current changes constrain the hero/mobile geometry and add detailed overflow diagnostics; a rerun is required to verify the fix.
+- New beveled extruded letter beams, procedural studio reflection shader, larger stage with lit platform and grid, dimensional keyboard and phone frames, continuous dark founder and portfolio sections with existing photos and screenshots.
+- No external visual assets or packages added. The procedural render is not a photorealistic baked model; comparison against the approved reference is pending browser screenshots. Existing content, links, and public assets retained. Production not deployed.

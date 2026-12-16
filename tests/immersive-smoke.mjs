@@ -30,7 +30,7 @@ for (const scenario of scenarios) {
         assert.ok(response?.ok(), 'HTTP '+response?.status());
         await page.locator('main h1').first().waitFor({state:'visible'});
         await page.waitForTimeout(1600);
-        const dimensions=await page.evaluate(()=>({ width:document.documentElement.clientWidth, scrollWidth:document.documentElement.scrollWidth }));
+        const dimensions=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return {width,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main *,header *,nav *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(({rect})=>rect.right>width+2||rect.left< -2).slice(0,15).map(({el,rect})=>({tag:el.tagName,cls:String(el.className).slice(0,110),left:Math.round(rect.left),right:Math.round(rect.right)}))};});
         assert.ok(dimensions.scrollWidth<=dimensions.width+1, JSON.stringify(dimensions));
         if(path==='/'){
           const workflow=page.getByRole('button',{name:'Automate workflows',exact:true});
