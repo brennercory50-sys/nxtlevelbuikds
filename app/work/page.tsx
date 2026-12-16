@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import { DeviceShowcase } from '@/components/immersive/NxtScenes';
 import { projects as allProjects } from '@/app/work/projects';
 import { CaseStudyCard } from '@/components/case-studies';
 import HeroBackdrop from '@/components/HeroBackdrop';
@@ -70,6 +71,8 @@ export default function Work() {
           <p className="text-muted text-[14px] text-center mb-10 max-w-lg mx-auto">
             Real businesses, real builds. Results get added to each project once there&apos;s enough data to report them honestly.
           </p>
+
+          <DeviceShowcase projects={allProjects.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, image: p.image, industry: p.industry }))} />
 
           {categories.length > 1 && (
           <div className="flex gap-2 flex-wrap mb-10 justify-center">

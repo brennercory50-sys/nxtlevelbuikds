@@ -1,0 +1,49 @@
+name: Immersive browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'components/**'
+      - 'tests/immersive-smoke.mjs'
+      - '.github/workflows/immersive-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: immersive-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nxt-browser" --no-save --package-lock=false playwright@1.56.1
+          ln -s "$RUNNER_TEMP/nxt-browser/node_modules" tests/node_modules
+          "$RUNNER_TEMP/nxt-browser/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Start and test local production build
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/nxt-preview.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/immersive-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nxt-immersive-browser-evidence
+          path: artifacts/immersive/
+          if-no-files-found: warn

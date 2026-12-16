@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "activation": "Read matching skill files explicitly; runtime automatic discovery not verified",
+  "skills": [
+    {
+      "id": "project-recovery",
+      "description": "Recover prior requirements and preserve existing code",
+      "path": ".agents/skills/project-recovery/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "frontend-engineering",
+      "description": "Implement maintainable Next.js React interfaces",
+      "path": ".agents/skills/frontend-engineering/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "creative-direction",
+      "description": "Design distinctive premium agency experiences",
+      "path": ".agents/skills/creative-direction/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "immersive-3d",
+      "description": "Develop efficient interactive 3D experiences",
+      "path": ".agents/skills/immersive-3d/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "motion-design",
+      "description": "Create meaningful motion and transitions",
+      "path": ".agents/skills/motion-design/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "mobile-accessibility",
+      "description": "Build responsive accessible experiences",
+      "path": ".agents/skills/mobile-accessibility/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "performance",
+      "description": "Optimize page loading and runtime",
+      "path": ".agents/skills/performance/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "conversion-design",
+      "description": "Improve qualified customer acquisition",
+      "path": ".agents/skills/conversion-design/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "portfolio-integrity",
+      "description": "Produce accurate case studies and reviews",
+      "path": ".agents/skills/portfolio-integrity/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "search-intelligence",
+      "description": "Improve technical local and AI search discoverability",
+      "path": ".agents/skills/search-intelligence/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "ai-agent-engineering",
+      "description": "Build reliable customer-facing AI assistants",
+      "path": ".agents/skills/ai-agent-engineering/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "growth-engine",
+      "description": "Maintain NXT Growth and QR sales experience",
+      "path": ".agents/skills/growth-engine/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "lead-management",
+      "description": "Implement durable CRM and lead handling",
+      "path": ".agents/skills/lead-management/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "integration-engineering",
+      "description": "Connect approved external business services",
+      "path": ".agents/skills/integration-engineering/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "brand-media",
+      "description": "Create consistent brand advertising and media",
+      "path": ".agents/skills/brand-media/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "commercial-operations",
+      "description": "Design profitable offers and proposals",
+      "path": ".agents/skills/commercial-operations/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "railway-delivery",
+      "description": "Deploy safely on existing Railway services",
+      "path": ".agents/skills/railway-delivery/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "quality-engineering",
+      "description": "Test and verify release readiness",
+      "path": ".agents/skills/quality-engineering/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "privacy-security",
+      "description": "Protect customer data and production configuration",
+      "path": ".agents/skills/privacy-security/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    },
+    {
+      "id": "skill-governance",
+      "description": "Maintain project skill registry and trustworthy sources",
+      "path": ".agents/skills/skill-governance/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local"
+    }
+  ]
+}

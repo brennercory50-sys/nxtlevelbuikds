@@ -1,0 +1,160 @@
+.hero{isolation:isolate}
+.heroWash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,8,17,.97) 0%,rgba(4,10,22,.9) 48%,rgba(3,14,33,.74) 100%),radial-gradient(ellipse at 78% 44%,#064b9b88,transparent 58%);pointer-events:none}
+.heroLayout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,52px);width:100%}
+.heroCopy{position:relative;z-index:2;min-width:0}
+.heroCopy h1{font-size:clamp(46px,5.8vw,88px)}
+.chromeStage{position:relative;isolation:isolate;min-width:0;min-height:390px;display:grid;place-items:center;perspective:850px}
+.halo{position:absolute;width:100%;aspect-ratio:1;background:radial-gradient(circle,#166bff45,transparent 65%);z-index:-1;pointer-events:none}
+.orbit,.orbitTwo{position:absolute;width:92%;height:37%;border:2px solid #5fc9ff;box-shadow:0 0 20px #168aff,inset 0 0 12px #168aff;border-radius:50%;transform:rotate(-24deg);opacity:.8;pointer-events:none;z-index:-1}
+.orbitTwo{width:86%;height:48%;transform:rotate(30deg);opacity:.35}
+.pedestal{position:absolute;bottom:12%;width:85%;height:17%;background:radial-gradient(ellipse,#338dff55 0%,#0b182b 52%,#060c15 72%);border:1px solid #639cf0;border-radius:50%;box-shadow:0 14px 0 #0f2442,0 17px 0 #2869b4,0 24px 32px #0069ff44;transform:rotateX(26deg);z-index:-1}
+.logoScene{--rx:0deg;--ry:0deg;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(-5deg);transition:transform .22s ease-out;width:100%;text-align:center;margin-bottom:40px}
+.chromeWord{position:relative;display:grid;place-items:center;transform-style:preserve-3d;font-family:var(--font-bebas),sans-serif;font-size:clamp(92px,15vw,210px);line-height:.9;letter-spacing:-.035em;font-weight:700}
+.chromeLayer,.chromeFace{grid-area:1/1;display:block;white-space:nowrap}
+.chromeLayer{color:#13325b;-webkit-text-stroke:1px #4481c7;text-shadow:1px 1px #081a30}
+.chromeFace{position:relative;transform:translateZ(24px);color:#d8edff;background:linear-gradient(170deg,#f5fbff 4%,#859fbd 25%,#28446a 46%,#ecf6ff 49%,#77adf5 70%,#235795 92%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #b4d7ff;filter:drop-shadow(0 0 9px #55aaff77)}
+.logoCaption{letter-spacing:.46em;color:#b4d7ff;font-size:clamp(11px,1.6vw,18px);margin-top:15px;transform:translateZ(24px)}
+.stageLabel{position:absolute;bottom:0;font-size:10px;letter-spacing:.15em;color:#bad4f2;text-align:center}
+.darkSection,.aiSection{background:radial-gradient(ellipse at 75% 0,#112d50 0,transparent 50%),#070e1b;color:#f0f6ff}
+.darkSection .lightTitle{color:#f0f6ff}
+.darkSection .lightTitle span{color:#81c2ff}
+.darkSection>div>p{color:#81c2ff}
+.subtle{color:#bacde2}
+.glassCard{position:relative;background:linear-gradient(150deg,#1a3555,#0d192b 66%);border:1px solid #355c85;box-shadow:0 6px 0 #101f33,0 16px 28px #0005,inset 0 1px 0 #a1d4ff33;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;transform-style:preserve-3d}
+.iconTile{background:linear-gradient(145deg,#315f8b,#142c4b);color:#b1e4ff;border:1px solid #72b5ff77;box-shadow:0 5px 0 #0b1c31,0 9px 14px #0007;transform:translateZ(14px)}
+.glassCard:focus-visible,.sceneLink:focus-visible,.modeButtons button:focus-visible{outline:3px solid #a8e5ff;outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.glassCard:hover{transform:perspective(850px) rotateX(4deg) rotateY(-4deg) translateY(-5px);border-color:#8bcaff;box-shadow:0 9px 0 #142b47,0 24px 44px #006aff33}}
+.aiSection{padding:clamp(44px,8vw,100px) 0;border-top:1px solid #28466c}
+.aiGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,90px);align-items:center}
+.sphereStage{min-height:320px;position:relative;display:grid;place-items:center;isolation:isolate}
+.sphere{width:min(78%,340px);height:auto;filter:drop-shadow(0 0 16px #2b9dff66)}
+.sphereOrbit{position:absolute;width:83%;height:26%;border:1px solid #6ac4ff;border-radius:50%;box-shadow:0 0 20px #168aff66;transform:rotate(-22deg);z-index:-1}
+.nodeGrid{position:absolute;inset:4%;display:grid;grid-template-columns:1fr 1fr;align-content:space-between;gap:20px;pointer-events:none}
+.nodeGrid span{width:fit-content;max-width:100%;border:1px solid #4c86c1;background:#102742e8;padding:9px 13px;color:#c3e8ff;border-radius:8px;font-size:12px;box-shadow:0 5px 0 #0a1526}
+.nodeGrid span:nth-child(even){justify-self:end}
+.kicker{color:#85c9ff;font-size:11px;letter-spacing:.19em;font-weight:700;margin-bottom:12px}
+.sceneHeading{font-size:clamp(30px,4vw,55px);letter-spacing:-.04em;font-weight:700;line-height:1.04;margin:0 0 18px;color:#f5f8ff}
+.sceneHeading span{color:#82c6ff}
+.modeButtons{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 14px}
+.modeButtons button{min-height:44px;padding:10px 14px;border:1px solid #557da7;border-radius:8px;background:#13243b;color:#e0efff;font-size:14px;line-height:1.3;text-align:left}
+.modeButtons button[aria-pressed=true]{background:#b0ddff;border-color:#b0ddff;color:#102338;font-weight:700}
+.modeDetail{min-height:52px;color:#cbdcef}
+.sceneLink{display:inline-flex;align-items:center;min-height:44px;margin-right:20px;font-size:14px;font-weight:700;color:#a8d9ff;text-decoration:underline;text-underline-offset:5px}
+.showroom{background:radial-gradient(ellipse at 35% 20%,#153b65 0%,#081322 65%);color:#f5f9ff;border:1px solid #27496f;border-radius:20px;margin:0 auto 36px;padding:clamp(16px,4vw,40px);max-width:1050px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;overflow:hidden}
+.deviceStage{position:relative;min-height:280px;isolation:isolate;perspective:900px;display:grid;place-items:center;padding:12px 25px 45px 0}
+.devicePlatform{position:absolute;width:95%;height:20%;bottom:8%;border-radius:50%;background:radial-gradient(ellipse,#4999ff55,#10243d 60%);border:1px solid #4f94dd;box-shadow:0 10px 0 #152a46,0 17px 30px #167fff33;z-index:-1}
+.laptop{width:87%;transform:rotateY(-12deg) rotateX(4deg);filter:drop-shadow(0 14px 18px #0008)}
+.screen{position:relative;aspect-ratio:16/10;background:#081019;border:7px solid #20374f;border-radius:12px 12px 5px 5px;overflow:hidden;box-shadow:inset 0 0 0 1px #9cc5ed}
+.screenImage{object-fit:cover;object-position:top center}
+.keyboard{height:18px;width:114%;margin-left:-7%;border-radius:3px 3px 55% 55%;background:linear-gradient(#c5d6e9,#52677e 55%,#b2cbe5 60%,#172c43)}
+.phone{position:absolute;right:1%;bottom:13%;width:24%;max-width:134px;aspect-ratio:9/18;background:#0c1521;border:5px solid #9cb1cb;border-radius:19px;transform:rotateY(-15deg) rotateZ(7deg);box-shadow:8px 14px 24px #0009;overflow:hidden}
+.phoneScreen{position:absolute;inset:4px;border-radius:11px;overflow:hidden;background:#0b1828}
+.showroomInfo h3{font-size:clamp(22px,3vw,32px);line-height:1.1;font-weight:700;margin-bottom:12px}
+.finalCta{background:radial-gradient(ellipse at 50% 0,#255da0,#0b1b34 75%);border-top:1px solid #5084c6}
+@media(max-width:900px){.heroLayout,.aiGrid,.showroom{grid-template-columns:1fr}.heroCopy h1{font-size:clamp(46px,9vw,88px)}.chromeStage{min-height:300px}.chromeWord{font-size:clamp(105px,26vw,200px)}.aiGrid{gap:20px}.showroom{gap:15px}.deviceStage{max-width:560px;width:100%;margin:auto}}
+@media(max-width:480px){.chromeStage{min-height:235px}.stageLabel{font-size:9px}.logoScene{margin-bottom:25px}.sphereStage{min-height:260px}.deviceStage{min-height:205px;padding-bottom:30px}.phone{border-width:3px;border-radius:13px}.screen{border-width:4px}.keyboard{height:12px}.showroom{padding:16px}.logoCaption{letter-spacing:.3em}.modeButtons button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.logoScene,.glassCard,.glassCard:hover,.iconTile{transition:none;transform:none}.laptop,.phone{transform:none}}
+
+/* V2: bounded WebGL enhancement and scroll-driven device perspective. */
+.realtimeCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;z-index:0}
+.realtimeCanvas[data-ready=true]{opacity:1}
+.realtimeCanvas[data-variant=chrome]{z-index:-1}
+.realtimeCanvas[data-variant=network][data-ready=true]+.sphere{opacity:.32}
+.sphereStage .nodeGrid{z-index:1}
+.deviceStage{--scroll-turn:0deg;--scroll-rise:0px}
+.laptop{transform:translateY(var(--scroll-rise)) rotateY(calc(-12deg + var(--scroll-turn))) rotateX(4deg)}
+.phone{transform:translateY(calc(var(--scroll-rise) * -1)) rotateY(calc(-15deg - var(--scroll-turn))) rotateZ(7deg)}
+.darkSection,.aiSection,.showroom{position:relative}
+.aiSection:before{content:'';position:absolute;top:0;left:15%;width:70%;height:1px;background:linear-gradient(90deg,transparent,#63c5ff,transparent);box-shadow:0 0 18px #338aff88;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.realtimeCanvas{display:none}.laptop,.phone{transform:none}}
+
+/* V3: actual GPU letter mesh replaces only the decorative CSS word when available. */
+.chromeStage .realtimeCanvas[data-variant=chrome]{z-index:1;top:-5%;height:90%}
+.chromeStage .realtimeCanvas[data-ready=true]~.logoScene .chromeWord{opacity:0}
+.logoCaption,.stageLabel{position:relative;z-index:2}
+.stageLabel{position:absolute}
+.serviceScene{position:relative;isolation:isolate;display:grid;place-items:center;min-height:300px;perspective:1000px;margin:24px auto 0;width:min(100%,460px)}
+.serviceScene:before{content:'';position:absolute;inset:3%;border-radius:50%;background:radial-gradient(ellipse,#246ed64d,transparent 68%);z-index:-1}
+.scenePlanes{width:min(76%,310px);display:grid;gap:14px;transform-style:preserve-3d;transform:rotateX(13deg) rotateY(-19deg)}
+.scenePlane{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:14px;padding:16px;border:1px solid #628ec4;background:linear-gradient(140deg,#315981,#102139 62%);border-radius:13px;box-shadow:0 8px 0 #0d1b31,0 18px 26px #0006,inset 0 1px 0 #b4e2ff66;color:#eaf7ff;transform:translateZ(var(--layer-depth));font-size:13px;font-weight:700}
+.scenePlane i{display:grid;place-items:center;width:40px;height:40px;background:linear-gradient(135deg,#92d0ff,#235b9d);border:1px solid #b1daff;border-radius:10px;color:#102b49;font-size:19px;font-style:normal;box-shadow:0 4px 0 #14365d}
+.scenePlane small{display:block;font-size:10px;letter-spacing:.12em;color:#b3d4fa;margin-bottom:3px}
+.serviceHeroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:32px;align-items:center}
+.serviceHeroGrid>div{min-width:0}
+.serviceCard{background:linear-gradient(145deg,#fff,#f0f6ff);box-shadow:0 5px 0 #e0eaf7,0 12px 22px #122d5612;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.serviceCard:hover{border-color:#8eafda}
+@media(hover:hover) and (pointer:fine){.serviceCard:hover{transform:perspective(900px) rotateX(3deg) translateY(-4px);box-shadow:0 8px 0 #dce9fa,0 20px 30px #163d6b20}}
+@media(max-width:900px){.serviceHeroGrid{grid-template-columns:1fr}.serviceScene{min-height:270px}}
+@media(max-width:480px){.serviceScene{min-height:245px}.scenePlanes{width:85%;transform:rotateX(6deg) rotateY(-9deg)}.scenePlane{padding:12px;gap:9px}}
+@media(prefers-reduced-motion:reduce){.scenePlanes,.scenePlane,.serviceCard,.serviceCard:hover{transform:none;transition:none}}
+
+/* Preserve original photography as an essential part of the NXT brand. */
+.heroWash{background:linear-gradient(90deg,rgba(3,8,17,.94) 0%,rgba(4,10,22,.80) 48%,rgba(3,14,33,.36) 100%),linear-gradient(0deg,#070d18b0,transparent 40%)}
+.founderGrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,64px);max-width:1000px;margin:auto}
+.founderPhoto{position:relative;aspect-ratio:4/3;isolation:isolate;border-radius:16px;border:1px solid #9ab7d9;background:#11243b;box-shadow:0 7px 0 #c7d9ef,0 20px 35px #14345d29;overflow:hidden}
+.founderImage{object-fit:cover;object-position:center}
+.photoScene{position:relative;min-width:0}
+.photoOverlay{position:relative;margin-top:-50px}
+.photoOverlay .serviceScene{min-height:230px;margin-top:0}
+.photoOverlay .scenePlanes{width:min(75%,300px);gap:9px}
+.photoOverlay .scenePlane{padding:10px 14px}
+@media(max-width:900px){.heroWash{background:linear-gradient(180deg,#030811ec 0%,#071225b8 60%,#07122570)}.founderGrid{grid-template-columns:1fr;max-width:620px}.founderPhoto{max-width:420px;width:100%}.photoOverlay{margin-top:-35px}}
+
+/* Signature cinematic upgrade: a continuous studio space, not isolated flat cards. */
+.signatureHome{min-width:0;max-width:100%}
+.signatureHome .heroLayout{max-width:1440px;grid-template-columns:minmax(0,.93fr) minmax(0,1.17fr);gap:clamp(16px,3vw,48px)}
+.heroCopy h1{font-size:clamp(48px,6.7vw,110px);max-width:12ch}
+.chromeStage{min-height:clamp(410px,44vw,620px);perspective:1050px;overflow:clip}
+.stageGrid{position:absolute;inset:44% -30% -35%;background:linear-gradient(90deg,#539cff28 1px,transparent 1px),linear-gradient(#539cff28 1px,transparent 1px);background-size:42px 42px;transform:rotateX(65deg);mask-image:radial-gradient(ellipse,#000 5%,transparent 68%);z-index:-2}
+.lightBeam{position:absolute;inset:0;background:conic-gradient(from 150deg at 48% 0%,transparent 0deg,#71b9ff15 15deg,#8ccfff25 30deg,transparent 49deg);pointer-events:none;z-index:-1;filter:blur(7px)}
+.halo{width:110%;background:radial-gradient(ellipse,#2788ff60 0%,#1143ac30 40%,transparent 68%)}
+.platformRim,.platformCore{position:absolute;bottom:11%;width:85%;height:21%;border-radius:50%;transform:rotateX(20deg);pointer-events:none;z-index:-1}
+.platformRim{background:linear-gradient(150deg,#c3e5ff,#172c4b 30%,#071023 45%,#4777aa 62%,#050a11);box-shadow:0 20px 0 #101d31,0 23px 0 #4894ef,0 26px 12px #1183ff88,0 45px 50px #0008;border:1px solid #9dc5fb}
+.platformCore{width:69%;height:16%;bottom:14%;background:radial-gradient(ellipse,#a3dfff 0%,#1a76c8 18%,#0d2c57 39%,#060d18 66%);border:2px solid #65b9ff;box-shadow:0 0 20px #168fff}
+.chromeStage .pedestal{bottom:14%;width:90%;height:25%;opacity:.45}
+.orbit{width:87%;height:36%;border-width:2px;box-shadow:0 0 7px #deefff,0 0 24px #249bff,inset 0 0 14px #168aff}
+.orbitTwo{width:91%;height:44%;border-width:1px}
+.chromeWord{font-size:clamp(115px,17vw,260px)}
+.chromeFace{background:linear-gradient(174deg,#fff 0%,#c0d9ef 13%,#456a92 33%,#09192d 44%,#f2faff 48%,#b5dfff 58%,#387ec7 77%,#142e56 91%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px #bfe4ff;text-shadow:none;filter:drop-shadow(0 0 9px #c4eaff88)}
+.logoCaption{margin-top:26px;text-shadow:0 0 16px #3a8aff}
+.stageIndex{position:absolute;top:5%;right:4%;display:flex;gap:10px;align-items:center;color:#c1dcff;font-size:10px;letter-spacing:.12em}
+.stageIndex i{display:block;width:32px;height:1px;background:#92caff}
+.founderSection{background:radial-gradient(ellipse at 12% 45%,#24456b 0%,#0b1728 45%,#07101c 90%);border-top:1px solid #547eab;border-bottom:1px solid #274467}
+.founderSection .eyebrow,.portfolioSection .eyebrow{color:#a7d7ff}
+.founderSection .founderPhoto{border:1px solid #9fc7ee;box-shadow:0 8px 0 #142f4c,0 11px 0 #4f8bc7,0 27px 50px #0008,0 0 38px #3b8cff33}
+.founderSection .founderPhoto:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,#d3ecff25,transparent 30%,transparent 70%,#146de930)}
+.darkSection{background:radial-gradient(ellipse at 80% 20%,#17395f,transparent 55%),linear-gradient(180deg,#07101c,#0b1a2d 75%,#060e19)}
+.glassCard{background:linear-gradient(135deg,#b3ddff24,transparent 42%),linear-gradient(145deg,#1c3859,#0c1a2d 65%);border-color:#759dca8c;box-shadow:0 8px 0 #0b192b,0 10px 0 #23496f,0 20px 38px #0008,inset 0 1px 0 #ccedff66;min-width:0}
+.glassCard:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(130deg,#e2f4ff15,transparent 35%);pointer-events:none}
+.iconTile{box-shadow:0 6px 0 #14345b,0 9px 0 #355f88,0 14px 20px #0008,inset 0 1px 1px #c3e6ff88;background:linear-gradient(140deg,#6badd8,#274d7b 45%,#102943)}
+.portfolioSection{background:radial-gradient(ellipse at 50% 25%,#193e68 0%,#091727 55%,#070e18 90%);border-top:1px solid #375f91}
+.portfolioSection .lightTitle{color:#eef7ff}.portfolioSection .lightTitle span{color:#88c7ff}
+.showroom{max-width:1200px;padding:clamp(20px,4vw,56px);grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);background:radial-gradient(ellipse at 36% 27%,#31649a 0%,#102743 35%,#081322 69%);border:1px solid #7399be80;box-shadow:0 9px 0 #132a43,0 28px 48px #0008}
+.deviceStage{min-height:clamp(310px,35vw,460px);overflow:clip;padding-bottom:58px}
+.deviceHalo{position:absolute;width:105%;aspect-ratio:1;background:radial-gradient(ellipse,#599ce547,transparent 63%);z-index:-2}
+.deviceFloor{position:absolute;inset:46% -10% -35%;background:linear-gradient(90deg,#b5dcff22 1px,transparent 1px),linear-gradient(#b5dcff22 1px,transparent 1px);background-size:30px 30px;transform:rotateX(58deg);mask-image:radial-gradient(ellipse,#000,transparent 66%);z-index:-2}
+.devicePlatform{width:91%;height:23%;bottom:8%;background:radial-gradient(ellipse,#78b6f25c,#142d4a 50%,#0a1523 70%);border:1px solid #93c3ec;box-shadow:0 12px 0 #142c49,0 15px 0 #4b8ed2,0 24px 34px #0009}
+.laptop{width:82%;transform:translateY(var(--scroll-rise)) rotateY(calc(-18deg + var(--scroll-turn))) rotateX(6deg);transform-style:preserve-3d;filter:drop-shadow(0 24px 18px #0008)}
+.screen{border:7px solid #1c3045;box-shadow:0 0 0 1px #bad6ed,0 0 0 3px #486581,0 6px 12px #0008}
+.screen:after,.phoneScreen:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#e6f4ff24,transparent 36%,transparent 72%,#81bbf71c);pointer-events:none}
+.keyboard{height:clamp(25px,5vw,55px);transform:rotateX(50deg);transform-origin:top;border:1px solid #7295b6;border-radius:2px 2px 15% 15%;background:linear-gradient(155deg,#b9d0e5,#546d88 48%,#a0c0e0 60%,#243b55);padding:5px 10% 3px;box-shadow:0 5px 0 #273d54,0 6px 0 #91b3d1}
+.keys{height:46%;background:repeating-linear-gradient(90deg,#203449 0 7px,transparent 7px 9px),repeating-linear-gradient(0deg,#203449 0 4px,#a1bbd4 4px 6px);border:1px solid #576d82;border-radius:2px}
+.trackpad{width:27%;height:42%;margin:2px auto;background:#99b3ca;border:1px solid #5b7896;border-radius:3px}
+.phone{width:23%;border:4px solid #a9c9e4;box-shadow:5px 4px 0 #334e6b,12px 22px 25px #000b;right:4%;bottom:16%}
+.phoneNotch{position:absolute;top:7px;left:35%;width:30%;height:6px;border-radius:8px;background:#080d14;z-index:2}
+@media(max-width:900px){.signatureHome .heroLayout,.showroom{grid-template-columns:minmax(0,1fr)}.chromeStage{min-height:365px}.chromeWord{font-size:clamp(98px,24vw,210px)}.heroCopy h1{font-size:clamp(44px,10vw,82px)}.deviceStage{min-height:300px}.signatureHome .container-site{min-width:0}}
+@media(max-width:480px){.signatureHome .heroLayout{padding-inline:20px}.signatureHome .heroCopy{min-width:0;max-width:100%}.chromeStage{min-height:280px;max-width:100%}.stageIndex{font-size:8px;top:1%}.stageLabel{font-size:8px}.chromeWord{font-size:clamp(85px,24vw,140px)}.deviceStage{min-height:235px;padding-inline:8px}.showroom{padding:14px;max-width:100%}.keyboard{height:25px}.phone{border-width:3px}.founderGrid{min-width:0}.founderPhoto{aspect-ratio:4/3}.signatureHome .heroCopy h1{overflow-wrap:anywhere}.signatureHome .heroCopy a{max-width:100%;padding-inline:15px}.stageGrid,.deviceFloor{inset-inline:0}.halo{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.laptop,.phone,.keyboard{transform:none}.stageGrid,.deviceFloor{transform:none}}
+
+/* Keep fallback letter faces in one explicitly bounded box. WebKit may otherwise
+   misplace coplanar grid children inside a preserve-3d stacking context. */
+.chromeWord{display:block;width:100%;min-width:0;height:.95em}
+.chromeLayer,.chromeFace{position:absolute;inset:0;width:100%;text-align:center;line-height:.95;grid-area:auto}
+@media(max-width:900px),(pointer:coarse){
+  .chromeStage{perspective:none;overflow:hidden;contain:paint}
+  .logoScene{transform:none;transform-style:flat;min-width:0;max-width:100%}
+  .chromeWord{transform-style:flat;font-size:clamp(76px,23vw,190px)}
+  .chromeLayer{display:none}
+  .chromeFace{transform:none;filter:drop-shadow(1px 2px 0 #456b99) drop-shadow(2px 3px 0 #173453) drop-shadow(0 0 12px #65baff99)}
+  .logoCaption{transform:none}
+}

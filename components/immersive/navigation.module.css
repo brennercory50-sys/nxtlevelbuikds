@@ -1,0 +1,4 @@
+.nav{background:linear-gradient(180deg,#14233a,#0b1220 92%);box-shadow:0 3px 0 #1b3c66,0 12px 25px #0003}
+.nav a:focus-visible,.nav button:focus-visible{outline:2px solid #9ed9ff;outline-offset:4px}
+.nav a[href="/contact"]:last-child{border-color:#6c9ed6}
+@media(prefers-reduced-motion:reduce){.nav *{transition:none!important}}

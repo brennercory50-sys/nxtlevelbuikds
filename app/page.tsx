@@ -6,6 +6,8 @@ import { CaseStudyCard } from '@/components/case-studies';
 import { projects } from '@/app/work/projects';
 import IntroLoader from '@/components/IntroLoader';
 import HeroVideo from '@/components/HeroVideo';
+import { ChromeHero, IntelligenceSphere, DeviceShowcase } from '@/components/immersive/NxtScenes';
+import immersive from '@/components/immersive/immersive.module.css';
 import Reviews from '@/components/Reviews';
 import { cityLinks } from '@/lib/cities';
 
@@ -36,26 +38,17 @@ const services = [
 
 export default function Home() {
   return (
-    <main>
+    <main className={immersive.signatureHome}>
       <IntroLoader />
       {/* HERO */}
-      <section className="relative min-h-[85vh] md:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#0d0f14]">
+      <section className={`relative min-h-[85vh] flex flex-col justify-between overflow-hidden bg-[#0d0f14] ${immersive.hero}`}>
         {/* Base layer — static image. Shows while the video loads, if it fails, and for reduced-motion users. */}
         <Image fill src="/images/hero-daytona-v2.webp" alt="Aerial view of the Main Street Pier in Daytona Beach" className="object-cover object-center md:object-[center_15%]" priority quality={75} sizes="100vw" />
-        {/* Hero video — loads after the page finishes loading so it never delays the
-            hero image above; fades in over it once playing. Portrait source, so desktop
-            shows a horizontal band; 15% keeps the pier in frame. */}
-        <HeroVideo
-          src="/videos/hero-daytona-v2.mp4"
-          className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_15%] pointer-events-none [filter:contrast(1.05)]"
-        />
-        {/* Cinematic gradients — darker behind the left/center text, lighter to the right; bottom fade for readability */}
-        {/* Overlays — dark behind the text, opening up to the right on desktop so the pier
-            and water stay recognizable. Phones get an even wash since text spans the width. */}
-        <div className="absolute inset-0 bg-black/45 md:bg-transparent md:bg-gradient-to-r md:from-black/85 md:via-black/45 md:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
+        <HeroVideo src="/videos/hero-daytona-v2.mp4" className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_15%] pointer-events-none" />
+        <div className={immersive.heroWash} aria-hidden="true" />
 
-        <div className="container-site relative z-10 flex-1 flex flex-col justify-center py-10 md:py-20">
+        <div className={`container-site relative z-10 flex-1 py-10 md:py-20 ${immersive.heroLayout}`}>
+          <div className={immersive.heroCopy}>
           {/* Pill eyebrow */}
           <div className="inline-flex items-center gap-2 self-start rounded-full border border-accent/50 bg-accent/10 backdrop-blur-sm px-4 py-1.5 mb-6">
             <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
@@ -115,6 +108,8 @@ export default function Home() {
               <span className="font-bold text-white">Cory Brenner</span> — I build every site myself.
             </p>
           </div>
+          </div>
+          <ChromeHero />
         </div>
 
         {/* Stats bar */}
@@ -174,10 +169,16 @@ export default function Home() {
       </section>
 
       {/* WHAT I DO — carries the detail the hero signature can't hold */}
-      <section className="bg-white py-12 md:py-14 border-b border-[#e5e7eb]">
+      <section className={`py-16 md:py-24 ${immersive.founderSection}`}>
         <div className="container-site">
-          <div className="max-w-2xl mx-auto text-center">
-            <p className="text-[15px] md:text-[16px] text-dark leading-relaxed">
+          <div className={immersive.founderGrid}>
+            <div className={immersive.founderPhoto}>
+              <Image src="/images/hero-about-cory.webp" alt="Cory Brenner, founder of NXT Level Builds" fill sizes="(min-width: 900px) 380px, 100vw" className={immersive.founderImage} />
+            </div>
+            <div>
+            <p className="eyebrow">Meet the founder</p>
+            <h2 className="section-title text-[clamp(32px,5vw,64px)] mb-4 text-white">Cory Brenner.</h2>
+            <p className="text-[15px] md:text-[16px] text-[#d0deef] leading-relaxed">
               I&apos;m Cory Brenner, and I build it all myself here in Daytona Beach — websites,
               web apps, and custom software. For three years I&apos;ve worked with trades, salons,
               and bars across Daytona and Port Orange, building the site or the system a business
@@ -185,30 +186,32 @@ export default function Home() {
             </p>
             <a
               href="tel:+13863164008"
-              className="inline-flex items-center gap-2 mt-4 text-accent font-bold text-[16px] hover:underline"
+              className="inline-flex items-center gap-2 mt-4 text-[#9dd5ff] font-bold text-[16px] hover:underline"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               Direct line: (386) 316-4008
             </a>
+            <div className="mt-3"><Link href="/about" className="inline-flex items-center min-h-[44px] text-[#9dd5ff] font-semibold">More about NXT Level Builds →</Link></div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* SERVICES */}
-      <section className="bg-white py-20">
+      <section className={`py-20 ${immersive.darkSection}`}>
         <div className="container-site">
           <p className="eyebrow">Services</p>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
-            <h2 className="section-title text-[clamp(28px,4vw,44px)]">What I Build<br />For <span className="text-accent">Local Businesses.</span></h2>
-            <p className="text-muted text-[15px] leading-relaxed max-w-sm flex-shrink-0">Websites, web apps, and the systems behind them — built to get your phone ringing and take busywork off your plate.</p>
+            <h2 className={`section-title text-[clamp(28px,4vw,44px)] ${immersive.lightTitle}`}>What I Build<br />For <span className="text-accent">Local Businesses.</span></h2>
+            <p className={`text-[15px] leading-relaxed max-w-sm flex-shrink-0 ${immersive.subtle}`}>Websites, web apps, and the systems behind them — built to get your phone ringing and take busywork off your plate.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
             {services.map(s => (
-              <Link key={s.title} href={s.href} className="group border border-[#e5e7eb] rounded-2xl p-7 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1 transition-all block">
-                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-5 text-accent">{s.icon}</div>
-                <h3 className="font-bold text-[16px] text-dark mb-2">{s.title}</h3>
-                <p className="text-[14px] text-muted leading-relaxed mb-4">{s.desc}</p>
-                <span className="text-[13px] font-semibold text-accent">Learn More →</span>
+              <Link key={s.title} href={s.href} className={`group rounded-2xl p-7 block ${immersive.glassCard}`}>
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${immersive.iconTile}`}>{s.icon}</div>
+                <h3 className="font-bold text-[16px] text-white mb-2">{s.title}</h3>
+                <p className={`text-[14px] leading-relaxed mb-4 ${immersive.subtle}`}>{s.desc}</p>
+                <span className="text-[13px] font-semibold text-[#a8d9ff]">Learn More →</span>
               </Link>
             ))}
           </div>
@@ -222,23 +225,26 @@ export default function Home() {
         </div>
       </section>
 
+      <IntelligenceSphere />
+
       {/* RECENT WORK */}
-      <section className="bg-[#f8f9fc] border-y border-[#e5e7eb] py-16 md:py-20">
+      <section className={`py-16 md:py-24 ${immersive.portfolioSection}`}>
         <div className="container-site">
           <p className="eyebrow text-center">Recent Work</p>
-          <h2 className="section-title text-[clamp(26px,3.5vw,40px)] text-center mb-3">
+          <h2 className={`section-title text-[clamp(30px,5vw,58px)] text-center mb-3 ${immersive.lightTitle}`}>
             Real Businesses. <span className="text-accent">Real Builds.</span>
           </h2>
-          <p className="text-muted text-[14px] text-center mb-10 max-w-lg mx-auto">
+          <p className="text-[#c2d4e9] text-[14px] text-center mb-10 max-w-lg mx-auto">
             A short list on purpose — every project here is real, including one of our own businesses.
           </p>
+          <DeviceShowcase projects={projects.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, image: p.image, industry: p.industry }))} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {projects.slice(0, 2).map(p => (
               <CaseStudyCard key={p.slug} project={p} />
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/work" className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-accent hover:underline">See all work →</Link>
+            <Link href="/work" className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-[#9dd5ff] hover:underline">See all work →</Link>
           </div>
         </div>
       </section>
@@ -309,7 +315,7 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-accent py-16">
+      <section className={`py-16 ${immersive.finalCta}`}>
         <div className="container-site text-center">
           <h2 className="text-[clamp(28px,4vw,40px)] font-normal text-white mb-3" style={{ fontFamily: 'var(--font-bebas)' }}>Ready to Get the Phone Ringing?</h2>
           <p className="text-white text-[15px] mb-8 max-w-md mx-auto">Free 30-minute call, no commitment. You&apos;ll get an honest answer about what&apos;s worth building.</p>
