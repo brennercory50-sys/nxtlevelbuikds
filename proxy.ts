@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 const APEX_HOST = 'nxtlevelbuilds.com';
 const WWW_HOST = 'www.nxtlevelbuilds.com';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const host = (request.headers.get('host') ?? '').split(':')[0].toLowerCase();
 
   if (host === APEX_HOST) {
