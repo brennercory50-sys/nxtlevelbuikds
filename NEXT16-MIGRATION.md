@@ -9,3 +9,7 @@ Changes: explicit supported framework and React targets, Node 22, ESLint flat co
 No production or storage changes, customer emails, or provider requests are authorized here.
 
 Sharp 0.35.6 is also an explicit audited migration target, moved to runtime dependencies to support self-hosted image optimization. Added local optimizer smoke test; npm audit must confirm no vulnerable nested copy remains. Normal CI now uses Node 22, generated route types and a strict all-severity audit on this candidate branch's future promoted code.
+
+## Verified dependency lockfile
+
+CI 51844274876 passed all jobs using the byte-verified package-lock.json from artifact 17870358068. SHA-256: 272f24d286cb965d8950aaf0a9ce8ca9a345dbeb26ccaee24b3ef0cc9f68a783. Git blob: bf49446b79ca0de43e6ceb9515a0715ca412e860. Both audits: zero vulnerabilities; 40 lead/origin tests and 2 deployment checks passed, ESLint/type generation/build passed, local HTTP/QR/image smoke passed. Lockfile now committed; CI must install only from the committed tree, no re-resolution. This does not authorize production deployment.
