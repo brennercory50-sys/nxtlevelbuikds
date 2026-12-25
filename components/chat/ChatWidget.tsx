@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { ChatMessage, Conversation, LeadData } from '@/lib/chat/types';
 import { trackEvent } from '@/lib/gtag';
 import { CHAT_CONFIG } from '@/lib/chat/config';
@@ -54,9 +54,11 @@ function getUTMParams(): Record<string, string> {
 
 export default function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [convId, setConvId] = useState<string>('');
-  const [leadCaptured, setLeadCaptured] = useState(false);
+  // This widget is loaded with ssr:false. Read the browser snapshot once on mount.
+  const [initial] = useState(() => loadConversation() ?? { id: generateId(), messages: [], leadCaptured: false });
+  const [messages, setMessages] = useState<ChatMessage[]>(initial.messages);
+  const [convId, setConvId] = useState<string>(initial.id);
+  const [leadCaptured, setLeadCaptured] = useState(initial.leadCaptured);
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [leadFormLoading, setLeadFormLoading] = useState(false);
   const [showBooking, setShowBooking] = useState(false);
@@ -66,19 +68,6 @@ export default function ChatWidget() {
   const leadAttemptRef = useRef<{ lead: string; attempt: LeadAttempt } | null>(null);
   const [leadDraft, setLeadDraft] = useState<LeadData>({ name: '', company: '', email: '', phone: '', website: '', budget: 0, businessType: '' });
   const [leadError, setLeadError] = useState(false);
-
-  useEffect(() => {
-    const saved = loadConversation();
-    if (saved) {
-      setConvId(saved.id);
-      setMessages(saved.messages);
-      setLeadCaptured(saved.leadCaptured);
-    } else {
-      const id = generateId();
-      setConvId(id);
-      saveConversation({ id, messages: [] });
-    }
-  }, []);
 
   const sendMessage = useCallback(async (text: string) => {
     if (botRespondingRef.current) return;

@@ -1,12 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { OFFERS, OfferConfig, createExitIntentDetector, getOfferForPath, getVariant, hasConverted, wasDismissedRecently, markConverted, markDismissed } from '@/lib/exit-intent';
+import { AB_VARIANTS, OFFERS, OfferConfig, createExitIntentDetector, getOfferForPath, getVariant, hasConverted, wasDismissedRecently, markConverted, markDismissed } from '@/lib/exit-intent';
 import { trackEvent } from '@/lib/gtag';
+import { leadAttempt, type LeadAttempt } from '@/lib/lead-request';
 
 export default function ExitIntentPopup() {
   const [show, setShow] = useState(false);
-  const [variant, setVariant] = useState(getVariant());
+  const [variant, setVariant] = useState(AB_VARIANTS[0]);
   const [offer, setOffer] = useState<OfferConfig>(OFFERS['website-audit']);
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', website: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -14,14 +15,9 @@ export default function ExitIntentPopup() {
   const [animatingOut, setAnimatingOut] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Initialize on mount
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (hasConverted() || wasDismissedRecently()) return;
-
-    setOffer(OFFERS[getOfferForPath(window.location.pathname)] || OFFERS['website-audit']);
-    setVariant(getVariant());
-  }, []);
+  const [submitError, setSubmitError] = useState(false);
+  const attemptRef = useRef<LeadAttempt | null>(null);
+  const sendingRef = useRef(false);
 
   // Exit intent detection
   useEffect(() => {
@@ -30,14 +26,17 @@ export default function ExitIntentPopup() {
     const cleanup = createExitIntentDetector({
       onTrigger: () => {
         const v = getVariant();
+        const selected = OFFERS[getOfferForPath(window.location.pathname)] || OFFERS['website-audit'];
+        setVariant(v);
+        setOffer(selected);
         if (v.delay > 0) {
           timerRef.current = setTimeout(() => {
             setShow(true);
-            trackEvent('exit_intent_impression', { variant: v.id, offer: offer.id });
+            trackEvent('exit_intent_impression', { variant: v.id, offer: selected.id });
           }, v.delay);
         } else {
           setShow(true);
-          trackEvent('exit_intent_impression', { variant: v.id, offer: offer.id });
+          trackEvent('exit_intent_impression', { variant: v.id, offer: selected.id });
         }
       },
     });
@@ -46,7 +45,7 @@ export default function ExitIntentPopup() {
       cleanup();
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [show, offer.id]);
+  }, [show]);
 
   const handleDismiss = useCallback(() => {
     setAnimatingOut(true);
@@ -61,34 +60,34 @@ export default function ExitIntentPopup() {
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
     const { name, email, phone, website } = formData;
-    if (!name.trim() || !email.trim()) return;
+    if (!name.trim() || !email.trim() || sendingRef.current) return;
 
+    sendingRef.current = true;
     setSubmitting(true);
-    trackEvent('exit_intent_conversion', { offer: offer.id, variant: variant.id });
+    setSubmitError(false);
 
     try {
+      const body = JSON.stringify({
+        name: name.trim(), email: email.trim(), phone: phone.trim(),
+        website: website.trim(), type: offer.apiType,
+      });
+      const attempt = leadAttempt(body, attemptRef.current);
+      attemptRef.current = attempt;
       const res = await fetch('/api/lead', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          website: website.trim(),
-          type: offer.apiType,
-        }),
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.key },
+        body: attempt.body,
       });
-
-      if (!res.ok) throw new Error('Failed to submit');
-
+      if (!res.ok || (await res.json()).success !== true) throw new Error('Failed to submit');
+      attemptRef.current = null;
+      trackEvent('exit_intent_conversion', { offer: offer.id, variant: variant.id });
       setSubmitted(true);
       markConverted();
       trackEvent('lead_confirmed');
     } catch {
-      // Still show success to user — we'll get it from analytics
-      setSubmitted(true);
-      markConverted();
+      setSubmitError(true);
     } finally {
+      sendingRef.current = false;
       setSubmitting(false);
     }
   }, [formData, offer, variant.id]);
@@ -132,7 +131,7 @@ export default function ExitIntentPopup() {
             </div>
             <h3 className="text-[20px] font-bold text-white mb-2">You&apos;re on the List!</h3>
             <p className="text-[14px] text-white/50 leading-relaxed">
-              We&apos;ll review your site and send your <strong className="text-white/80">{offer.title.replace('Get Your Free ', '').replace('Free ', '')}</strong> within 48 hours. Check your inbox — we&apos;ll include a custom video breakdown.
+              Your request for <strong className="text-white/80">{offer.title}</strong> was received. We&apos;ll contact you about your request.
             </p>
             <button onClick={handleDismiss} className="mt-6 text-[13px] text-accent hover:text-white transition-colors font-medium">
               Got it, thanks →
@@ -174,6 +173,7 @@ export default function ExitIntentPopup() {
                 className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/30 outline-none transition-colors"
               />
 
+              {submitError && <p role="alert" className="text-[13px] text-red-300">We couldn't confirm your request. Please retry or contact us directly.</p>}
               <button type="submit" disabled={submitting}
                 className="w-full bg-accent hover:bg-accent2 disabled:opacity-50 text-white font-bold text-[14px] rounded-xl px-6 py-3.5 transition-colors mt-1"
               >

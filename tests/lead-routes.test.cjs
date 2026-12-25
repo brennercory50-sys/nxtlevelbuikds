@@ -52,6 +52,7 @@ const routes = [
   ['contact', contact, contactBody, 1],
   ['website audit', audit, auditBody, 2],
   ['SEO audit', audit, { ...auditBody, type: 'seo-audit', businessName: 'Example', city: 'Example' }, 2],
+  ['AI assessment', audit, { ...auditBody, type: 'ai-assessment' }, 2],
   ['chat (missing conversation)', chat, chatBody, 1],
 ];
 async function submit(handler, body, queue, configured = true, malformed = false) {
@@ -136,4 +137,10 @@ test('origin validation rejects hostname prefix and missing headers', () => {
   assert.equal(validateOrigin(new Request('https://example.test', {headers:{origin:'https://example.test.evil.example'}})),false);
   assert.equal(validateOrigin(new Request('https://example.test')),false);
   assert.equal(validateOrigin(new Request('https://example.test', {headers:{origin:'https://example.test'}})),true);
+});
+
+test('AI assessment notifications are not mislabeled as SEO audits', async () => {
+  const result=await submit(audit,{...auditBody,type:'ai-assessment'},[accepted,accepted]);
+  assert.equal(result.status,200);
+  for(const call of result.calls) assert.match(call.payload.subject,/AI automation assessment/i);
 });

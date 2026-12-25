@@ -27,7 +27,9 @@ export async function POST(req: NextRequest) {
   const safeUrl = (s: string) => escapeHtml(sanitizeUrl(s));
   const key = leadEmailKey(req, 'audit');
   const isWebsite = type === 'website-audit';
-  const subject = isWebsite
+  const isAI = type === 'ai-assessment';
+  const label = isWebsite ? 'Website Audit' : isAI ? 'AI Automation Assessment' : 'SEO Audit';
+  const subject = isAI ? `New AI Automation Assessment — ${safe(name)}` : isWebsite
     ? `New Website Audit Request — ${safe(name)} (${website ? safe(website) : 'no URL provided'})`
     : `New SEO Audit Request — ${safe(name)} (${businessName ? safe(businessName) : 'no business name'})`;
 
@@ -41,13 +43,13 @@ export async function POST(req: NextRequest) {
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;">
           <h2 style="color:#1a6eff;border-bottom:2px solid #1a6eff;padding-bottom:8px;">
-            ${isWebsite ? 'Website Audit Request' : 'SEO Audit Request'}
+            ${label} Request
           </h2>
           <table style="width:100%;border-collapse:collapse;">
             <tr><td style="padding:8px 0;font-weight:bold;width:140px;">Name:</td><td>${safe(name)}</td></tr>
             <tr><td style="padding:8px 0;font-weight:bold;">Email:</td><td><a href="mailto:${safe(email)}">${safe(email)}</a></td></tr>
             <tr><td style="padding:8px 0;font-weight:bold;">Phone:</td><td>${safe(phone) || 'Not provided'}</td></tr>
-            ${isWebsite
+            ${isWebsite || isAI
               ? `<tr><td style="padding:8px 0;font-weight:bold;">Website:</td><td><a href="${safeUrl(website)}">${safe(website)}</a></td></tr>`
               : `<tr><td style="padding:8px 0;font-weight:bold;">Business:</td><td>${safe(businessName)}</td></tr>
                  <tr><td style="padding:8px 0;font-weight:bold;">City:</td><td>${safe(city)}</td></tr>`
@@ -66,14 +68,14 @@ export async function POST(req: NextRequest) {
     await sendLeadEmail({
       from: 'Cory at NXT Level Builds <hello@nxtlevelbuilds.com>',
       to: email,
-      subject: isWebsite
+      subject: isAI ? 'Got your AI automation assessment request' : isWebsite
         ? `Got your website audit request — reviewing ${safe(website) || 'your site'} now`
         : `Got your SEO audit request — analyzing ${safe(businessName) || 'your business'} now`,
       html: `
         <div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#374151;">
           <p>Hey ${safe(name)},</p>
-          <p>Got your ${isWebsite ? 'website audit' : 'SEO audit'} request — we're already on it.</p>
-          <p>We'll ${isWebsite ? 'review your site and send back a custom Loom video' : 'pull your Google Maps rankings and put together your ranking report'} within 48 hours.</p>
+          <p>Got your ${label.toLowerCase()} request.</p>
+          ${isAI ? `<p>We'll contact you to discuss your business and automation needs.</p>` : `<p>We'll ${isWebsite ? 'review your site and send back a custom Loom video' : 'pull your Google Maps rankings and put together your ranking report'} within 48 hours.</p>`}
           <p>In the meantime, feel free to call or text us directly:<br>
           <strong><a href="tel:+13863164008" style="color:#1a6eff;">(386) 316-4008</a></strong></p>
           <p>— Cory<br>NXT Level Builds</p>

@@ -18,12 +18,12 @@ export default function IntroLoader() {
 
   // Client-side navigation back to the homepage: remove before paint, never replay.
   useLayoutEffect(() => {
-    if (!window.__nxtIntro) setDone(true);
+    if (!window.__nxtIntro) document.documentElement.classList.add('intro-seen');
   }, []);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || done) return;
+    if (!el || done || !window.__nxtIntro) return;
     const finish = () => {
       window.__nxtIntro = false;
       setDone(true);

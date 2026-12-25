@@ -4,6 +4,7 @@ on:
     branches: [audit/next16-migration-2026-12-25]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: next16-migration
   cancel-in-progress: true
@@ -18,19 +19,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Resolve lockfile from official npm registry
-        run: npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org
-      - name: Apply compatible transitive fixes only
-        continue-on-error: true
-        run: npm audit fix --package-lock-only --ignore-scripts
-      - name: Save resolved dependency manifest
-        uses: actions/upload-artifact@v4
+      - name: Download exact audited dependency artifact
+        uses: actions/download-artifact@v4
         with:
           name: next16-resolved-manifests
-          path: |
-            package.json
-            package-lock.json
-          retention-days: 7
+          run-id: 51843434506
+          github-token: ${{ github.token }}
+          path: /tmp/nxt-verified-lock
+      - name: Verify manifest and lockfile byte hashes
+        shell: bash
+        run: |
+          cd /tmp/nxt-verified-lock
+          printf '%s\n' '80ee5337f09a895cb0627a5835664291c4cdf28291ad3becb404af1cb028cf79  package.json' '272f24d286cb965d8950aaf0a9ce8ca9a345dbeb26ccaee24b3ef0cc9f68a783  package-lock.json' | sha256sum --check --strict
+          cd "$GITHUB_WORKSPACE"
+          cmp package.json /tmp/nxt-verified-lock/package.json
+          cp /tmp/nxt-verified-lock/package-lock.json package-lock.json
+          # The public lockfile has no credentials. Export it in bounded base64 lines for the GitHub connector.
+          base64 -w 4000 package-lock.json | sed 's/^/NXT_LOCK_B64:/'
       - name: Reproducible dependency installation
         run: npm ci
       - name: Runtime dependency audit

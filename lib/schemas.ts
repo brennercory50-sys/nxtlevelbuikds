@@ -27,7 +27,7 @@ export const leadSchema = z.object({
   website: urlOrEmpty,
   businessName: z.string().max(200).optional().default(''),
   city: z.string().max(100).optional().default(''),
-  type: z.enum(['website-audit', 'seo-audit']),
+  type: z.enum(['website-audit', 'seo-audit', 'ai-assessment']),
 });
 
 export const chatMessageSchema = z.object({

@@ -157,6 +157,7 @@ export function createExitIntentDetector({ onTrigger, enabled = true }: ExitInte
   };
 
   const cleanup = () => {
+    window.removeEventListener('popstate', fire);
     if (!isMobile) {
       document.removeEventListener('mouseleave', fire);
       document.removeEventListener('mousemove', handleMouseMove);
