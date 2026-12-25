@@ -18,3 +18,6 @@ const target=new URL(qr.headers.get('location'),base);
 assert.equal(target.pathname,'/coaster');assert.equal(target.searchParams.get('utm_source'),'coaster');
 const coaster=await fetch(base+'/coaster',{redirect:'manual'});assert.equal(coaster.status,404);
 console.log('PASS QR redirect and isolated preview (no live coaster proxy)');
+
+const optimized=await fetch(base+'/_next/image?url=%2Fimages%2Ficon-192.png&w=128&q=75',{headers:{accept:'image/webp'}});
+assert.equal(optimized.status,200,'local image optimizer');assert.match(optimized.headers.get('content-type')||'',/^image\//);assert.ok((await optimized.arrayBuffer()).byteLength>0);console.log('PASS local image optimization');

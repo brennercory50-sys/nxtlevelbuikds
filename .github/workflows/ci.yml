@@ -24,7 +24,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -40,7 +40,7 @@ jobs:
         run: node --test tests/deployment-config.test.mjs
 
       - name: Type check
-        run: npx tsc --noEmit
+        run: npx --no-install next typegen && npx --no-install tsc --noEmit
 
       - name: Build
         run: npm run build
@@ -60,10 +60,10 @@ jobs:
         with:
           node-version: 22
       - name: Runtime dependency audit
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --omit=dev --audit-level=low
       - name: Full dependency audit
         if: always()
-        run: npm audit --audit-level=high
+        run: npm audit --audit-level=low
 
   coaster-audit:
     name: Coaster isolated HTTP and budget tests
