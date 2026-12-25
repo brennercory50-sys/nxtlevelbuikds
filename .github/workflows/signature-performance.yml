@@ -4,6 +4,7 @@ on:
     branches: [audit/visual-integration-2026-12-25]
     paths:
       - 'tests/lighthouse-benchmark.mjs'
+      - 'tests/lighthouse-gateway.mjs'
       - '.github/workflows/signature-performance.yml'
   workflow_dispatch:
 permissions:
@@ -45,6 +46,15 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:3000/api/health >/dev/null
+          node tests/lighthouse-gateway.mjs > /tmp/nxt-gateway.log 2>&1 &
+          gateway=$!
+          trap 'kill "$pid" "$gateway" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:3001/api/health >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3001/api/health >/dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' --proxy http://127.0.0.1:3001 http://example.invalid/)" = 403
           export LIGHTHOUSE_BIN="$RUNNER_TEMP/nxt-lighthouse/node_modules/.bin/lighthouse"
           export CHROME_PATH="$(command -v google-chrome)"
           node tests/lighthouse-benchmark.mjs "${{ matrix.page }}"

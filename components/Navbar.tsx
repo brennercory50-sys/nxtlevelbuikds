@@ -49,7 +49,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`sticky top-0 z-50 border-b border-white/10 ${styles.nav}`}>
+    <nav aria-label="Primary navigation" className={`sticky top-0 z-50 border-b border-white/10 ${styles.nav}`}>
       <div className={`container-site flex items-center justify-between h-16 ${styles.headerInner}`}>
         <Link href="/" aria-label="NXT Level Builds home" onClick={() => setOpen(false)}>
           <Logo variant="dark" size="sm" />

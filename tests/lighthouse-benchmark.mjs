@@ -15,17 +15,17 @@ const errors=[];
 for(const device of ['mobile','desktop']){
   for(let run=1;run<=3;run++){
     const output=join(out,device+'-'+run+'.json');
-    const args=['http://127.0.0.1:3000'+paths[name],
+    const args=['http://127.0.0.1:3001'+paths[name],
       '--output=json','--output-path='+output,'--quiet','--no-enable-error-reporting',
       '--throttling-method=simulate',
-      '--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage --disable-background-networking --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE localhost"'];
+      '--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage --disable-background-networking --proxy-server=http://127.0.0.1:3001 --disable-features=HttpsUpgrades,HttpsFirstModeV2'];
     if(device==='desktop')args.push('--preset=desktop');
     const result=spawnSync(cli,args,{stdio:'inherit',timeout:120000,env:{...process.env,CI:'true'}});
     try{
       assert.equal(result.status,0,result.error?.message||'Lighthouse exit failure');
       const report=JSON.parse(await readFile(output,'utf8'));
       assert.ok(!report.runtimeError,JSON.stringify(report.runtimeError));
-      assert.equal(new URL(report.finalDisplayedUrl || report.finalUrl).origin,'http://127.0.0.1:3000');
+      assert.equal(new URL(report.finalDisplayedUrl || report.finalUrl).origin,'http://127.0.0.1:3001');
       assert.equal(new URL(report.finalDisplayedUrl || report.finalUrl).pathname,paths[name]);
       const metric=id=>report.audits[id]?.numericValue??null;
       samples.push({device,run,lighthouse:report.lighthouseVersion,performance:Math.round(report.categories.performance.score*100),accessibility:Math.round(report.categories.accessibility.score*100),bestPractices:Math.round(report.categories['best-practices'].score*100),seo:Math.round(report.categories.seo.score*100),lcpMs:metric('largest-contentful-paint'),cls:metric('cumulative-layout-shift'),tbtMs:metric('total-blocking-time'),speedIndexMs:metric('speed-index'),transferBytes:metric('total-byte-weight'),warnings:report.runWarnings??[]});

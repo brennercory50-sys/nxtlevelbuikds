@@ -13,6 +13,7 @@ export default function HeroVideo({ src, className = '' }: Props) {
   const manualPause = useRef(false);
   const resume = useRef<() => void>(() => {});
   const [ready, setReady] = useState(false);
+  const [available, setAvailable] = useState(false);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -29,8 +30,12 @@ export default function HeroVideo({ src, className = '' }: Props) {
         video.pause();
         return;
       }
-      if (!video.getAttribute('src')) video.src = src;
-      video.play().catch(() => {});
+      if (!video.getAttribute('src')) {
+        video.muted = true;
+        video.src = src;
+        setAvailable(true);
+      }
+      video.play().catch(() => { /* Static image and manual play remain available. */ });
     }
     resume.current = sync;
     const observer = new IntersectionObserver(([entry]) => {
@@ -67,11 +72,13 @@ export default function HeroVideo({ src, className = '' }: Props) {
         tabIndex={-1}
         onPlaying={() => { setReady(true); setPlaying(true); }}
         onPause={() => setPlaying(false)}
-        onError={() => { setReady(false); setPlaying(false); }}
+        onError={() => { setReady(false); setPlaying(false); setAvailable(false); }}
       />
-      {ready && <button type="button" className={styles.videoControl}
+      {available && <button type="button" className={styles.videoControl}
         onClick={() => {
-          manualPause.current = !manualPause.current;
+          const el = ref.current;
+          if (!el) return;
+          manualPause.current = !el.paused;
           resume.current();
         }}>
         {playing ? 'Pause background video' : 'Play background video'}

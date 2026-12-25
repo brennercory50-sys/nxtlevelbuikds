@@ -58,7 +58,7 @@ export default function LeadMagnetForm({ type }: Props) {
   }
 
   return (
-    <div className="bg-white border border-[#e5e7eb] rounded-2xl p-8 shadow-sm">
+    <div className="min-w-0 bg-white border border-[#e5e7eb] rounded-2xl p-4 sm:p-8 shadow-sm">
       <h2 className="font-bold text-[20px] text-dark mb-2">
         {isWebsite ? 'Get Your Free Website Audit' : 'Get Your Free SEO Audit'}
       </h2>
@@ -70,38 +70,38 @@ export default function LeadMagnetForm({ type }: Props) {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-[12px] font-semibold text-dark block mb-1.5">Full Name *</label>
-            <input name="name" required type="text" placeholder="Your name"
-              className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
+            <label htmlFor={type+'-name'} className="text-[12px] font-semibold text-dark block mb-1.5">Full Name *</label>
+            <input id={type+'-name'} name="name" required type="text" placeholder="Your name"
+              className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
           </div>
           <div>
-            <label className="text-[12px] font-semibold text-dark block mb-1.5">Email Address *</label>
-            <input name="email" required type="email" placeholder="Your email"
-              className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
+            <label htmlFor={type+'-email'} className="text-[12px] font-semibold text-dark block mb-1.5">Email Address *</label>
+            <input id={type+'-email'} name="email" required type="email" placeholder="Your email"
+              className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
           </div>
         </div>
         <div>
-          <label className="text-[12px] font-semibold text-dark block mb-1.5">Phone Number</label>
-          <input name="phone" type="tel" placeholder="(386) 555-0100"
-            className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
+          <label htmlFor={type+'-phone'} className="text-[12px] font-semibold text-dark block mb-1.5">Phone Number</label>
+          <input id={type+'-phone'} name="phone" type="tel" placeholder="(386) 555-0100"
+            className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
         </div>
         {isWebsite ? (
           <div>
-            <label className="text-[12px] font-semibold text-dark block mb-1.5">Your Website URL *</label>
-            <input name="website" required type="url" placeholder="https://yourbusiness.com"
-              className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
+            <label htmlFor={type+'-website'} className="text-[12px] font-semibold text-dark block mb-1.5">Your Website URL *</label>
+            <input id={type+'-website'} name="website" required type="url" placeholder="https://yourbusiness.com"
+              className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-[12px] font-semibold text-dark block mb-1.5">Business Name *</label>
-              <input name="businessName" required type="text" placeholder="Your business name"
-                className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
+              <label htmlFor={type+'-businessName'} className="text-[12px] font-semibold text-dark block mb-1.5">Business Name *</label>
+              <input id={type+'-businessName'} name="businessName" required type="text" placeholder="Your business name"
+                className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
             </div>
             <div>
-              <label className="text-[12px] font-semibold text-dark block mb-1.5">City / Service Area *</label>
-              <input name="city" required type="text" placeholder="Daytona Beach, FL"
-                className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
+              <label htmlFor={type+'-city'} className="text-[12px] font-semibold text-dark block mb-1.5">City / Service Area *</label>
+              <input id={type+'-city'} name="city" required type="text" placeholder="Daytona Beach, FL"
+                className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
             </div>
           </div>
         )}

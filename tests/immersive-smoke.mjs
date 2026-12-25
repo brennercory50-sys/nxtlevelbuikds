@@ -9,7 +9,7 @@ const routes = ['/', '/services/web-design', '/services/ai-automation', '/servic
 const report = [];
 const failures = [];
 const scenarios = [
-  { name:'desktop', engine:chromium, options:{ viewport:{width:1440,height:900}, reducedMotion:'no-preference' }, launch:{ args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] } },
+  { name:'desktop', engine:chromium, options:{ viewport:{width:1440,height:900}, reducedMotion:'no-preference' }, launch:{ channel:'chrome', args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] } },
   { name:'iphone-webkit', engine:webkit, options:{ ...devices['iPhone 13'], reducedMotion:'no-preference' } },
   { name:'narrow-reduced', engine:chromium, options:{ viewport:{width:320,height:720}, reducedMotion:'reduce', hasTouch:true } },
   { name:'iphone-large', engine:webkit, options:{ ...devices['iPhone 13'], viewport:{width:430,height:932}, reducedMotion:'no-preference' } },
@@ -66,8 +66,8 @@ for (const scenario of scenarios) {
         assert.ok(response?.ok(), 'HTTP '+response?.status());
         await page.locator('main h1').first().waitFor({state:'visible'});
         await page.waitForTimeout(1800);
-        await page.waitForFunction(()=>getComputedStyle(document.querySelector('nav')).position==='sticky',null,{timeout:8000});
-        await page.waitForFunction(()=>{const img=document.querySelector('nav img');return img?.complete&&img.naturalWidth>0;},null,{timeout:8000});
+        await page.waitForFunction(()=>getComputedStyle(document.querySelector('nav[aria-label="Primary navigation"]')).position==='sticky',null,{timeout:8000});
+        await page.waitForFunction(()=>{const img=document.querySelector('nav[aria-label="Primary navigation"] img');return img?.complete&&img.naturalWidth>0;},null,{timeout:8000});
         entry.localPerformance=await page.evaluate(()=>{
           const nav=performance.getEntriesByType('navigation')[0];
           const resources=performance.getEntriesByType('resource').filter(e=>e.name.startsWith(location.origin+'/'));
@@ -83,7 +83,16 @@ for (const scenario of scenarios) {
             assert.equal(await video.count(),0,'Reduced motion must not request the hero video');
           }else if(scenario.name==='desktop'){
             const pause=page.getByRole('button',{name:'Pause background video',exact:true});
-            await pause.waitFor({state:'visible',timeout:15000});
+            const play=page.getByRole('button',{name:'Play background video',exact:true});
+            try {
+              await video.waitFor({state:'attached',timeout:15000});
+              await pause.or(play).waitFor({state:'visible',timeout:15000});
+              if(await play.isVisible())await play.click();
+              await pause.waitFor({state:'visible',timeout:15000});
+            } catch(e) {
+              entry.videoDiagnostics=await page.locator('main video').first().evaluate(el=>({src:el.getAttribute('src'),error:el.error?.message,networkState:el.networkState,readyState:el.readyState,paused:el.paused,canPlayMP4:el.canPlayType('video/mp4; codecs="avc1.42E01E"'),rect:el.getBoundingClientRect().toJSON(),connection:navigator.connection?.effectiveType}));
+              throw e;
+            }
             await pause.click();
             await page.getByRole('button',{name:'Play background video',exact:true}).waitFor();
             assert.equal(await video.evaluate(el=>el.paused),true);
@@ -148,7 +157,7 @@ for (const scenario of scenarios) {
         }
         await page.evaluate(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
         await page.waitForFunction(()=>window.scrollY===0);
-        const navBounds=await page.locator('nav').boundingBox();
+        const navBounds=await page.getByRole('navigation',{name:'Primary navigation',exact:true}).boundingBox();
         assert.ok(navBounds&&navBounds.y>=-1&&navBounds.y<2,'Navigation not at top of screenshot');
         await page.screenshot({scale:'css',path:out+'/'+scenario.name+'-'+(path==='/'?'home':path.slice(1).replaceAll('/','-'))+'.png',fullPage:true,animations:'disabled'});
         assert.deepEqual(errors,[]);

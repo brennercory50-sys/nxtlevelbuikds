@@ -40,13 +40,13 @@ export default function FreeSEOAudit() {
         <div className="container-site max-w-xl">
           <LeadMagnetForm type="seo-audit" />
 
-          <div className="mt-10 grid grid-cols-3 gap-4 text-center">
+          <div className="mt-8 grid grid-cols-1 min-[480px]:grid-cols-3 gap-3 text-center">
             {[
               { number: '48h', label: 'Delivery Time' },
               { number: 'Free', label: 'No Charge Ever' },
               { number: '3+', label: 'Actionable Quick Wins' },
             ].map(s => (
-              <div key={s.label} className="bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl p-4">
+              <div key={s.label} className="min-w-0 bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl p-3 sm:p-4">
                 <div className="text-[22px] font-extrabold text-dark">{s.number}</div>
                 <div className="text-[11px] text-muted mt-1">{s.label}</div>
               </div>

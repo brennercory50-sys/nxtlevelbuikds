@@ -352,3 +352,10 @@
 @media(max-width:900px){.videoControl{top:4px;font-size:10px;padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){.videoControl{display:none}.daytonaVideo{opacity:0!important}}
 .portfolioSection{position:relative}
+
+/* Keep the playback control above the hero content on narrow devices. */
+.daytonaMedia{z-index:1}
+.signatureHome .heroWash{z-index:2}
+.signatureHome .heroLayout{z-index:10}
+/* The image/video wrapper must not form a stacking context above content. */
+.daytonaMedia{z-index:auto}
