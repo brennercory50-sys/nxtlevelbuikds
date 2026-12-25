@@ -31,20 +31,12 @@ async function waitForDeploy(maxMinutes = 25) {
     return;
   }
   const deadline = Date.now() + maxMinutes * 60_000;
-  let sawCommit = false;
   while (Date.now() < deadline) {
     const v = await getJson(VERSION_URL);
     if (v && v.commit === EXPECTED) return;
-    if (v && v.commit) sawCommit = true;
     await sleep(30_000);
   }
-  // If the host never reports a commit at all, any deploy has finished by now:
-  // submit rather than skip. If it reports a different commit, this one never
-  // shipped, so submitting would send the wrong sitemap.
-  if (!sawCommit) {
-    console.log(`No commit reported at ${VERSION_URL} after ${maxMinutes} min; submitting the live sitemap.`);
-    return;
-  }
+  // Fail closed when the requested deployment cannot be verified.
   throw new Error(`Commit ${EXPECTED} never went live at ${VERSION_URL}; nothing submitted.`);
 }
 
@@ -59,7 +51,9 @@ async function main() {
   await waitForDeploy();
   await checkKey();
 
-  const xml = await (await fetch(SITEMAP_URL, { cache: 'no-store' })).text();
+  const sitemap = await fetch(SITEMAP_URL, { cache: 'no-store' });
+  if (!sitemap.ok) throw new Error(`Sitemap request failed: ${sitemap.status}`);
+  const xml = await sitemap.text();
   const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
   if (urlList.length === 0) throw new Error('Sitemap had no URLs');
 

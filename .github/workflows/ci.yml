@@ -33,6 +33,9 @@ jobs:
       - name: Lead regression tests (fake Resend)
         run: npm test
 
+      - name: Deployment isolation regression tests
+        run: node --test tests/deployment-config.test.mjs
+
       - name: Type check
         run: npx tsc --noEmit
 

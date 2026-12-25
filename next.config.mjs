@@ -12,6 +12,8 @@ const csp = [
   "upgrade-insecure-requests",
 ].join('; ');
 
+const isLiveWebsite = () => process.env.RAILWAY_ENVIRONMENT_NAME === 'production' && process.env.RAILWAY_GIT_BRANCH === 'master';
+
 const nextConfig = {
   poweredByHeader: false,
   images: {
@@ -23,7 +25,7 @@ const nextConfig = {
   async rewrites() {
     // Keep coaster traffic on our branded domain, served by the isolated Railway service.
     // Local and audit builds must never proxy requests to the live AI service.
-    if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'production' || process.env.RAILWAY_GIT_BRANCH !== 'master') return [];
+    if (!isLiveWebsite()) return [];
     const coasterOrigin = 'https://nxt-growth-v19-production.up.railway.app';
     return [
       { source: '/coaster', destination: coasterOrigin + '/coaster' },
@@ -47,6 +49,7 @@ const nextConfig = {
       {
         source: '/(.*)',
         headers: [
+          ...(!isLiveWebsite() ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
