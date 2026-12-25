@@ -1,0 +1,10 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { deploymentPolicy } from '../deployment-policy.mjs';
+const base={"RAILWAY_ENVIRONMENT_NAME":"production","RAILWAY_GIT_BRANCH":"main","GROQ_API_KEY":"fake","TAVILY_API_KEY":"fake","LEAD_WEBHOOK_URL":"https://example.test","GA4_MEASUREMENT_ID":"fake"};
+test("live keys and caps",()=>assert.ok((()=>{let p=deploymentPolicy(base);return p.live&&p.groqKey==="fake"&&p.maxDaily===25&&p.maxHourly===60})()));
+test("preview fails closed even with inherited secrets",()=>assert.ok((()=>{let p=deploymentPolicy({...base,RAILWAY_GIT_BRANCH:"nxt-growth-v20-preview"});return !p.live&&!p.groqKey&&!p.tavilyKey&&!p.webhook&&!p.ga4&&p.maxDaily===0})()));
+test("local cannot use keys",()=>assert.ok((()=>!deploymentPolicy({GROQ_API_KEY:"fake"}).groqKey)()));
+test("invalid caps fail closed",()=>assert.ok((()=>deploymentPolicy({...base,MAX_DAILY_ANALYSES:"NaN",MAX_HOURLY_ANALYSES:"-1"}).maxDaily===0&&deploymentPolicy({...base,MAX_HOURLY_ANALYSES:"-1"}).maxHourly===0)()));
+test("cap cannot exceed hard maximum",()=>assert.ok((()=>deploymentPolicy({...base,MAX_DAILY_ANALYSES:"1000",MAX_HOURLY_ANALYSES:"1000"}).maxDaily===25&&deploymentPolicy({...base,MAX_HOURLY_ANALYSES:"1000"}).maxHourly===60)()));
+test("zero explicitly disables daily provider calls",()=>assert.ok((()=>deploymentPolicy({...base,MAX_DAILY_ANALYSES:"0"}).maxDaily===0)()));
