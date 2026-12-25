@@ -2,12 +2,13 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { deploymentPolicy } from './deployment-policy.mjs';
+import { reserveAnalysis } from './analysis-budget.mjs';
 const policy = deploymentPolicy(process.env);
 const ga4Id = /^G-[A-Z0-9]{4,20}$/.test(policy.ga4||'') ? policy.ga4 : '';
 const html = Buffer.from((await readFile(new URL('./public/index.html',import.meta.url),'utf8')).replace('__NXT_GA4_ID__',ga4Id));
 const gzippedHtml = gzipSync(html,{level:6});
 const PORT=Number(process.env.PORT||3000), GROQ_KEY=policy.groqKey, TAVILY_KEY=policy.tavilyKey, MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-120b';
-const CACHE=new Map(), limits=new Map(); let day='', used=0, active=0;
+const CACHE=new Map(), limits=new Map(); let active=0;
 const categories=['Custom websites','SEO & Google visibility','Facebook & Instagram ads','AI & business automation','Custom apps & business software'];
 const maxDaily=policy.maxDaily;
 function json(res,code,obj){res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(obj));}
@@ -37,10 +38,8 @@ async function analyze(query){
   for(const [key,v] of CACHE)if(now-v.at>86400000)CACHE.delete(key);
   if(CACHE.has(k))return CACHE.get(k).value;
   if(!GROQ_KEY||!TAVILY_KEY)return fallback(query,'Live research is not configured.');
-  const date=new Date().toISOString().slice(0,10);
-  if(date!==day){day=date;used=0;}
-  if(used>=maxDaily||active>=2)return fallback(query,'Live research has reached its current usage limit.');
-  used++;active++;
+  if(active>=2||!reserveAnalysis(process.env.AI_BUDGET_FILE,maxDaily,policy.maxHourly))return fallback(query,'Live research has reached its current usage limit or is temporarily unavailable.');
+  active++;
   try{
     const search=await provider('https://api.tavily.com/search',TAVILY_KEY,{query:query+' business official website services location',search_depth:'basic',max_results:5,include_answer:false,include_raw_content:false,include_images:false,auto_parameters:false},10000,'Tavily');
     const evidence=(Array.isArray(search.results)?search.results:[]).slice(0,5).map(x=>({title:short(x.title,160),url:validUrl(x.url),content:short(x.content,850)})).filter(x=>x.url&&x.content);
@@ -71,4 +70,4 @@ if(req.method!=='POST'||!['/api/analyze','/api/contact'].includes(path))return j
 if(req.headers.origin&&process.env.PUBLIC_ORIGIN&&req.headers.origin!==process.env.PUBLIC_ORIGIN)return json(res,403,{error:'Origin not allowed.'});if(req.headers['sec-fetch-site']==='cross-site')return json(res,403,{error:'Cross-site requests are not allowed.'});if(!rate(req,path,path==='/api/analyze'?12:5))return json(res,429,{error:'Too many searches right now. Please try again shortly, browse the industry examples below or text us.'});let d;try{d=await body(req);if(!d||typeof d!=='object'||Array.isArray(d))throw Error();}catch{return json(res,400,{error:'Invalid request.'});}
 if(path==='/api/analyze'){const q=short(d.query,160);if(!q||typeof d.query!=='string'||d.query.length>160)return json(res,400,{error:'Enter a business name, industry or website (up to 160 characters).'});try{return json(res,200,await analyze(q));}catch(e){return json(res,e.status||502,{error:e.status?e.message:'Live search is temporarily unavailable. Browse the industry cards or contact us.'});}}
 const name=short(d.name,100),email=short(d.email,160),message=short(d.message,1500);if(!name||!message||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return json(res,400,{error:'Enter your name, a valid email and a message.'});if(!policy.webhook)return json(res,503,{error:'Online inquiries are not connected yet.'});const webhook=validUrl(policy.webhook);if(!webhook||!webhook.startsWith('https:'))return json(res,503,{error:'Online inquiries are unavailable.'});try{const campaign=Object.fromEntries(['utm_source','utm_medium','utm_campaign','location'].map(k=>[k,short(d.campaign?.[k],100)]));const h={'Content-Type':'application/json'};if(process.env.LEAD_WEBHOOK_TOKEN)h.Authorization=`Bearer ${process.env.LEAD_WEBHOOK_TOKEN}`;const r=await fetch(webhook,{method:'POST',headers:h,body:JSON.stringify({name,email,business:short(d.business,160),message,campaign,receivedAt:new Date().toISOString()}),redirect:'error',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();return json(res,200,{ok:true});}catch{return json(res,502,{error:'Inquiry delivery could not be confirmed.'});}});
-server.listen(PORT,'0.0.0.0',()=>console.log('NXT Growth listening on '+PORT));
+server.listen(PORT,'0.0.0.0',()=>console.log('NXT Growth listening on '+server.address().port));
