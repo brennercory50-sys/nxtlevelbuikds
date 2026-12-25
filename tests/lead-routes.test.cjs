@@ -2,10 +2,23 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
+const { randomBytes } = require('node:crypto');
 const Module = require('node:module');
 const ts = require('typescript');
 const root = path.resolve(__dirname, '..');
 let outcomes = [], calls = [], ip = 0;
+const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'nxt-leads-test-'));
+const encryptionKey = randomBytes(32).toString('base64');
+const { after } = require('node:test');
+after(() => fs.rmSync(tempRoot, { recursive: true, force: true }));
+function useOutbox() {
+  const dir = fs.mkdtempSync(path.join(tempRoot, 'queue-'));
+  process.env.RAILWAY_VOLUME_MOUNT_PATH = tempRoot;
+  process.env.LEAD_OUTBOX_DIR = dir;
+  process.env.LEAD_OUTBOX_KEY = encryptionKey;
+  return dir;
+}
 const accepted = { data: { id: 'fake-email-id' }, error: null };
 const rejected = { data: null, error: { name: 'validation_error', message: 'synthetic error' } };
 const temporary = { data: null, error: { name: 'internal_server_error', message: 'synthetic error' } };
@@ -55,7 +68,8 @@ const routes = [
   ['AI assessment', audit, { ...auditBody, type: 'ai-assessment' }, 2],
   ['chat (missing conversation)', chat, chatBody, 1],
 ];
-async function submit(handler, body, queue, configured = true, malformed = false) {
+async function submit(handler, body, queue, configured = true, malformed = false, reuseOutbox = false) {
+  if (!reuseOutbox) useOutbox();
   calls = []; outcomes = queue.slice();
   if (configured) process.env.RESEND_API_KEY = 'fake-never-sent';
   else delete process.env.RESEND_API_KEY;
@@ -143,4 +157,71 @@ test('AI assessment notifications are not mislabeled as SEO audits', async () =>
   const result=await submit(audit,{...auditBody,type:'ai-assessment'},[accepted,accepted]);
   assert.equal(result.status,200);
   for(const call of result.calls) assert.match(call.payload.subject,/AI automation assessment/i);
+});
+
+test('owner provider failure is encrypted on disk and retry recovers it', async () => {
+  const dir = useOutbox();
+  const { reviewOwnerLeads, inspectPendingLead } = require('../lib/lead-outbox.ts');
+  const first = await submit(contact, contactBody, [rejected], true, false, true);
+  assert.ok(first.status >= 500);
+  const pending = reviewOwnerLeads();
+  assert.equal(pending.length, 1); assert.equal(pending[0].state, 'pending');
+  const recordId = pending[0].id;
+  const file = path.join(dir, recordId + '.json');
+  assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+  assert.ok(!fs.readFileSync(file, 'utf8').includes('test@example.test'));
+  assert.equal(inspectPendingLead(recordId).email.replyTo, 'test@example.test');
+  const retry = await submit(contact, contactBody, [accepted], true, false, true);
+  assert.equal(retry.status, 200);
+  assert.equal(retry.calls[0].key, first.calls[0].key);
+  assert.equal(reviewOwnerLeads()[0].state, 'accepted');
+  assert.throws(() => inspectPendingLead(recordId));
+  const duplicate = await submit(contact, contactBody, [], true, false, true);
+  assert.equal(duplicate.status, 200);
+  assert.equal(duplicate.calls.length, 0);
+  const conflict = await submit(contact, {...contactBody, message:'Different payload'}, [], true, false, true);
+  assert.ok(conflict.status >= 500);
+  assert.equal(conflict.calls.length, 0);
+});
+test('missing provider key still preserves the encrypted owner request', async () => {
+  useOutbox();
+  const result = await submit(contact, contactBody, [], false, false, true);
+  assert.ok(result.status >= 500);
+  assert.equal(require('../lib/lead-outbox.ts').reviewOwnerLeads()[0].state, 'pending');
+});
+test('unconfigured or corrupted outbox never sends', async () => {
+  const dir = useOutbox();
+  delete process.env.LEAD_OUTBOX_KEY;
+  const missing = await submit(contact, contactBody, [], true, false, true);
+  assert.ok(missing.status >= 500);
+  process.env.LEAD_OUTBOX_KEY = encryptionKey;
+  await submit(contact, contactBody, [rejected], true, false, true);
+  const file = path.join(dir, fs.readdirSync(dir)[0]);
+  fs.writeFileSync(file, '{"version":1,"invalid":true}');
+  const corrupt = await submit(contact, contactBody, [], true, false, true);
+  assert.ok(corrupt.status >= 500);
+});
+test('same-key concurrent owner notifications invoke provider once', async () => {
+  useOutbox();
+  const { deliverOwnerLead } = require('../lib/lead-outbox.ts');
+  let count = 0;
+  const payload = { from:'x@example.test', to:'y@example.test', subject:'Synthetic', text:'Test' };
+  const provider = async () => { count++; await new Promise(r=>setTimeout(r,20)); return 'fake-id'; };
+  await Promise.all([deliverOwnerLead(payload,'lead/contact/concurrent-test/owner',provider),deliverOwnerLead(payload,'lead/contact/concurrent-test/owner',provider)]);
+  assert.equal(count,1);
+});
+test('expired uncertain delivery is preserved for manual review', async () => {
+  useOutbox();
+  const { deliverOwnerLead, reviewOwnerLeads } = require('../lib/lead-outbox.ts');
+  const payload = { from:'x@example.test', to:'y@example.test', subject:'Synthetic', text:'Test' };
+  const key='lead/contact/expired-test/owner';
+  await assert.rejects(deliverOwnerLead(payload,key,async()=>{throw Error('synthetic failure');}));
+  const now=Date.now;
+  Date.now=()=>now()+24*60*60*1000;
+  let sends=0;
+  try {
+    await assert.rejects(deliverOwnerLead(payload,key,async()=>{sends++;return 'fake-id';}),/Manual review/);
+    assert.equal(reviewOwnerLeads()[0].manualReviewRequired,true);
+    assert.equal(sends,0);
+  } finally { Date.now=now; }
 });

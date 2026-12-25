@@ -6,7 +6,7 @@ for(let i=0;i<50;i++){
   await new Promise(r=>setTimeout(r,500));
 }
 assert.ok(ready,'Server health did not become ready');
-for(const path of ['/','/contact','/services','/work','/sitemap.xml','/robots.txt']){
+for(const path of ['/','/contact','/services','/work','/sitemap.xml','/robots.txt','/api/readiness']){
   const r=await fetch(base+path,{redirect:'manual'});
   assert.equal(r.status,200,path);
   assert.match(r.headers.get('x-robots-tag')||'',/noindex/i,path);
