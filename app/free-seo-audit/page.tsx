@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function FreeSEOAudit() {
   return (
     <main>
-      <section className="relative overflow-hidden bg-dark py-24">
+      <section className="relative overflow-hidden bg-dark py-12 md:py-24">
         <HeroBackdrop />
         <div className="relative z-10 container-site max-w-2xl text-center">
           <p className="hero-eyebrow">Free — No Commitment</p>

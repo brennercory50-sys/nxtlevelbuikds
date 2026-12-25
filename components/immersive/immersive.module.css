@@ -277,8 +277,8 @@
 .signatureHome .heroCopy h1{text-shadow:0 3px 22px #030914b0}
 .signatureHome .heroCopy>p{text-shadow:0 1px 8px #020815}
 @media(max-width:900px){
-  .daytonaMedia{bottom:auto;height:clamp(420px,76%,640px);mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%)}
-  .daytonaImage,.daytonaVideo{object-position:60% 33%}
+  .daytonaMedia{bottom:auto;height:clamp(420px,76%,640px)}
+  .daytonaImage,.daytonaVideo{object-position:60% 33%;mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%)}
   .signatureHome .heroWash{background:linear-gradient(180deg,#05102030 0px,#08172a40 110px,#07101c65 210px,#07101cd9 340px,#07101cf5 490px,#07101c 650px)}
 }
 @media(max-width:767px){
@@ -345,3 +345,10 @@
 .footerLink:hover{color:#fff}
 @media(min-width:1200px){.footerGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.2fr)}.footerBrand{grid-column:auto}}
 @media(max-width:767px){.footerLead{flex-direction:column;align-items:flex-start;gap:18px}.footerAction{width:100%}.footerGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.footerContact{grid-column:1/-1}.footerLink{font-size:13px}}
+
+/* User-controlled cinematic motion. The media layer itself never catches clicks. */
+.videoControl{position:absolute;top:8px;left:clamp(10px,2vw,28px);z-index:20;pointer-events:auto;min-height:44px;padding:8px 11px;background:#081522e8;border:1px solid #8aaac7;border-radius:7px;color:#e4effb;font-size:11px;font-weight:600}
+.videoControl:focus-visible{outline:2px solid #b9deff;outline-offset:2px}
+@media(max-width:900px){.videoControl{top:4px;font-size:10px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.videoControl{display:none}.daytonaVideo{opacity:0!important}}
+.portfolioSection{position:relative}

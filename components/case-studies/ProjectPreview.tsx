@@ -27,22 +27,42 @@ export default function ProjectPreview({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !video) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!el.src) el.src = video;
-          el.play().catch(() => {});
-        } else {
-          el.pause();
-        }
-      },
-      { rootMargin: '200px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    if (!el || !video || !('IntersectionObserver' in window)) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const network = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    let visible = false;
+    let finished = false;
+    // A single short preview, under five seconds of playback. Retain the
+    // original screenshot for reduced motion and constrained connections.
+    const sync = () => {
+      if (finished || !visible || document.hidden || motion.matches || network?.saveData || /2g|3g/.test(network?.effectiveType ?? '')) {
+        el.pause();
+        return;
+      }
+      if (!el.getAttribute('src')) el.src = video;
+      el.play().catch(() => {});
+    };
+    const stop = () => {
+      if (el.currentTime >= 4) { finished = true; el.pause(); }
+    };
+    const end = () => { finished = true; };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .25;
+      sync();
+    }, { threshold: [0, .25] });
+    observer.observe(el);
+    el.addEventListener('timeupdate', stop);
+    el.addEventListener('ended', end);
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', sync);
+    return () => {
+      observer.disconnect();
+      el.pause();
+      el.removeEventListener('timeupdate', stop);
+      el.removeEventListener('ended', end);
+      document.removeEventListener('visibilitychange', sync);
+      motion.removeEventListener('change', sync);
+    };
   }, [video]);
 
   return (
@@ -59,12 +79,12 @@ export default function ProjectPreview({
           ref={ref}
           className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 ${playing ? 'opacity-100' : 'opacity-0'}`}
           muted
-          loop
           playsInline
           preload="none"
           aria-hidden="true"
           tabIndex={-1}
           onPlaying={() => setPlaying(true)}
+          onError={() => setPlaying(false)}
         />
       )}
     </div>

@@ -96,7 +96,7 @@ export default function FAQ() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-dark py-20">
+      <section className="relative overflow-hidden bg-dark py-12 md:py-20">
         <HeroBackdrop />
         <div className="relative z-10 container-site text-center max-w-2xl">
           <p className="hero-eyebrow">FAQ</p>

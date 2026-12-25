@@ -35,7 +35,7 @@ const rest = posts.filter(p => !p.featured);
 export default function Blog() {
   return (
     <main>
-      <section className="relative overflow-hidden bg-dark py-20 text-center">
+      <section className="relative overflow-hidden bg-dark py-12 md:py-20 text-center">
         <HeroBackdrop />
         <div className="relative z-10 container-site">
           <p className="hero-eyebrow">Resources</p>

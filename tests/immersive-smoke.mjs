@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const base = 'http://127.0.0.1:3000';
 const out = 'artifacts/immersive';
 await mkdir(out, { recursive: true });
-const routes = ['/', '/services/web-design', '/services/ai-automation', '/services/seo', '/services/google-ads', '/work', '/contact', '/experience-lab', '/services', '/about'];
+const routes = ['/', '/services/web-design', '/services/ai-automation', '/services/seo', '/services/google-ads', '/work', '/contact', '/experience-lab', '/services', '/about', '/faq', '/blog', '/free-website-audit', '/free-seo-audit', '/work/next-level-detailing', '/work/next-level-screening'];
 const report = [];
 const failures = [];
 const scenarios = [
@@ -19,6 +19,30 @@ for (const scenario of scenarios) {
   const browser=await scenario.engine.launch(scenario.launch ?? {});
   try {
     const context=await browser.newContext(scenario.options);
+    await context.addInitScript(() => {
+      const metrics = {lcpMs:null, cls:null, longTasksMs:null};
+      window.__nxtMetrics = metrics;
+      try {
+        const types = PerformanceObserver.supportedEntryTypes || [];
+        if(types.includes('largest-contentful-paint')) new PerformanceObserver(list => {
+          const entries=list.getEntries();metrics.lcpMs=Math.round(entries.at(-1).startTime);
+        }).observe({type:'largest-contentful-paint',buffered:true});
+        if(types.includes('layout-shift')) {
+          metrics.cls=0;let start=-1,last=-1,sum=0;
+          new PerformanceObserver(list => {
+            for(const e of list.getEntries()){
+              if(e.hadRecentInput)continue;
+              if(start<0||e.startTime-last>=1000||e.startTime-start>=5000){start=e.startTime;sum=0;}
+              last=e.startTime;sum+=e.value;metrics.cls=Math.max(metrics.cls,sum);
+            }
+          }).observe({type:'layout-shift',buffered:true});
+        }
+        if(types.includes('longtask')) {
+          metrics.longTasksMs=0;
+          new PerformanceObserver(list => {for(const e of list.getEntries())metrics.longTasksMs+=e.duration;}).observe({type:'longtask',buffered:true});
+        }
+      }catch{}
+    });
     const page=await context.newPage();
     // Test only the local site; do not call analytics, real lead endpoints or external APIs.
     await page.route('**/*', async route => {
@@ -44,10 +68,28 @@ for (const scenario of scenarios) {
         await page.waitForTimeout(1800);
         await page.waitForFunction(()=>getComputedStyle(document.querySelector('nav')).position==='sticky',null,{timeout:8000});
         await page.waitForFunction(()=>{const img=document.querySelector('nav img');return img?.complete&&img.naturalWidth>0;},null,{timeout:8000});
+        entry.localPerformance=await page.evaluate(()=>{
+          const nav=performance.getEntriesByType('navigation')[0];
+          const resources=performance.getEntriesByType('resource').filter(e=>e.name.startsWith(location.origin+'/'));
+          const bytes=type=>resources.filter(e=>e.initiatorType===type).reduce((sum,e)=>sum+e.transferSize,0);
+          return {domContentLoadedMs:Math.round(nav.domContentLoadedEventEnd),loadEventMs:Math.round(nav.loadEventEnd),localResourceCount:resources.length,localResourceTransferBytes:resources.reduce((sum,e)=>sum+e.transferSize,0),scriptTransferBytes:bytes('script'),imageTransferBytes:bytes('img'),...window.__nxtMetrics};
+        });
         if(path==='/'){
           const heroImage=page.locator('img[alt="Aerial view of the Main Street Pier in Daytona Beach"]');
           await heroImage.evaluate(img=>img.decode());
           assert.ok(await heroImage.evaluate(img=>img.naturalWidth>0),'Hero image missing');
+          const video=page.locator('main video[src*="hero-daytona"]');
+          if(scenario.options.reducedMotion==='reduce'){
+            assert.equal(await video.count(),0,'Reduced motion must not request the hero video');
+          }else if(scenario.name==='desktop'){
+            const pause=page.getByRole('button',{name:'Pause background video',exact:true});
+            await pause.waitFor({state:'visible',timeout:15000});
+            await pause.click();
+            await page.getByRole('button',{name:'Play background video',exact:true}).waitFor();
+            assert.equal(await video.evaluate(el=>el.paused),true);
+            await page.getByRole('button',{name:'Play background video',exact:true}).click();
+            await pause.waitFor();
+          }
           if(scenario.name!=='desktop'){
             const menu=page.getByRole('button',{name:'Toggle menu'});
             await menu.click();

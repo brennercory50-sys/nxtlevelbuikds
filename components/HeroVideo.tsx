@@ -1,49 +1,81 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import styles from './immersive/immersive.module.css';
 
 type Props = { src: string; className?: string };
+type NetworkInfo = EventTarget & { saveData?: boolean; effectiveType?: string };
 
-type NetworkInfo = { saveData?: boolean; effectiveType?: string };
-
-// Loads the hero video only after the page has finished loading, so its
-// ~2.5 MB never competes with the hero image, fonts or scripts. The static
-// image underneath stays visible until the first frame is ready, then the
-// video fades in. Skipped for reduced motion, Data Saver and 2G connections.
+// The original image remains behind the video. Only load the footage after
+// page load, on a suitable connection, while the hero is visible.
 export default function HeroVideo({ src, className = '' }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
+  const manualPause = useRef(false);
+  const resume = useRef<() => void>(() => {});
   const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!video || !('IntersectionObserver' in window)) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const net = (navigator as Navigator & { connection?: NetworkInfo }).connection;
-    if (net?.saveData || /2g/.test(net?.effectiveType ?? '')) return;
-
-    const start = () => {
-      video.src = src;
+    let visible = false;
+    let loaded = document.readyState === 'complete';
+    const permitted = () => !motion.matches && !net?.saveData && !/2g|3g/.test(net?.effectiveType ?? '');
+    function sync() {
+      if (!video) return;
+      if (!loaded || !visible || document.hidden || manualPause.current || !permitted()) {
+        video.pause();
+        return;
+      }
+      if (!video.getAttribute('src')) video.src = src;
       video.play().catch(() => {});
-    };
-    if (document.readyState === 'complete') {
-      start();
-      return;
     }
-    window.addEventListener('load', start, { once: true });
-    return () => window.removeEventListener('load', start);
+    resume.current = sync;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .15;
+      sync();
+    }, { threshold: [0, .15] });
+    observer.observe(video);
+    const onLoad = () => { loaded = true; sync(); };
+    window.addEventListener('load', onLoad, { once: true });
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', sync);
+    net?.addEventListener?.('change', sync);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('load', onLoad);
+      document.removeEventListener('visibilitychange', sync);
+      motion.removeEventListener('change', sync);
+      net?.removeEventListener?.('change', sync);
+      video.pause();
+      resume.current = () => {};
+    };
   }, [src]);
 
   return (
-    <video
-      ref={ref}
-      className={`${className} transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-hidden="true"
-      tabIndex={-1}
-      onPlaying={() => setReady(true)}
-    />
+    <>
+      <video
+        ref={ref}
+        className={`${className} transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlaying={() => { setReady(true); setPlaying(true); }}
+        onPause={() => setPlaying(false)}
+        onError={() => { setReady(false); setPlaying(false); }}
+      />
+      {ready && <button type="button" className={styles.videoControl}
+        onClick={() => {
+          manualPause.current = !manualPause.current;
+          resume.current();
+        }}>
+        {playing ? 'Pause background video' : 'Play background video'}
+      </button>}
+    </>
   );
 }
