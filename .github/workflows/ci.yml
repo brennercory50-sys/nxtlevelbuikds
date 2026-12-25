@@ -10,6 +10,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Lint & build
@@ -46,3 +49,35 @@ jobs:
           # which exercises the "analytics disabled" path in components/Analytics.tsx.
           # Production values live in Railway env vars.
           NEXT_TELEMETRY_DISABLED: '1'
+
+  dependency-security:
+    name: Dependency security gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Runtime dependency audit
+        run: npm audit --omit=dev --audit-level=high
+      - name: Full dependency audit
+        if: always()
+        run: npm audit --audit-level=high
+
+  coaster-audit:
+    name: Coaster isolated HTTP and budget tests
+    if: github.ref == 'refs/heads/audit/finish-website-2026-12-25'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6576401f24eda1c304f5f62ceb4b1c655f614f60
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run pinned coaster audit suite without live credentials
+        working-directory: coaster-v19
+        run: npm test
