@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
+import { DeviceShowcase } from '@/components/immersive/NxtScenes';
 import { projects as allProjects } from '@/app/work/projects';
 import { CaseStudyCard } from '@/components/case-studies';
 import HeroBackdrop from '@/components/HeroBackdrop';
@@ -11,15 +12,15 @@ const filters = ['All', ...categories];
 const stats = [
   {
     icon: <svg key="2" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
-    number: '100%', label: 'Client Retention',
+    number: 'Real', label: 'Project Examples',
   },
   {
     icon: <svg key="3" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
-    number: '7 Days', label: 'Avg Website Launch',
+    number: 'Custom', label: 'Website Builds',
   },
   {
     icon: <svg key="1" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>,
-    number: '3 Yrs', label: 'Industry Experience',
+    number: 'Local', label: 'Florida Businesses',
   },
 ];
 
@@ -71,6 +72,8 @@ export default function Work() {
             Real businesses, real builds. Results get added to each project once there&apos;s enough data to report them honestly.
           </p>
 
+          <DeviceShowcase projects={allProjects.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, image: p.image, industry: p.industry }))} />
+
           {categories.length > 1 && (
           <div className="flex gap-2 flex-wrap mb-10 justify-center">
             {filters.map(f => (
@@ -104,7 +107,7 @@ export default function Work() {
             {[
               { step:'01', title:'Discovery Call', desc:'We learn your goals, your market, and what success looks like. 30 minutes, no fluff.', icon: <svg key="d1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.2a16 16 0 0 0 6.29 6.29l.61-.61a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> },
               { step:'02', title:'Design & Approval', desc:'We design every page first. You approve the look before we write a line of code.', icon: <svg key="d2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg> },
-              { step:'03', title:'Build & Launch', desc:'We build it fast — typically 7 days — then walk you through every detail before going live.', icon: <svg key="d3" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> },
+              { step:'03', title:'Build & Launch', desc:'We build to the agreed plan, then walk you through the details before going live.', icon: <svg key="d3" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> },
               { step:'04', title:'Results & Support', desc:"We track performance after launch and stay available. You're not abandoned post-delivery.", icon: <svg key="d4" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg> },
             ].map(item => (
               <div key={item.step} className="bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-accent/40 transition-all">

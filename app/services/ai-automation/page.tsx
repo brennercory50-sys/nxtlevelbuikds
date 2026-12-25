@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
+import ServiceScene from '@/components/immersive/ServiceScene';
+import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
   title: 'AI Automation for Florida Businesses',
@@ -42,7 +44,8 @@ export default function AIAutomation() {
       {/* Hero */}
       <section className="relative py-28 overflow-hidden">
         <HeroBackdrop />
-        <div className="container-site relative z-10">
+        <div className={`container-site relative z-10 ${immersive.serviceHeroGrid}`}>
+          <div>
           <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
             ← All Services
           </Link>
@@ -69,6 +72,8 @@ export default function AIAutomation() {
               </div>
             ))}
           </div>
+          </div>
+          <ServiceScene variant="ai" />
         </div>
       </section>
 
@@ -81,7 +86,7 @@ export default function AIAutomation() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {deliverables.map(d => (
-              <div key={d.title} className="border border-[#e5e7eb] rounded-2xl p-7 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1 transition-all">
+              <div key={d.title} className={`border border-[#e5e7eb] rounded-2xl p-7 ${immersive.serviceCard}`}>
                 <div className="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center mb-4 text-accent">{d.icon}</div>
                 <h3 className="font-bold text-[15px] text-dark mb-2">{d.title}</h3>
                 <p className="text-[13px] text-muted leading-relaxed">{d.desc}</p>

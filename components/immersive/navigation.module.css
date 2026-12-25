@@ -1,0 +1,14 @@
+.nav{background:linear-gradient(180deg,#14233a,#0b1220 92%);box-shadow:0 3px 0 #1b3c66,0 12px 25px #0003}
+.nav a:focus-visible,.nav button:focus-visible{outline:2px solid #9ed9ff;outline-offset:4px}
+.nav a[href="/contact"]:last-child{border-color:#6c9ed6}
+@media(prefers-reduced-motion:reduce){.nav *{transition:none!important}}
+
+@media(max-width:767px){
+  .headerInner{padding-inline:16px;gap:12px}
+  .headerInner>a{flex-shrink:0}
+  .headerInner>a img{display:block}
+  .mobileMenu{background:linear-gradient(165deg,#132844,#0a1323 70%);max-height:calc(100vh - 136px);max-height:calc(100dvh - 136px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain}
+  .mobileMenu a,.mobileMenu button{min-height:44px}
+  .mobileMenu a{display:flex;align-items:center;color:#d3e3f8}
+  .mobileMenu button{color:#eef6ff}
+}

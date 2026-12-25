@@ -189,3 +189,11 @@ input[type='range']::-moz-range-thumb {
 @media (max-width: 639px) {
   input, select, textarea { font-size: 16px !important; }
 }
+
+/* Shared mobile spacing and safe-area reserve for the fixed conversion bar. */
+@media(max-width:767px){
+  .container-site{padding-inline:20px}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-top:76px;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:359px){.container-site{padding-inline:16px}}

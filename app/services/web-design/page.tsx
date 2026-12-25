@@ -2,15 +2,17 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
+import ServiceScene from '@/components/immersive/ServiceScene';
 import HeroPhoto from '@/components/HeroPhoto';
+import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
   title: 'Custom Web Design in Daytona Beach, FL',
-  description: 'Custom web design and development in Daytona Beach, FL. Fast-loading, mobile-first websites built to convert visitors into leads. Launched in 7 days.',
+  description: 'Custom web design and development in Daytona Beach, FL. Fast-loading, mobile-first websites built to convert visitors into leads.',
   alternates: { canonical: canonical('/services/web-design') },
   openGraph: {
     title: 'Custom Web Design in Daytona Beach, FL',
-    description: 'Custom web design and development in Daytona Beach, FL. Fast-loading, mobile-first websites built to convert visitors into leads. Launched in 7 days.',
+    description: 'Custom web design and development in Daytona Beach, FL. Fast-loading, mobile-first websites built to convert visitors into leads.',
     images: [ogImage()],
   },
   twitter: {
@@ -67,7 +69,7 @@ export default function WebDesign() {
             </Link>
           </div>
           <div className="flex gap-3 flex-wrap mt-10">
-            {[['7 Days', 'Avg Launch Time'], ['90+', 'PageSpeed Target'], ['100%', 'Client Retention']].map(([n, l]) => (
+            {[['Custom', 'Design & Build'], ['90+', 'PageSpeed Target'], ['Direct', 'Founder Access']].map(([n, l]) => (
               <div key={l} className="bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3">
                 <div className="text-[22px] font-extrabold text-white leading-none">{n}</div>
                 <div className="text-[10px] font-semibold tracking-widest uppercase text-white/70 mt-0.5">{l}</div>
@@ -75,7 +77,10 @@ export default function WebDesign() {
             ))}
           </div>
           </div>
-          <HeroPhoto src="/images/hero-desk-wide.webp" alt="Desk setup with a website open on the monitor" />
+          <div className={immersive.photoScene}>
+            <HeroPhoto src="/images/hero-desk-wide.webp" alt="Desk setup with a website open on the monitor" />
+            <div className={immersive.photoOverlay}><ServiceScene variant="web" /></div>
+          </div>
         </div>
       </section>
 
@@ -88,7 +93,7 @@ export default function WebDesign() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {deliverables.map(d => (
-              <div key={d.title} className="border border-[#e5e7eb] rounded-2xl p-7 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1 transition-all">
+              <div key={d.title} className={`border border-[#e5e7eb] rounded-2xl p-7 ${immersive.serviceCard}`}>
                 <div className="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center mb-4 text-accent">{d.icon}</div>
                 <h3 className="font-bold text-[15px] text-dark mb-2">{d.title}</h3>
                 <p className="text-[13px] text-muted leading-relaxed">{d.desc}</p>
@@ -157,7 +162,7 @@ export default function WebDesign() {
             Ready for a site that actually works?
           </h2>
           <p className="text-white text-[15px] mb-8 max-w-md mx-auto">
-            We&apos;ll build it in 7 days. No templates, no shortcuts — just results.
+            We&apos;ll agree on the scope and timeline before work starts. No cookie-cutter templates.
           </p>
           <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-accent font-bold text-[14px] px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors">
             Book a Free Strategy Call →

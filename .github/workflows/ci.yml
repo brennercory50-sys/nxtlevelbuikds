@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, master]
   push:
-    branches: [main, master, audit/finish-website-2026-12-25, audit/next16-migration-2026-12-25]
+    branches: [main, master, audit/finish-website-2026-12-25, audit/next16-migration-2026-12-25, audit/visual-integration-2026-12-25]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -16,7 +16,7 @@ permissions:
 jobs:
   build:
     name: Lint & build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -66,7 +66,7 @@ jobs:
 
   dependency-security:
     name: Dependency security gate
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -81,8 +81,8 @@ jobs:
 
   coaster-audit:
     name: Coaster isolated HTTP and budget tests
-    if: github.ref == 'refs/heads/audit/finish-website-2026-12-25' || github.ref == 'refs/heads/audit/next16-migration-2026-12-25'
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/audit/finish-website-2026-12-25' || github.ref == 'refs/heads/audit/next16-migration-2026-12-25' || github.ref == 'refs/heads/audit/visual-integration-2026-12-25'
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4

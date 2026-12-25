@@ -11,7 +11,9 @@ const chrome=spawn(process.env.CHROME_BIN||'google-chrome',[
   '--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking',
   '--no-first-run','--no-default-browser-check','--remote-debugging-port=0',
   '--remote-debugging-address=127.0.0.1','--user-data-dir='+dir,'about:blank'
-],{stdio:'ignore'});
+],{stdio:['ignore','ignore','pipe']});
+let chromeLog='';
+chrome.stderr.on('data',chunk=>{chromeLog=(chromeLog+chunk).slice(-3000)});
 let launchError;
 chrome.on('error',e=>{launchError=e;});
 let ws;
@@ -20,12 +22,13 @@ const exceptions=[];
 let id=0;
 try{
   let port;
-  for(let i=0;i<100;i++){
+  for(let i=0;i<300;i++){
+    if(chrome.exitCode!==null)throw Error('Chrome exited '+chrome.exitCode+': '+chromeLog);
     if(launchError)throw launchError;
     try{port=(await readFile(join(dir,'DevToolsActivePort'),'utf8')).split('\n')[0];if(port)break;}catch{}
     await sleep(100);
   }
-  assert.ok(port,'Chrome did not start');
+  assert.ok(port,'Chrome did not start: '+chromeLog);
   const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();
   const tab=tabs.find(t=>t.type==='page');
   assert.ok(tab,'Chrome tab unavailable');
