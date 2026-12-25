@@ -4,8 +4,6 @@ import type { Metadata } from 'next';
 import { canonical, ogImage } from '@/lib/seo';
 import { CaseStudyCard } from '@/components/case-studies';
 import { projects } from '@/app/work/projects';
-import IntroLoader from '@/components/IntroLoader';
-import HeroVideo from '@/components/HeroVideo';
 import Reviews from '@/components/Reviews';
 import { cityLinks } from '@/lib/cities';
 
@@ -15,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: canonical('') },
   openGraph: {
     title: 'NXT Level Builds | Web Design & SEO in Daytona Beach, FL',
-    description: 'Custom websites, Google Ads, SEO, and AI automation for Daytona Beach businesses. Built to convert. Launched in 7 days.',
+    description: 'Custom websites, Google Ads, SEO, and AI automation for Daytona Beach businesses. Built around your business.',
     images: [ogImage()],
   },
   twitter: {
@@ -26,211 +24,95 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>), title: 'Custom Websites', desc: 'High-converting, modern websites that represent your brand and turn visitors into customers.', href: '/services/web-design' },
-  { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>), title: 'AI Automations', desc: 'Automate follow-ups, lead nurturing, and repetitive tasks with smart AI systems.', href: '/services/ai-automation' },
-  { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>), title: 'Systems & Integrations', desc: 'We connect your tech stack and build custom integrations that work together seamlessly.', href: '/services' },
-  { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>), title: 'CRM & Lead Management', desc: 'Organized pipeline, automated follow-ups, and real-time insights so you never miss a lead.', href: '/services' },
-  { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>), title: 'Landing Pages', desc: 'Conversion-focused landing pages built for ads, offers, and rapid growth.', href: '/services/web-design' },
-  { icon: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>), title: 'Ongoing Support', desc: "I stay on after launch — updates, fixes, and improvements as your business changes.", href: '/contact' },
+  { number: '01', title: 'Web design & development', desc: 'Custom websites, landing pages and web apps that make your business look established and make it easy to get in touch.', href: '/services/web-design', tag: 'BUILD' },
+  { number: '02', title: 'Local SEO', desc: 'Get your business in front of people searching for the services you offer in Daytona Beach and beyond.', href: '/services/seo', tag: 'DISCOVER' },
+  { number: '03', title: 'Google Ads', desc: 'Put your services in front of high-intent customers with campaigns and landing pages designed around enquiries.', href: '/services/google-ads', tag: 'ACQUIRE' },
+  { number: '04', title: 'AI automation', desc: 'Connect lead management, follow-ups and repetitive work into systems that give you time back.', href: '/services/ai-automation', tag: 'SCALE' },
 ];
 
 export default function Home() {
+  const [detailing, screening] = projects;
   return (
     <main>
-      <IntroLoader />
-      {/* HERO */}
-      <section className="relative min-h-[85vh] md:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#0d0f14]">
-        {/* Base layer — static image. Shows while the video loads, if it fails, and for reduced-motion users. */}
-        <Image fill src="/images/hero-daytona-v2.webp" alt="Aerial view of the Main Street Pier in Daytona Beach" className="object-cover object-center md:object-[center_15%]" priority quality={75} sizes="100vw" />
-        {/* Hero video — loads after the page finishes loading so it never delays the
-            hero image above; fades in over it once playing. Portrait source, so desktop
-            shows a horizontal band; 15% keeps the pier in frame. */}
-        <HeroVideo
-          src="/videos/hero-daytona-v2.mp4"
-          className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_15%] pointer-events-none [filter:contrast(1.05)]"
-        />
-        {/* Cinematic gradients — darker behind the left/center text, lighter to the right; bottom fade for readability */}
-        {/* Overlays — dark behind the text, opening up to the right on desktop so the pier
-            and water stay recognizable. Phones get an even wash since text spans the width. */}
-        <div className="absolute inset-0 bg-black/45 md:bg-transparent md:bg-gradient-to-r md:from-black/85 md:via-black/45 md:to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
-
-        <div className="container-site relative z-10 flex-1 flex flex-col justify-center py-10 md:py-20">
-          {/* Pill eyebrow */}
-          <div className="inline-flex items-center gap-2 self-start rounded-full border border-accent/50 bg-accent/10 backdrop-blur-sm px-4 py-1.5 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" aria-hidden="true" />
-            <span className="text-[11px] md:text-[12px] font-bold tracking-[0.22em] uppercase text-[#5b9bff]">
-              Daytona Beach Web Design
-            </span>
-          </div>
-
-          {/* Display headline — Bebas, already loaded for the other page H1s.
-              The owner's chosen line. "Daytona Beach" stays in the eyebrow above,
-              the paragraph below and the page title, which carry the local SEO. */}
-          <h1
-            className="font-normal uppercase text-white max-w-[18ch] mb-5 md:mb-6 text-[clamp(44px,8.5vw,104px)] leading-[0.88] tracking-[0.01em] [text-shadow:0_2px_30px_rgba(0,0,0,0.5)]"
-            style={{ fontFamily: 'var(--font-bebas)' }}
-          >
-            Take your business
-            <span className="block bg-gradient-to-r from-[#8ec5ff] via-[#3b8cff] to-[#1a6eff] bg-clip-text text-transparent [text-shadow:none]">
-              to the NXT level.
-            </span>
-          </h1>
-
-          <p className="text-[16px] md:text-[17px] text-white/75 leading-relaxed max-w-xl mb-7">
-            Custom websites, local SEO and automation for Daytona Beach and Volusia County businesses. Built by one local guy, live in about a week.
-          </p>
-
-
-          {/* CTAs — phone is a first-class action, not a footnote */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:flex-wrap sm:items-center">
-            <Link href="/contact" className="inline-flex justify-center items-center gap-2.5 bg-accent hover:bg-accent2 text-white font-bold text-[15px] px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 shadow-[0_6px_28px_rgba(26,110,255,0.45)]">
-              Get a Quote
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </Link>
-
-            <a href="tel:+13863164008" className="inline-flex justify-center items-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold text-[15px] px-8 py-4 rounded-full border border-white/25 transition-all">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              Call (386) 316-4008
-            </a>
-
-            <Link href="/work" className="inline-flex justify-center items-center gap-2 text-white/80 hover:text-white font-bold text-[15px] px-3 py-4 transition-colors">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-              View Our Work
-            </Link>
-          </div>
-
-          {/* Founder signature — compact; the phone lives in the CTA row above.
-              Right padding on mobile keeps it clear of the fixed chat bubble. */}
-          <div className="flex items-center gap-3 mt-6 pr-20 sm:pr-0">
-            <Image
-              src="/images/cory.jpg"
-              alt="Cory Brenner, founder of NXT Level Builds"
-              width={44}
-              height={44}
-              className="w-11 h-11 rounded-full object-cover object-[center_20%] border border-white/25 flex-shrink-0"
-              sizes="44px"
-            />
-            <p className="text-[13px] text-white/65 leading-snug">
-              <span className="font-bold text-white">Cory Brenner</span> — I build every site myself.
-            </p>
-          </div>
+      {/* NXT / BLACKLINE: local photography and real project imagery, no blocking intro or autoplay. */}
+      <section className="relative isolate overflow-hidden bg-[#080b11] text-white">
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <Image fill src="/images/hero-daytona-v2.webp" alt="" className="object-cover object-[center_25%] opacity-[0.16]" sizes="100vw" quality={65} />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080b11] via-[#080b11]/90 to-[#080b11]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080b11] via-transparent to-[#080b11]/55" />
         </div>
-
-        {/* Stats bar */}
-        <div className="relative z-10 border-t border-white/10 bg-black/55 backdrop-blur-sm py-5">
-          <div className="container-site">
-            <div className="grid grid-cols-3 md:flex md:items-center md:gap-0">
-              {[
-                { icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
-                  </svg>
-                ), number:'3 Yrs', label:'Building Sites' },
-                { icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                  </svg>
-                ), number:'~7 Days', label:'To Launch' },
-                { icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
-                  </svg>
-                ), number:'90+', label:'PageSpeed Target' },
-              ].map((s, i) => (
-                <div key={s.label} className={`flex flex-col md:flex-row md:items-center md:gap-3 py-1 text-center md:text-left ${i > 0 ? 'border-l border-white/10 md:ml-10 md:pl-10 pl-2' : ''}`}>
-                  <span className="hidden md:block text-[#5b9bff] opacity-80">{s.icon}</span>
-                  <div>
-                    <div className="text-[20px] md:text-[22px] font-extrabold text-white leading-none">{s.number}</div>
-                    <div className="text-[9px] md:text-[11px] text-white/70 mt-0.5 font-medium leading-tight">{s.label}</div>
-                  </div>
+        <div className="container-site !px-5 sm:!px-8 lg:!px-12">
+          <div className="flex items-center justify-between gap-3 border-b border-white/15 py-4 text-[10px] font-bold uppercase tracking-[0.13em] text-slate-300 sm:text-xs">
+            <span>Independent digital studio</span><span className="text-[#91bfff]">Daytona Beach / FL</span>
+          </div>
+          <div className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-20">
+            <div className="min-w-0">
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#91bfff]">Web design / SEO / Ads / AI</p>
+              <h1 className="mb-5 max-w-[11ch] font-normal uppercase leading-[0.9] tracking-[0.01em] text-[clamp(3.5rem,7.5vw,6.6rem)]" style={{ fontFamily: 'var(--font-bebas)' }}>
+                Take your business <span className="block text-[#a7caff]">to the NXT level.</span>
+              </h1>
+              <p className="mb-7 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">Custom websites, local SEO, Google Ads and AI automation for contractors and service businesses across Daytona Beach and Volusia County.</p>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/contact" className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-md bg-[#1664ec] px-6 py-3 font-bold text-white transition-colors hover:bg-[#0047cc] focus-visible:outline-white">Get a Quote <span aria-hidden="true">→</span></Link>
+                <Link href="/work" className="inline-flex min-h-[52px] items-center justify-center rounded-md border border-white/30 px-6 py-3 font-bold text-white hover:border-white focus-visible:outline-white">View Our Work</Link>
+              </div>
+              <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-slate-300">
+                <Image src="/images/cory.jpg" alt="Cory Brenner" width={44} height={44} className="h-11 w-11 rounded-full border border-white/30 object-cover object-[center_20%]" sizes="44px" />
+                <div><strong className="block text-white">Cory Brenner · Founder</strong><a href="tel:+13863164008" className="inline-flex min-h-[44px] items-center text-[#a7caff] hover:underline">Call (386) 316-4008</a></div>
+              </div>
+            </div>
+            <figure className="relative m-0 min-w-0 pb-5">
+              <div className="relative aspect-[5/4] sm:aspect-[6/5] [perspective:1100px]">
+                <div aria-hidden="true" className="absolute inset-[5%] rounded-full bg-[#1664ec]/20 blur-3xl" />
+                <div className="absolute left-0 top-[8%] w-[85%] overflow-hidden rounded-xl border border-[#8998ac] bg-[#151b25] p-1.5 shadow-[0_24px_55px_rgba(0,0,0,0.65)] lg:[transform:rotateY(-9deg)_rotateX(5deg)]">
+                  <div className="flex items-center gap-1.5 px-2 py-2 text-[9px] text-slate-300"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#91bfff]" /><span>PROJECT 01 / SCREENING</span></div>
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-md bg-[#10151d]"><Image fill src={screening.image!} alt="Actual Next Level Screening website homepage" sizes="(max-width: 1023px) 80vw, 480px" className="object-cover object-top" /></div>
                 </div>
-              ))}
-            </div>
+                <div className="absolute bottom-[2%] right-0 w-[32%] overflow-hidden rounded-[1.2rem] border-2 border-[#aab5c4] bg-[#11161f] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.85)] lg:[transform:rotateY(-11deg)_rotateX(4deg)]">
+                  <div className="relative aspect-[9/16] overflow-hidden rounded-[0.85rem] bg-black"><Image fill src={detailing.image!} alt="Actual Next Level Detailing website homepage" sizes="(max-width: 1023px) 30vw, 180px" className="object-cover object-top" /></div>
+                  <div aria-hidden="true" className="mx-auto mt-1 h-0.5 w-1/3 rounded-full bg-slate-400" />
+                </div>
+              </div>
+              <figcaption className="mt-3 flex flex-wrap justify-between gap-2 border-t border-white/15 pt-3 text-xs font-semibold text-slate-300"><span>Selected work / 01–02</span><Link href="/work" className="inline-flex min-h-[44px] items-center text-[#a7caff] hover:underline">Explore actual builds →</Link></figcaption>
+            </figure>
+          </div>
+          <div className="grid grid-cols-1 gap-2 border-t border-white/15 py-5 text-sm text-slate-300 sm:grid-cols-3 sm:gap-4">
+            <span>01 / Direct founder access</span><span>02 / Price before work starts</span><span>03 / Designed for real businesses</span>
           </div>
         </div>
       </section>
 
-      {/* TRUST STRIP */}
-      <section className="bg-white border-b border-[#e5e7eb] py-4">
-        <div className="container-site">
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center">
-            <div className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6eff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              <span className="text-[13px] font-semibold text-dark">100% Client Retention</span>
-            </div>
-            <div className="w-px h-4 bg-[#e5e7eb] hidden sm:block" />
-            <div className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6eff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span className="text-[13px] font-semibold text-dark">Price Before Work Starts</span>
-            </div>
-            <div className="w-px h-4 bg-[#e5e7eb] hidden sm:block" />
-            <div className="flex items-center gap-1.5">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6eff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span className="text-[13px] font-semibold text-dark">Daytona Beach, FL</span>
-            </div>
+      {/* SERVICES — four principal offers, with the original service routes. */}
+      <section className="bg-[#10151e] py-14 text-white md:py-20">
+        <div className="container-site !px-5 sm:!px-8 lg:!px-12">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#91bfff]">01 / Capabilities</p>
+          <div className="mb-9 grid gap-4 lg:grid-cols-2 lg:items-end">
+            <h2 className="text-[clamp(2.75rem,6vw,5rem)] font-normal uppercase leading-[0.95]" style={{ fontFamily: 'var(--font-bebas)' }}>Built to look good.<br /><span className="text-[#a7caff]">Engineered to work.</span></h2>
+            <p className="max-w-md text-base leading-relaxed text-slate-300">From your first impression to your next customer, each service has a purpose. Start with what your business needs.</p>
           </div>
-        </div>
-      </section>
-
-      {/* WHAT I DO — carries the detail the hero signature can't hold */}
-      <section className="bg-white py-12 md:py-14 border-b border-[#e5e7eb]">
-        <div className="container-site">
-          <div className="max-w-2xl mx-auto text-center">
-            <p className="text-[15px] md:text-[16px] text-dark leading-relaxed">
-              I&apos;m Cory Brenner, and I build it all myself here in Daytona Beach — websites,
-              web apps, and custom software. For three years I&apos;ve worked with trades, salons,
-              and bars across Daytona and Port Orange, building the site or the system a business
-              actually needs, not whatever fits a template.
-            </p>
-            <a
-              href="tel:+13863164008"
-              className="inline-flex items-center gap-2 mt-4 text-accent font-bold text-[16px] hover:underline"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              Direct line: (386) 316-4008
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="bg-white py-20">
-        <div className="container-site">
-          <p className="eyebrow">Services</p>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
-            <h2 className="section-title text-[clamp(28px,4vw,44px)]">What I Build<br />For <span className="text-accent">Local Businesses.</span></h2>
-            <p className="text-muted text-[15px] leading-relaxed max-w-sm flex-shrink-0">Websites, web apps, and the systems behind them — built to get your phone ringing and take busywork off your plate.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
-            {services.map(s => (
-              <Link key={s.title} href={s.href} className="group border border-[#e5e7eb] rounded-2xl p-7 hover:border-accent/30 hover:shadow-lg hover:-translate-y-1 transition-all block">
-                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-5 text-accent">{s.icon}</div>
-                <h3 className="font-bold text-[16px] text-dark mb-2">{s.title}</h3>
-                <p className="text-[14px] text-muted leading-relaxed mb-4">{s.desc}</p>
-                <span className="text-[13px] font-semibold text-accent">Learn More →</span>
+          <div className="border-t border-white/20">
+            {services.map(service => (
+              <Link key={service.number} href={service.href} className="group grid min-h-[100px] grid-cols-[2.4rem_1fr_auto] items-center gap-3 border-b border-white/20 py-5 transition-colors hover:bg-white/5 focus-visible:outline-white md:grid-cols-[3rem_1fr_1fr_5rem] md:gap-6">
+                <span className="font-mono text-sm text-[#91bfff]">{service.number}</span>
+                <div><h3 className="text-xl font-bold leading-tight md:text-2xl">{service.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-300 md:hidden">{service.desc}</p></div>
+                <p className="hidden text-sm leading-relaxed text-slate-300 md:block">{service.desc}</p>
+                <span className="justify-self-end text-2xl text-[#a7caff]" aria-hidden="true">↗</span>
               </Link>
             ))}
           </div>
-          <div className="bg-accent rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <p className="font-bold text-white text-[18px]">Not Sure What You Need?</p>
-              <p className="text-white text-[14px]">Tell me about your business and I&apos;ll tell you honestly what&apos;s worth building.</p>
-            </div>
-            <Link href="/contact" className="bg-white text-accent font-bold text-[14px] px-6 py-3 rounded-lg hover:bg-blue-50 transition-colors whitespace-nowrap">Book a Call →</Link>
-          </div>
+          <p className="mt-6 text-sm text-slate-300">Need custom software, integrations or ongoing support? <Link href="/services" className="inline-flex min-h-[44px] items-center font-bold text-[#a7caff] hover:underline">Explore all services →</Link></p>
         </div>
       </section>
 
       {/* RECENT WORK */}
-      <section className="bg-[#f8f9fc] border-y border-[#e5e7eb] py-16 md:py-20">
+      <section className="bg-[#f5f6f8] border-y border-[#e5e7eb] py-16 md:py-20">
         <div className="container-site">
           <p className="eyebrow text-center">Recent Work</p>
           <h2 className="section-title text-[clamp(26px,3.5vw,40px)] text-center mb-3">
             Real Businesses. <span className="text-accent">Real Builds.</span>
           </h2>
           <p className="text-muted text-[14px] text-center mb-10 max-w-lg mx-auto">
-            A short list on purpose — every project here is real, including one of our own businesses.
+            Selected projects, including a founder-owned business. Explore the actual work and the decisions behind each build.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {projects.slice(0, 2).map(p => (
