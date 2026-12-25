@@ -1,0 +1,56 @@
+name: Signature performance benchmark
+on:
+  push:
+    branches: [audit/visual-integration-2026-12-25]
+    paths:
+      - 'tests/lighthouse-benchmark.mjs'
+      - '.github/workflows/signature-performance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    if: github.ref == 'refs/heads/audit/visual-integration-2026-12-25'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [home, service, portfolio, contact]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+      - name: Install isolated pinned Lighthouse tooling
+        run: npm install --prefix "$RUNNER_TEMP/nxt-lighthouse" --no-save --package-lock=false lighthouse@13.9.1
+      - name: Three cold-browser samples per device
+        shell: bash
+        env:
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+        run: |
+          npm start -- --hostname 127.0.0.1 > /tmp/nxt-lighthouse.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3000/api/health >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/api/health >/dev/null
+          export LIGHTHOUSE_BIN="$RUNNER_TEMP/nxt-lighthouse/node_modules/.bin/lighthouse"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node tests/lighthouse-benchmark.mjs "${{ matrix.page }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nxt-lighthouse-${{ matrix.page }}
+          path: artifacts/lighthouse/
+          if-no-files-found: warn
