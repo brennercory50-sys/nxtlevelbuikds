@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getConversation, updateConversation } from '@/lib/chat/store';
+import { leadEmailKey, sendLeadEmail } from '@/lib/lead-email';
+import type { Conversation } from '@/lib/chat/types';
 import { scoreLead, generateLeadEmailHtml } from '@/lib/chat/config';
 import { chatLeadSchema } from '@/lib/schemas';
 import { rateLimit } from '@/lib/rate-limit';
@@ -16,26 +18,22 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = await req.json();
+    const body = await req.json().catch(() => null);
     const parsed = chatLeadSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: 'Validation failed', details: parsed.error.flatten().fieldErrors }, { status: 400 });
     }
 
-    const { conversationId, lead } = parsed.data;
-
-    const conversation = getConversation(conversationId);
-    if (!conversation) {
-      return NextResponse.json({ error: 'Conversation not found' }, { status: 404 });
-    }
-
+    const { conversationId, lead, context } = parsed.data;
+    const stored = getConversation(conversationId);
+    // The bounded client snapshot is advisory scoring context only. A server
+    // restart or expired conversation must not discard a valid lead.
+    const conversation: Conversation = {
+      id: conversationId, status: 'active', createdAt: Date.now(), updatedAt: Date.now(),
+      ...stored,
+      messages: context ? context.map((m, i) => ({ ...m, id: String(i), timestamp: 0 })) : stored?.messages ?? [],
+    };
     const score = scoreLead(lead, conversation);
-
-    updateConversation(conversationId, {
-      lead,
-      score,
-      status: score.tier === 'hot' ? 'qualified' : 'active',
-    });
 
     const services = ['website', 'seo', 'google ads', 'automation', 'crm', 'lead generation', 'chatbot'];
     const mentionedServices = services.filter(s =>
@@ -46,22 +44,20 @@ export async function POST(req: NextRequest) {
       ? `${mentionedServices.map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(', ')}`
       : 'Web Design & Digital Marketing';
 
-    // Send email notification if Resend is configured
-    if (process.env.RESEND_API_KEY) {
-      try {
-        const { Resend } = await import('resend');
-        const resend = new Resend(process.env.RESEND_API_KEY);
-
-        await resend.emails.send({
-          from: 'NXT Level Builds <hello@nxtlevelbuilds.com>',
-          to: 'hello@nxtlevelbuilds.com',
-          replyTo: lead.email,
-          subject: `🔥 Chat Lead: ${lead.name} — ${lead.company} (${score.tier.toUpperCase()} — ${score.total}/100)`,
-          html: generateLeadEmailHtml(lead, score),
-        });
-      } catch (emailError) {
-        console.error('Failed to send lead email:', emailError);
-      }
+    try {
+      await sendLeadEmail({
+        from: 'NXT Level Builds <hello@nxtlevelbuilds.com>',
+        to: 'hello@nxtlevelbuilds.com',
+        replyTo: lead.email,
+        subject: `🔥 Chat Lead: ${lead.name} — ${lead.company} (${score.tier.toUpperCase()} — ${score.total}/100)`,
+        html: generateLeadEmailHtml(lead, score),
+      }, leadEmailKey(req, 'chat') + '/owner');
+    } catch {
+      console.warn('Chat owner lead email unavailable');
+      return NextResponse.json({ error: 'Unable to send. Please call (386) 316-4008.' }, { status: 503 });
+    }
+    if (getConversation(conversationId)) {
+      updateConversation(conversationId, { lead, score, status: score.tier === 'hot' ? 'qualified' : 'active' });
     }
 
     return NextResponse.json({
@@ -70,8 +66,8 @@ export async function POST(req: NextRequest) {
       recommendation,
       bookingUrl: process.env.NEXT_PUBLIC_CALENDLY_URL || 'https://calendly.com/nxtlevelbuilds/consultation',
     });
-  } catch (error) {
-    console.error('Lead API error:', error);
+  } catch {
+    console.warn('Chat lead request failed');
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

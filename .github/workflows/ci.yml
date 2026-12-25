@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, audit/finish-website-2026-12-25]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -29,6 +29,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Lead regression tests (fake Resend)
+        run: npm test
 
       - name: Build
         run: npm run build

@@ -8,6 +8,9 @@ interface LeadFormProps {
   onSubmit: (data: LeadData) => void;
   onSkip: () => void;
   loading?: boolean;
+  form: LeadData;
+  setForm: React.Dispatch<React.SetStateAction<LeadData>>;
+  failed: boolean;
 }
 
 const BUSINESS_TYPES = [
@@ -23,10 +26,7 @@ const BUSINESS_TYPES = [
   'Other',
 ];
 
-export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
-  const [form, setForm] = useState<LeadData>({
-    name: '', company: '', email: '', phone: '', website: '', budget: 0, businessType: '',
-  });
+export default function LeadForm({ onSubmit, onSkip, loading, form, setForm, failed }: LeadFormProps) {
   const [errors, setErrors] = useState<Partial<Record<keyof LeadData, string>>>({});
 
   function validate(): boolean {
@@ -136,6 +136,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
         </div>
       </div>
 
+      {failed && <p role="alert" className="text-red-400 text-sm">We couldn&apos;t send your information. Your details are still here. Retry or call <a className="underline" href="tel:+13863164008">(386) 316-4008</a>.</p>}
       <div className="flex gap-2 pt-1">
         <button
           type="submit"
@@ -147,6 +148,7 @@ export default function LeadForm({ onSubmit, onSkip, loading }: LeadFormProps) {
         <button
           type="button"
           onClick={onSkip}
+          disabled={loading}
           className="px-4 text-[#9ca3af] hover:text-white text-sm transition-colors"
         >
           Skip

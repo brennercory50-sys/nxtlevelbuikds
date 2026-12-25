@@ -37,6 +37,7 @@ export const chatMessageSchema = z.object({
 });
 
 export const chatLeadSchema = z.object({
+  context: z.array(z.object({ role: z.enum(['user', 'assistant', 'system']), content: z.string().max(4000) })).max(40).optional(),
   conversationId: z.string().min(1, 'Conversation ID is required').max(100),
   lead: z.object({
     name: z.string().min(1, 'Name is required').max(200),

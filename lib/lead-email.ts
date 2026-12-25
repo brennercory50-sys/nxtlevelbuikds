@@ -1,0 +1,31 @@
+import { randomUUID } from 'node:crypto';
+import { Resend, type CreateEmailOptions } from 'resend';
+
+const temporary = new Set(['rate_limit_exceeded', 'internal_server_error', 'application_error', 'concurrent_idempotent_requests', 'service_unavailable', 'request_timeout']);
+
+export function leadEmailKey(req: Request, scope: string): string {
+  const supplied = req.headers.get('Idempotency-Key');
+  const id = supplied && /^[a-zA-Z0-9_-]{16,80}$/.test(supplied) ? supplied : randomUUID();
+  return `lead/${scope}/${id}`;
+}
+
+export async function sendLeadEmail(email: CreateEmailOptions, idempotencyKey: string): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey?.trim()) throw new Error('Lead email unavailable');
+  const resend = new Resend(apiKey);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let retry = false;
+    try {
+      const result = await resend.emails.send(email, { idempotencyKey });
+      if (!result.error && result.data?.id) return;
+      retry = !result.error || temporary.has(result.error.name);
+    } catch {
+      // An uncertain transport failure may follow acceptance. Reuse the key.
+      retry = true;
+    }
+    if (!retry || attempt === 1) break;
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  // Provider error details may contain PII. Never propagate or log them.
+  throw new Error('Lead email unavailable');
+}

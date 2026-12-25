@@ -5,6 +5,7 @@ import { ChatMessage, Conversation, LeadData } from '@/lib/chat/types';
 import { trackEvent } from '@/lib/gtag';
 import { CHAT_CONFIG } from '@/lib/chat/config';
 import ChatPanel from './ChatPanel';
+import { leadAttempt, type LeadAttempt } from '@/lib/lead-request';
 
 function loadConversation(): { id: string; messages: ChatMessage[]; leadCaptured: boolean } | null {
   try {
@@ -61,6 +62,10 @@ export default function ChatWidget() {
   const [showBooking, setShowBooking] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const botRespondingRef = useRef(false);
+  const leadSendingRef = useRef(false);
+  const leadAttemptRef = useRef<{ lead: string; attempt: LeadAttempt } | null>(null);
+  const [leadDraft, setLeadDraft] = useState<LeadData>({ name: '', company: '', email: '', phone: '', website: '', budget: 0, businessType: '' });
+  const [leadError, setLeadError] = useState(false);
 
   useEffect(() => {
     const saved = loadConversation();
@@ -106,6 +111,8 @@ export default function ChatWidget() {
       if (!res.ok) throw new Error('Chat API error');
 
       const data = await res.json();
+      const serverId = data.conversationId || convId;
+      setConvId(serverId);
       const botMsg: ChatMessage = {
         id: generateId(),
         role: 'assistant',
@@ -115,7 +122,7 @@ export default function ChatWidget() {
 
       const withBot = [...updated, botMsg];
       setMessages(withBot);
-      saveConversation({ id: convId, messages: withBot });
+      saveConversation({ id: serverId, messages: withBot });
 
       if (data.leadFormSuggested && !leadCaptured) {
         setShowLeadForm(true);
@@ -137,17 +144,29 @@ export default function ChatWidget() {
   }, [messages, convId, leadCaptured]);
 
   const handleLeadSubmit = useCallback(async (lead: LeadData) => {
+    if (leadSendingRef.current) return;
+    leadSendingRef.current = true;
     setLeadFormLoading(true);
+    setLeadError(false);
     try {
+      const leadJson = JSON.stringify(lead);
+      const previous = leadAttemptRef.current;
+      const attempt = previous?.lead === leadJson ? previous.attempt : leadAttempt(JSON.stringify({
+        conversationId: convId, lead,
+        context: messages.slice(-40).map(({ role, content }) => ({ role, content: content.slice(0, 4000) })),
+      }), null);
+      leadAttemptRef.current = { lead: leadJson, attempt };
       const res = await fetch('/api/chat/lead', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ conversationId: convId, lead }),
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.key },
+        body: attempt.body,
       });
 
       if (!res.ok) throw new Error('Lead API error');
 
       const data = await res.json();
+      if (data.success !== true) throw new Error('Lead API error');
+      leadAttemptRef.current = null;
       setLeadCaptured(true);
       setShowLeadForm(false);
 
@@ -169,14 +188,11 @@ export default function ChatWidget() {
 
       setShowBooking(true);
     } catch {
-      const errMsg: ChatMessage = {
-        id: generateId(),
-        role: 'assistant',
-        content: "Thanks! I've received your information. Please feel free to continue the conversation or book a call with us.",
-        timestamp: Date.now(),
-      };
-      setMessages(prev => [...prev, errMsg]);
+      setLeadError(true);
+      setShowLeadForm(true);
+      setShowBooking(false);
     } finally {
+      leadSendingRef.current = false;
       setLeadFormLoading(false);
     }
   }, [convId, messages]);
@@ -237,6 +253,9 @@ export default function ChatWidget() {
               onClose={handleClose}
               showLeadForm={showLeadForm}
               leadFormLoading={leadFormLoading}
+              leadDraft={leadDraft}
+              onLeadDraftChange={setLeadDraft}
+              leadError={leadError}
               showBooking={showBooking}
               onBook={handleBook}
               bookingUrl={CHAT_CONFIG.bookingUrl}

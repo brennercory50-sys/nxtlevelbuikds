@@ -1,4 +1,4 @@
-import { Resend } from 'resend';
+import { leadEmailKey, sendLeadEmail } from '@/lib/lead-email';
 import { NextRequest, NextResponse } from 'next/server';
 import { escapeHtml } from '@/lib/escape';
 import { contactSchema } from '@/lib/schemas';
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Too many requests. Please wait before submitting again.' }, { status: 429, headers: { 'X-RateLimit-Remaining': '0' } });
   }
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: 'Validation failed', details: parsed.error.flatten().fieldErrors }, { status: 400 });
@@ -23,12 +23,12 @@ export async function POST(req: NextRequest) {
 
   const { name, email, phone, service, budget, timeline, message } = parsed.data;
 
-  const resend = new Resend(process.env.RESEND_API_KEY);
+  const key = leadEmailKey(req, 'contact');
 
   const safe = (s: string) => escapeHtml(s);
 
   try {
-    await resend.emails.send({
+    await sendLeadEmail({
       from: 'NXT Level Builds <hello@nxtlevelbuilds.com>',
       to: 'hello@nxtlevelbuilds.com',
       replyTo: email,
@@ -50,11 +50,11 @@ export async function POST(req: NextRequest) {
           </div>
         </div>
       `,
-    });
+    }, `${key}/owner`);
 
     return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error('Resend error:', error);
+  } catch {
+    console.warn('Owner lead email unavailable');
     return NextResponse.json({ error: 'Failed to send email' }, { status: 500 });
   }
 }

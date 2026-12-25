@@ -1,13 +1,15 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { events } from '@/lib/gtag';
+import { leadAttempt, type LeadAttempt } from '@/lib/lead-request';
 
 export default function ContactForm() {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const attemptRef = useRef<LeadAttempt | null>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,10 +31,12 @@ export default function ContactForm() {
     if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
 
     try {
+      const attempt = leadAttempt(JSON.stringify(payload), attemptRef.current);
+      attemptRef.current = attempt;
       const res = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.key },
+        body: attempt.body,
       });
 
       if (res.ok) {
@@ -42,7 +46,7 @@ export default function ContactForm() {
         setSubmitting(false);
       }
     } catch {
-      setError('Network error. Please try again or call us directly.');
+      setError('Network error. Please try again or call (386) 316-4008.');
       setSubmitting(false);
     }
   }

@@ -1,4 +1,4 @@
-import { Resend } from 'resend';
+import { leadEmailKey, sendLeadEmail } from '@/lib/lead-email';
 import { NextRequest, NextResponse } from 'next/server';
 import { escapeHtml, sanitizeUrl } from '@/lib/escape';
 import { leadSchema } from '@/lib/schemas';
@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Too many requests. Please wait before submitting again.' }, { status: 429, headers: { 'X-RateLimit-Remaining': '0' } });
   }
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = leadSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: 'Validation failed', details: parsed.error.flatten().fieldErrors }, { status: 400 });
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
 
   const safe = (s: string) => escapeHtml(s);
   const safeUrl = (s: string) => escapeHtml(sanitizeUrl(s));
-  const resend = new Resend(process.env.RESEND_API_KEY);
+  const key = leadEmailKey(req, 'audit');
   const isWebsite = type === 'website-audit';
   const subject = isWebsite
     ? `New Website Audit Request — ${safe(name)} (${website ? safe(website) : 'no URL provided'})`
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
 
   // Send owner notification (critical path)
   try {
-    await resend.emails.send({
+    await sendLeadEmail({
       from: 'NXT Level Builds <hello@nxtlevelbuilds.com>',
       to: 'hello@nxtlevelbuilds.com',
       replyTo: email,
@@ -55,15 +55,15 @@ export async function POST(req: NextRequest) {
           </table>
         </div>
       `,
-    });
-  } catch (error) {
-    console.error('Resend owner notification error:', error);
+    }, `${key}/owner`);
+  } catch {
+    console.warn('Owner lead email unavailable');
     return NextResponse.json({ error: 'Failed to send' }, { status: 500 });
   }
 
   // Confirm to lead (non-critical — owner already has the data)
   try {
-    await resend.emails.send({
+    await sendLeadEmail({
       from: 'Cory at NXT Level Builds <hello@nxtlevelbuilds.com>',
       to: email,
       subject: isWebsite
@@ -79,9 +79,9 @@ export async function POST(req: NextRequest) {
           <p>— Cory<br>NXT Level Builds</p>
         </div>
       `,
-    });
-  } catch (error) {
-    console.error('Resend lead confirmation error (non-critical):', error);
+    }, `${key}/confirmation`);
+  } catch {
+    console.warn('Lead confirmation email unavailable');
   }
 
   return NextResponse.json({ success: true });

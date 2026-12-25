@@ -1,13 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ChatMessage as ChatMessageType } from '@/lib/chat/types';
+import { ChatMessage as ChatMessageType, LeadData } from '@/lib/chat/types';
 import LeadForm from './LeadForm';
 
 interface ChatPanelProps {
   messages: ChatMessageType[];
   onSend: (message: string) => void;
-  onLeadSubmit: (data: any) => void;
+  onLeadSubmit: (data: LeadData) => void;
+  leadDraft: LeadData;
+  onLeadDraftChange: React.Dispatch<React.SetStateAction<LeadData>>;
+  leadError: boolean;
   onLeadSkip: () => void;
   onClose: () => void;
   showLeadForm: boolean;
@@ -30,6 +33,7 @@ const QUICK_ACTIONS = [
 export default function ChatPanel({
   messages, onSend, onLeadSubmit, onLeadSkip, onClose,
   showLeadForm, leadFormLoading, showBooking, onBook, bookingUrl, botName,
+  leadDraft, onLeadDraftChange, leadError,
 }: ChatPanelProps) {
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -154,7 +158,7 @@ export default function ChatPanel({
         {/* Lead Form */}
         {showLeadForm && (
           <div className="bg-[#1a1d24] rounded-2xl border border-[#2a2d35] overflow-hidden">
-            <LeadForm onSubmit={onLeadSubmit} onSkip={onLeadSkip} loading={leadFormLoading} />
+            <LeadForm onSubmit={onLeadSubmit} onSkip={onLeadSkip} loading={leadFormLoading} form={leadDraft} setForm={onLeadDraftChange} failed={leadError} />
           </div>
         )}
 

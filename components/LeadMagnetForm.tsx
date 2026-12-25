@@ -1,8 +1,9 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { events } from '@/lib/gtag';
+import { leadAttempt, type LeadAttempt } from '@/lib/lead-request';
 
 interface Props {
   type: 'website-audit' | 'seo-audit';
@@ -12,6 +13,7 @@ export default function LeadMagnetForm({ type }: Props) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const attemptRef = useRef<LeadAttempt | null>(null);
 
   const isWebsite = type === 'website-audit';
 
@@ -35,10 +37,12 @@ export default function LeadMagnetForm({ type }: Props) {
     if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
 
     try {
+      const attempt = leadAttempt(JSON.stringify(payload), attemptRef.current);
+      attemptRef.current = attempt;
       const res = await fetch('/api/lead', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': attempt.key },
+        body: attempt.body,
       });
 
       if (res.ok) {
@@ -48,7 +52,7 @@ export default function LeadMagnetForm({ type }: Props) {
         setSubmitting(false);
       }
     } catch {
-      setError('Network error. Please try again or call us directly.');
+      setError('Network error. Please try again or call (386) 316-4008.');
       setSubmitting(false);
     }
   }
