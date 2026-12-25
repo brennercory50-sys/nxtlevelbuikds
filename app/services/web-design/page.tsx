@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const deliverables = [
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>, title: 'Custom UI/UX Design', desc: 'Every pixel is intentional — built around your brand and your customer journey, not a template.' },
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>, title: 'Lightning-Fast Performance', desc: 'Built for Core Web Vitals, with a sub-2-second mobile load time as the target on every build.' },
-  { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>, title: 'Mobile-First Build', desc: 'Over 70% of your visitors are on phones. We build for them first, then scale up to desktop.' },
+  { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>, title: 'Mobile-First Build', desc: 'We design for small screens first, then scale up to desktop.' },
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>, title: 'SEO-Ready Structure', desc: 'Clean code, proper schema markup, and semantic HTML that search engines actually reward.' },
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>, title: 'E-Commerce Ready', desc: 'Shopify, WooCommerce, or custom — we build stores that convert browsers into buyers.' },
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>, title: 'CMS Integration', desc: 'Update your own content without touching code. Clean admin panel. Full control, no dependency.' },
@@ -43,18 +43,18 @@ export default function WebDesign() {
   return (
     <main>
       {/* Hero */}
-      <section className="relative py-28 overflow-hidden">
+      <section className="relative py-10 sm:py-16 lg:py-24 overflow-hidden">
         <HeroBackdrop />
         <div className="container-site relative z-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-x-14 items-center">
           <div>
-          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
+          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/70 hover:text-white text-[12px] font-semibold mb-3 sm:mb-6 transition-colors">
             ← All Services
           </Link>
           <p className="hero-eyebrow">Web Design & Development</p>
           <h1 className="text-[clamp(40px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
             Websites That<br />Actually <span className="text-gradient-accent">Convert.</span>
           </h1>
-          <p className="text-white/55 text-[16px] leading-relaxed max-w-lg mt-5 mb-4">
+          <p className="text-white/75 text-[16px] leading-relaxed max-w-lg mt-5 mb-4">
             Not another pretty template. Every site we build is custom-designed for your brand, engineered for speed, and optimized to turn visitors into leads and revenue.
           </p>
           <p className="text-[14px] text-[#5b9bff] font-semibold mb-8">
@@ -68,7 +68,7 @@ export default function WebDesign() {
               See Our Work ↗
             </Link>
           </div>
-          <div className="flex gap-3 flex-wrap mt-10">
+          <div className="flex gap-3 flex-wrap mt-6 sm:mt-10">
             {[['Custom', 'Design & Build'], ['90+', 'PageSpeed Target'], ['Direct', 'Founder Access']].map(([n, l]) => (
               <div key={l} className="bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3">
                 <div className="text-[22px] font-extrabold text-white leading-none">{n}</div>

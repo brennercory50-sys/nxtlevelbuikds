@@ -12,3 +12,6 @@
   .mobileMenu a{display:flex;align-items:center;color:#d3e3f8}
   .mobileMenu button{color:#eef6ff}
 }
+
+.nav{background-color:#0b1220;color:#eaf4ff;isolation:isolate}
+.headerInner{min-height:64px}

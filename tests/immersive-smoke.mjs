@@ -62,6 +62,11 @@ for (const scenario of scenarios) {
         }
         const dimensions=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return {width,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main *,header *,nav *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(({rect})=>rect.right>width+2||rect.left< -2).slice(0,15).map(({el,rect})=>({tag:el.tagName,cls:String(el.className).slice(0,110),left:Math.round(rect.left),right:Math.round(rect.right)}))};});
         assert.ok(dimensions.scrollWidth<=dimensions.width+1, JSON.stringify(dimensions));
+        if(path.startsWith('/services/')){
+          const diagram=page.locator('[data-service-scene]');
+          assert.equal(await diagram.count(),1,'Unique service diagram missing');
+          assert.ok(await diagram.isVisible(),'Service diagram invisible');
+        }
         if(path==='/'){
           const workflow=page.getByRole('button',{name:'Automate workflows',exact:true});
           await workflow.click();
@@ -78,14 +83,17 @@ for (const scenario of scenarios) {
             assert.equal(await page.locator('canvas[data-ready="true"]').count(),0);
           }
         }
-        await page.evaluate(()=>window.scrollTo(0,0));
-        await page.screenshot({path:out+'/'+scenario.name+'-'+(path==='/'?'home':path.slice(1).replaceAll('/','-'))+'.png',fullPage:true,animations:'disabled'});
+        await page.evaluate(()=>window.scrollTo({top:0,left:0,behavior:'instant'}));
+        await page.waitForFunction(()=>window.scrollY===0);
+        const navBounds=await page.locator('nav').boundingBox();
+        assert.ok(navBounds&&navBounds.y>=-1&&navBounds.y<2,'Navigation not at top of screenshot');
+        await page.screenshot({scale:'css',path:out+'/'+scenario.name+'-'+(path==='/'?'home':path.slice(1).replaceAll('/','-'))+'.png',fullPage:true,animations:'disabled'});
         assert.deepEqual(errors,[]);
         entry.status='passed';
       } catch(error){
         entry.status='failed';entry.error=String(error);entry.pageErrors=errors;
         failures.push(entry);
-        await page.screenshot({path:out+'/'+scenario.name+'-'+(path==='/'?'home':path.slice(1).replaceAll('/','-'))+'-failure.png',fullPage:true}).catch(()=>{});
+        await page.screenshot({path:out+'/'+scenario.name+'-'+(path==='/'?'home':path.slice(1).replaceAll('/','-'))+'-failure.png',fullPage:true,scale:'css'}).catch(()=>{});
       }
       report.push(entry);
     }

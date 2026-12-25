@@ -63,18 +63,18 @@ export default function SEO() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       {/* Hero */}
-      <section className="relative py-28 overflow-hidden">
+      <section className="relative py-10 sm:py-16 lg:py-24 overflow-hidden">
         <HeroBackdrop />
         <div className="container-site relative z-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-x-14 items-center">
           <div>
-          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
+          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/70 hover:text-white text-[12px] font-semibold mb-3 sm:mb-6 transition-colors">
             ← All Services
           </Link>
           <p className="hero-eyebrow">Local SEO · Daytona Beach, FL</p>
           <h1 className="text-[clamp(40px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
             Daytona Beach SEO<br /><span className="text-gradient-accent">That Compounds.</span>
           </h1>
-          <p className="text-white/55 text-[16px] leading-relaxed max-w-lg mt-5 mb-8">
+          <p className="text-white/75 text-[16px] leading-relaxed max-w-lg mt-5 mb-8">
             Local SEO for Daytona Beach and Volusia County businesses — technical fixes, Google Business Profile, and content that gets you into the map pack for the searches your customers actually make. Unlike ads, it keeps working after you stop paying.
           </p>
           <div className="flex gap-3 flex-wrap">
@@ -85,8 +85,8 @@ export default function SEO() {
               See Our Work ↗
             </Link>
           </div>
-          <div className="flex gap-3 flex-wrap mt-10">
-            {[['Month-to-Month', 'No Long Contracts'], ['Monthly', 'Plain-English Reports'], ['100%', 'Client Retention']].map(([n, l]) => (
+          <div className="flex gap-3 flex-wrap mt-6 sm:mt-10">
+            {[['Month-to-Month', 'No Long Contracts'], ['Monthly', 'Plain-English Reports'], ['Direct', 'Founder Access']].map(([n, l]) => (
               <div key={l} className="bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3">
                 <div className="text-[22px] font-extrabold text-white leading-none">{n}</div>
                 <div className="text-[10px] font-semibold tracking-widest uppercase text-white/40 mt-0.5">{l}</div>

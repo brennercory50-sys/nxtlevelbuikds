@@ -205,3 +205,31 @@
   .heroActions a:nth-child(2){font-size:12px;padding-inline:8px}
 }
 @media(prefers-reduced-motion:reduce){.laptop,.phone,.keyboard{transform:none}}
+
+
+/* Signature refinement: distinct, lightweight instrument illustrations. */
+.serviceStage{position:relative;isolation:isolate;width:100%;max-width:440px;margin:20px auto 0;padding:20px 14px 30px;min-width:0;perspective:1000px}
+.serviceFloor{position:absolute;inset:25% 0 8%;background:radial-gradient(ellipse,#2e84dc44,transparent 70%);z-index:-1}
+.instrumentPanel{position:relative;background:linear-gradient(150deg,#253950,#0a1422 72%);border:1px solid #769fc5;border-radius:15px;padding:15px;box-shadow:0 6px 0 #172b40,0 8px 0 #476e94,0 24px 42px #0008,inset 0 1px 0 #e3f4ff44;transform:rotateX(6deg) rotateY(-9deg)}
+.instrumentHeader,.instrumentFooter{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;letter-spacing:.08em;color:#c7e0f5;font-weight:700}
+.instrumentHeader{padding-bottom:12px;border-bottom:1px solid #52739566}
+.instrumentHeader span:last-child{color:#a3b8cf;font-size:9px}
+.instrumentArt{display:block;width:100%;height:auto;margin:10px auto}
+.instrumentFooter{border-top:1px solid #52739566;padding-top:12px;letter-spacing:0;flex-wrap:wrap}
+.instrumentFooter b{color:#91cbff;margin-right:3px;font-weight:600}
+.instrumentCaption{font-size:11px;color:#e1edfa;margin:18px 0 0;text-align:center;letter-spacing:.06em}
+.instrumentCaption span{color:#a3bed8}
+.photoOverlay .serviceStage{margin-top:0;max-width:340px;padding:8px 12px 14px}
+.photoOverlay .instrumentPanel{padding:10px}
+.photoOverlay .instrumentCaption{margin-top:14px}
+.signatureHome .founderSection h2{color:#f2f7ff}
+.signatureHome .heroCopy h1{letter-spacing:.005em}
+.signatureHome .heroCopy>p{color:#e0e9f4}
+.signatureHome .heroWash{background:linear-gradient(90deg,#040a15ed 0%,#08121fb8 50%,#08121f58 100%),linear-gradient(0deg,#070d18d9,transparent 50%)}
+@media(max-width:767px){
+  .serviceStage{margin-top:12px;padding:8px 8px 18px;max-width:380px}
+  .instrumentPanel{transform:none;padding:12px}
+  .photoOverlay .serviceStage{max-width:300px}
+  .signatureHome .heroWash{background:linear-gradient(180deg,#08152335 0%,#07101cbf 32%,#07101cf5 70%,#07101c)}
+}
+@media(prefers-reduced-motion:reduce){.instrumentPanel{transform:none}}

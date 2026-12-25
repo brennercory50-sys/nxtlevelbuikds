@@ -52,7 +52,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="bg-white border border-[#e5e7eb] rounded-2xl p-8 shadow-sm">
+    <div className="bg-white border border-[#e5e7eb] rounded-2xl p-5 sm:p-8 shadow-sm">
       <h2 className="font-bold text-[22px] text-dark mb-6">Send Us a Message</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
