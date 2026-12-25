@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Resend, type CreateEmailOptions } from 'resend';
 
-const temporary = new Set(['rate_limit_exceeded', 'internal_server_error', 'application_error', 'concurrent_idempotent_requests', 'service_unavailable', 'request_timeout']);
+const temporary = new Set(['rate_limit_exceeded', 'internal_server_error', 'api_error', 'application_error', 'concurrent_idempotent_requests', 'service_unavailable', 'request_timeout']);
 
 export function leadEmailKey(req: Request, scope: string): string {
   const supplied = req.headers.get('Idempotency-Key');
@@ -10,6 +10,8 @@ export function leadEmailKey(req: Request, scope: string): string {
 }
 
 export async function sendLeadEmail(email: CreateEmailOptions, idempotencyKey: string): Promise<void> {
+  // Never use real email credentials in a local or audit deployment.
+  if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'production' || process.env.RAILWAY_GIT_BRANCH !== 'master') throw new Error('Lead email unavailable outside production');
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey?.trim()) throw new Error('Lead email unavailable');
   const resend = new Resend(apiKey);

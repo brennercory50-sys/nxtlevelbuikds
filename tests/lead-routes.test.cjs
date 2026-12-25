@@ -40,6 +40,8 @@ const audit = require('../app/api/lead/route.ts').POST;
 const chat = require('../app/api/chat/lead/route.ts').POST;
 global.setInterval = interval;
 process.env.NEXT_PUBLIC_SITE_URL = 'https://example.test';
+process.env.RAILWAY_ENVIRONMENT_NAME = 'production';
+process.env.RAILWAY_GIT_BRANCH = 'master';
 const contactBody = { name: 'Synthetic Test', email: 'test@example.test', message: 'Fake only' };
 const auditBody = { name: 'Synthetic Test', email: 'test@example.test', website: 'https://example.test', type: 'website-audit' };
 const chatBody = { conversationId: 'not-in-memory-after-restart', lead: {
@@ -119,4 +121,19 @@ test('same chat request after restart uses identical provider key and payload', 
   const second = await submit(chat, chatBody, [accepted]);
   assert.equal(first.calls[0].key, second.calls[0].key);
   assert.deepEqual(first.calls[0].payload, second.calls[0].payload);
+});
+
+test('audit branch cannot send even when a key is present', async () => {
+  process.env.RAILWAY_GIT_BRANCH = 'audit/finish-website-2026-12-25';
+  try {
+    const result = await submit(contact, contactBody, []);
+    assert.ok(result.status >= 500);
+    assert.equal(result.calls.length, 0);
+  } finally { process.env.RAILWAY_GIT_BRANCH = 'master'; }
+});
+test('origin validation rejects hostname prefix and missing headers', () => {
+  const { validateOrigin } = require('../lib/csrf.ts');
+  assert.equal(validateOrigin(new Request('https://example.test', {headers:{origin:'https://example.test.evil.example'}})),false);
+  assert.equal(validateOrigin(new Request('https://example.test')),false);
+  assert.equal(validateOrigin(new Request('https://example.test', {headers:{origin:'https://example.test'}})),true);
 });

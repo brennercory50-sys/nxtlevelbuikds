@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, master]
   push:
-    branches: [main, audit/finish-website-2026-12-25]
+    branches: [main, master, audit/finish-website-2026-12-25]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -32,6 +32,9 @@ jobs:
 
       - name: Lead regression tests (fake Resend)
         run: npm test
+
+      - name: Type check
+        run: npx tsc --noEmit
 
       - name: Build
         run: npm run build

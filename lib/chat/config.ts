@@ -487,7 +487,7 @@ export function generateLeadEmailHtml(lead: LeadData, score: LeadScore): string 
           <tr><td style="padding:8px 0;font-weight:bold;color:#374151;">Company:</td><td style="padding:8px 0;color:#111;">${safe(lead.company)}</td></tr>
           <tr><td style="padding:8px 0;font-weight:bold;color:#374151;">Email:</td><td style="padding:8px 0;color:#111;"><a href="mailto:${safe(lead.email)}">${safe(lead.email)}</a></td></tr>
           <tr><td style="padding:8px 0;font-weight:bold;color:#374151;">Phone:</td><td style="padding:8px 0;color:#111;">${safe(lead.phone)}</td></tr>
-          <tr><td style="padding:8px 0;font-weight:bold;color:#374151;">Website:</td><td style="padding:8px 0;color:#111;"><a href="${safe(lead.website)}">${safe(lead.website) || 'Not provided'}</a></td></tr>
+          <tr><td style="padding:8px 0;font-weight:bold;color:#374151;">Website:</td><td style="padding:8px 0;color:#111;"><a href="${safeUrl(lead.website)}">${safe(lead.website) || 'Not provided'}</a></td></tr>
           <tr><td style="padding:8px 0;font-weight:bold;color:#374151;">Monthly Budget:</td><td style="padding:8px 0;color:#111;">$${lead.budget.toLocaleString()}</td></tr>
           <tr><td style="padding:8px 0;font-weight:bold;color:#374151;">Business Type:</td><td style="padding:8px 0;color:#111;">${safe(lead.businessType)}</td></tr>
         </table>

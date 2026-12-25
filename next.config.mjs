@@ -22,6 +22,8 @@ const nextConfig = {
   },
   async rewrites() {
     // Keep coaster traffic on our branded domain, served by the isolated Railway service.
+    // Local and audit builds must never proxy requests to the live AI service.
+    if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'production' || process.env.RAILWAY_GIT_BRANCH !== 'master') return [];
     const coasterOrigin = 'https://nxt-growth-v19-production.up.railway.app';
     return [
       { source: '/coaster', destination: coasterOrigin + '/coaster' },

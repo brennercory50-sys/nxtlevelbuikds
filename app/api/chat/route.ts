@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'node:crypto';
 import { getConversation, createConversation, updateConversation } from '@/lib/chat/store';
 import { generateResponse } from '@/lib/chat/config';
 import { chatMessageSchema } from '@/lib/schemas';
@@ -26,12 +27,12 @@ export async function POST(req: NextRequest) {
 
     let conversation = conversationId ? getConversation(conversationId) : null;
     if (!conversation) {
-      const newId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const newId = randomUUID();
       conversation = createConversation(newId, utm || undefined);
     }
 
     const userMsg = {
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      id: randomUUID(),
       role: 'user' as const,
       content: message.trim(),
       timestamp: Date.now(),
