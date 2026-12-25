@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const base = 'http://127.0.0.1:3000';
 const out = 'artifacts/immersive';
 await mkdir(out, { recursive: true });
-const routes = ['/', '/services/web-design', '/services/ai-automation', '/services/seo', '/services/google-ads', '/work', '/contact', '/experience-lab'];
+const routes = ['/', '/services/web-design', '/services/ai-automation', '/services/seo', '/services/google-ads', '/work', '/contact', '/experience-lab', '/services', '/about'];
 const report = [];
 const failures = [];
 const scenarios = [
@@ -62,6 +62,10 @@ for (const scenario of scenarios) {
         }
         const dimensions=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return {width,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main *,header *,nav *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(({rect})=>rect.right>width+2||rect.left< -2).slice(0,15).map(({el,rect})=>({tag:el.tagName,cls:String(el.className).slice(0,110),left:Math.round(rect.left),right:Math.round(rect.right)}))};});
         assert.ok(dimensions.scrollWidth<=dimensions.width+1, JSON.stringify(dimensions));
+        if(path==='/services'){
+          assert.equal(await page.locator('main article').count(),4,'Four service catalog cards required');
+          for(const route of ['/services/web-design','/services/google-ads','/services/seo','/services/ai-automation']) assert.ok(await page.locator('main article a[href="'+route+'"]').isVisible(),'Service link missing '+route);
+        }
         if(path.startsWith('/services/')){
           const diagram=page.locator('[data-service-scene]');
           assert.equal(await diagram.count(),1,'Unique service diagram missing');

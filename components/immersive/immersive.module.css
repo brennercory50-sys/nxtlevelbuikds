@@ -285,3 +285,37 @@
   .daytonaMedia{height:clamp(400px,72%,540px)}
   .signatureHome .heroWash{background:linear-gradient(180deg,#08152330 0px,#08152348 150px,#07101c90 260px,#07101ce8 390px,#07101c 540px)}
 }
+
+
+/* Shared studio system for capabilities and brand pages. */
+.catalogSection{padding-block:clamp(44px,6vw,90px);background:radial-gradient(ellipse at 86% 5%,#213c58 0%,transparent 42%),#091522;border-block:1px solid #34506b;color:#e8f1fa}
+.catalogSection :global(.eyebrow){color:#a8d3fa}
+.catalogGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.catalogCard{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(20px,3vw,34px);border:1px solid #4b6988;border-radius:16px;background:linear-gradient(142deg,#243b53,#101e2f 65%);box-shadow:0 5px 0 #08131e,0 18px 30px #0004}
+.catalogTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.catalogIcon{display:grid;place-items:center;width:48px;height:48px;border-radius:11px;border:1px solid #729fcb;color:#d3eaff;background:linear-gradient(135deg,#466c91,#19334d);box-shadow:0 4px 0 #0d1b2a}
+.catalogIndex{font-size:11px;color:#a9c7e3;letter-spacing:.14em}
+.catalogCard h3{font-size:clamp(21px,2.8vw,29px);line-height:1.15;color:#f2f7ff;font-weight:700;margin-bottom:12px}
+.catalogCard p{font-size:14px;line-height:1.65;color:#c6d7e9}
+.catalogList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0;list-style:none;padding:0}
+.catalogList li{font-size:13px;color:#e0ebf6;display:flex;align-items:baseline;gap:8px}
+.catalogList li:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#83bbfa;flex-shrink:0}
+.catalogTags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.catalogTags span{color:#bad8f1;font-size:11px;border:1px solid #456380;border-radius:5px;padding:4px 8px}
+.catalogLink{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-top:auto;padding:10px 0 0;border-top:1px solid #4a647f;font-weight:700;color:#b9deff;text-decoration:none}
+.catalogLink:hover{color:white}
+.catalogLink:focus-visible{outline:2px solid #b9deff;outline-offset:4px}
+/* Decorative light only: progressive scroll-driven animation, never hides text
+   or intercepts scrolling. Unsupported browsers retain the static composition. */
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference) and (min-width:768px) and (pointer:fine){
+  .portfolioSection:before,.catalogSection:before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#9ccfff,transparent);transform-origin:left center;animation:nxt-light-sweep linear both;animation-timeline:view();animation-range:entry 0% entry 100%;pointer-events:none}
+  .catalogSection{position:relative}
+  @keyframes nxt-light-sweep{from{transform:scaleX(.15);opacity:.25}to{transform:scaleX(1);opacity:.8}}
+ }
+}
+@media(max-width:767px){
+ .catalogGrid{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
+ .catalogCard{padding:20px}
+ .catalogList{grid-template-columns:minmax(0,1fr);gap:8px;margin:16px 0}
+}

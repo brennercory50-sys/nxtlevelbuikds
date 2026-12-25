@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
 import HeroPhoto from '@/components/HeroPhoto';
+import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
   title: 'Web Design, SEO & Google Ads Services',
@@ -43,7 +44,7 @@ export default function Services() {
   return (
     <main>
       {/* Hero with photo background */}
-      <section className="relative py-28 overflow-hidden">
+      <section className="relative py-12 sm:py-20 lg:py-24 overflow-hidden">
         <HeroBackdrop />
         <div className="container-site relative z-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-x-14 items-center">
           <div>
@@ -51,7 +52,7 @@ export default function Services() {
           <h1 className="text-[clamp(40px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
             Websites, Apps &amp;<br /><span className="text-gradient-accent">Local Marketing.</span>
           </h1>
-          <p className="text-white/55 text-[16px] leading-relaxed max-w-lg mt-5">
+          <p className="text-white/75 text-[16px] leading-relaxed max-w-lg mt-5">
             Websites, web apps, local SEO, Google Ads, and automation for Daytona Beach and Volusia County businesses — all handled by the person who builds them.
           </p>
           </div>
@@ -59,49 +60,33 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Services grid */}
-      <section className="bg-white py-20">
-        <div className="container-site space-y-6">
+      {/* Each service has a numbered, dimensional entry point. */}
+      <section className={immersive.catalogSection} aria-labelledby="service-catalog-title">
+        <div className="container-site">
+          <p className={immersive.kicker}>NXT / CAPABILITIES</p>
+          <h2 id="service-catalog-title" className={immersive.sceneHeading}>Four ways to <span>move forward.</span></h2>
+          <div className={immersive.catalogGrid}>
           {services.map(s => (
-            <div key={s.n} className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start border-b border-[#e5e7eb] pb-8 last:border-0">
-              <div>
-                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-3 text-accent">{s.icon}</div>
-                <h2 className="font-bold text-[18px] text-dark mb-2">{s.title}</h2>
-                <Link href={s.href} className="min-h-[44px] inline-flex items-center gap-1 text-[13px] font-semibold text-accent hover:text-accent2 transition-colors">
-                  View Details →
-                </Link>
+            <article key={s.n} className={immersive.catalogCard}>
+              <div className={immersive.catalogTop}>
+                <span className={immersive.catalogIcon} aria-hidden="true">{s.icon}</span>
+                <span className={immersive.catalogIndex} aria-hidden="true">{s.n} / 04</span>
               </div>
-              <div className="lg:col-span-2">
-                <p className="text-[14px] text-muted leading-relaxed mb-4">{s.desc}</p>
-                <div className="space-y-2">
-                  {s.bullets.map(b => (
-                    <div key={b} className="flex items-center gap-2.5 text-[13px] text-dark">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                      {b}
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {s.tags.map(t => (
-                    <span key={t} className="text-[11px] font-semibold text-accent bg-blue-50 px-3 py-1.5 rounded-full">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <Link href={s.href}
-                  className="inline-flex items-center gap-1.5 border border-[#e5e7eb] hover:border-accent hover:text-accent text-dark font-semibold text-[13px] px-4 py-2 rounded-lg transition-all">
-                  Learn More →
-                </Link>
-              </div>
-            </div>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+              <ul className={immersive.catalogList}>
+                {s.bullets.map(b => <li key={b}>{b}</li>)}
+              </ul>
+              <div className={immersive.catalogTags}>{s.tags.map(t => <span key={t}>{t}</span>)}</div>
+              <Link href={s.href} className={immersive.catalogLink} aria-label={'Explore '+s.title}>Explore service <span aria-hidden="true">↗</span></Link>
+            </article>
           ))}
+          </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-accent py-16">
+      <section className={`py-16 ${immersive.finalCta}`}>
         <div className="container-site text-center">
           <h2 className="text-[28px] font-bold text-white mb-3" style={{ fontFamily: 'var(--font-bebas)' }}>
             Ready to get started?

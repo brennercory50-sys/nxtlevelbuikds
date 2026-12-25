@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
 import HeroPhoto from '@/components/HeroPhoto';
+import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
   title: 'About | Web Design Agency Daytona Beach FL',
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 const values = [
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>, title:'Results First', desc:'We measure everything. Revenue and leads are the only scorecard that matters.' },
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>, title:'Real Relationships', desc:"You'll have a direct line to us — not a ticket system. We treat every client like a business partner." },
-  { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>, title:'Move Fast', desc:'Most agencies take 3 months to launch a site. We do it in 7 days without cutting corners.' },
+  { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>, title:'Move Fast', desc:'We agree on a realistic schedule and keep the work moving without skipping essential checks.' },
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>, title:'Full Transparency', desc:"You own your accounts and data. We don't hide behind jargon or black-box reporting." },
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>, title:'Always Learning', desc:'Digital moves fast. We stay ahead so our clients benefit from what we learn across every account.' },
   { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>, title:'Florida-Rooted', desc:'We know this market — the competition, the seasonality, and what local consumers respond to.' },
@@ -34,7 +35,7 @@ export default function About() {
   return (
     <main>
       {/* Hero — full branded office shot */}
-      <section className="relative overflow-hidden py-20 md:py-24">
+      <section className="relative overflow-hidden py-12 md:py-24">
         <HeroBackdrop />
 
         <div className="container-site relative z-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] gap-x-14 items-center">
@@ -44,25 +45,25 @@ export default function About() {
             <h1 className="text-[clamp(44px,6.5vw,84px)] font-normal text-white leading-[0.95] tracking-[0.01em] mb-5" style={{ fontFamily: 'var(--font-bebas)' }}>
               Built Different.<br />Built to <span className="text-gradient-accent">Win.</span>
             </h1>
-            <p className="text-white/60 text-[16px] leading-relaxed max-w-lg mb-8">
+            <p className="text-white/80 text-[16px] leading-relaxed max-w-lg mb-8">
               A Daytona Beach studio run by Cory Brenner — websites, web apps, and the systems behind them, built to bring in work, not just look good online.
             </p>
             <div className="flex gap-4 flex-wrap">
               <div className="bg-black/50 backdrop-blur-sm border border-white/15 rounded-xl px-5 py-3 text-center">
-                <div className="text-[26px] font-extrabold text-white leading-none">3 Yrs</div>
-                <div className="text-[10px] font-semibold tracking-widest uppercase text-white/40 mt-0.5">Industry Exp</div>
+                <div className="text-[26px] font-extrabold text-white leading-none">Direct</div>
+                <div className="text-[10px] font-semibold tracking-widest uppercase text-white/75 mt-0.5">Founder access</div>
               </div>
               <div className="bg-black/50 backdrop-blur-sm border border-white/15 rounded-xl px-5 py-3 text-center">
-                <div className="text-[26px] font-extrabold text-white leading-none">100%</div>
-                <div className="text-[10px] font-semibold tracking-widest uppercase text-white/40 mt-0.5">Retention</div>
+                <div className="text-[26px] font-extrabold text-white leading-none">Custom</div>
+                <div className="text-[10px] font-semibold tracking-widest uppercase text-white/75 mt-0.5">Project design</div>
               </div>
               <div className="bg-black/50 backdrop-blur-sm border border-white/15 rounded-xl px-5 py-3 text-center">
-                <div className="text-[26px] font-extrabold text-white leading-none">7 Day</div>
-                <div className="text-[10px] font-semibold tracking-widest uppercase text-white/40 mt-0.5">Avg Launch</div>
+                <div className="text-[26px] font-extrabold text-white leading-none">Clear</div>
+                <div className="text-[10px] font-semibold tracking-widest uppercase text-white/75 mt-0.5">Project scope</div>
               </div>
               <div className="bg-black/50 backdrop-blur-sm border border-white/15 rounded-xl px-5 py-3 text-center">
                 <div className="text-[26px] font-extrabold text-accent leading-none">FL</div>
-                <div className="text-[10px] font-semibold tracking-widest uppercase text-white/40 mt-0.5">Based</div>
+                <div className="text-[10px] font-semibold tracking-widest uppercase text-white/75 mt-0.5">Based</div>
               </div>
             </div>
           </div>
@@ -94,7 +95,7 @@ export default function About() {
           </div>
           <div className="bg-[#f8f9fc] rounded-2xl p-8 border border-[#e5e7eb]">
             <div className="grid grid-cols-2 gap-4">
-              {[['2024','Founded'],['3 Yrs','Industry Exp'],['100%','Retention'],['FL','Based']].map(([n,l]) => (
+              {[['Local','Daytona Beach'],['Direct','Founder access'],['Custom','Design & build'],['FL','Based']].map(([n,l]) => (
                 <div key={l} className="rounded-xl p-5 bg-white border border-[#e5e7eb]">
                   <div className="text-[32px] font-extrabold text-accent leading-none">{n}</div>
                   <div className="text-[11px] tracking-widest uppercase mt-2 text-muted font-semibold">{l}</div>
@@ -106,16 +107,16 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="bg-[#f8f9fc] py-20 border-y border-[#e5e7eb]">
+      <section className={`py-14 md:py-20 ${immersive.catalogSection}`}>
         <div className="container-site">
           <p className="eyebrow text-center">What Drives Us</p>
-          <h2 className="section-title text-[clamp(26px,3.5vw,40px)] text-center mb-12">Our <span className="text-accent">Values</span></h2>
+          <h2 className={`${immersive.sceneHeading} text-center mb-12`}>Our <span className="text-accent">Values</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {values.map(v => (
-              <div key={v.title} className="bg-white border border-[#e5e7eb] rounded-2xl p-7 hover:border-accent/30 hover:shadow-lg transition-all">
+              <div key={v.title} className={immersive.catalogCard}>
                 <div className="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center mb-4 text-accent">{v.icon}</div>
-                <h3 className="font-bold text-[16px] text-dark mb-2 uppercase tracking-wide">{v.title}</h3>
-                <p className="text-[13px] text-muted leading-relaxed">{v.desc}</p>
+                <h3 className="font-bold text-[16px] text-white mb-2 uppercase tracking-wide">{v.title}</h3>
+                <p className="text-[13px] text-[#d1e0ef] leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
