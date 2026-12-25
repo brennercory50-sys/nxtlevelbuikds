@@ -74,7 +74,10 @@ for (const scenario of scenarios) {
           assert.equal(await page.locator('[data-preview-device]').getAttribute('data-preview-device'),'phone');
           await page.getByRole('button',{name:'Next Level Screening',exact:true}).click();
           assert.equal(await page.locator('[data-preview-device]').getAttribute('data-preview-device'),'desktop');
-          await page.locator('[data-preview-device] img').evaluate(img=>img.decode());
+          const selectedImage=page.getByRole('img',{name:'Next Level Screening archived desktop homepage'});
+          await selectedImage.scrollIntoViewIfNeeded();
+          await page.waitForFunction(()=>{const img=document.querySelector('[data-preview-device="desktop"] img');return img?.complete&&img.naturalWidth>0;},null,{timeout:15000});
+          await selectedImage.evaluate(img=>img.decode());
           assert.ok(await page.getByRole('heading',{name:'Next Level Screening',exact:true}).count());
           assert.equal(await page.getByRole('link',{name:'View project →',exact:true}).getAttribute('href'),'/work/next-level-screening');
           if(scenario.name==='desktop'){

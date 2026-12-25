@@ -38,8 +38,10 @@ export default function Home() {
       {/* HERO */}
       <section className={`relative min-h-[85vh] flex flex-col justify-between overflow-hidden bg-[#0d0f14] ${immersive.hero}`}>
         {/* Base layer — static image. Shows while the video loads, if it fails, and for reduced-motion users. */}
-        <Image fill src="/images/hero-daytona-v2.webp" alt="Aerial view of the Main Street Pier in Daytona Beach" className="object-cover object-center md:object-[center_15%]" priority quality={75} sizes="100vw" />
-        <HeroVideo src="/videos/hero-daytona-v2.mp4" className="absolute inset-0 w-full h-full object-cover object-center md:object-[center_15%] pointer-events-none" />
+        <div className={immersive.daytonaMedia}>
+          <Image fill src="/images/hero-daytona-v2.webp" alt="Aerial view of the Main Street Pier in Daytona Beach" className={immersive.daytonaImage} priority quality={75} sizes="100vw" />
+          <HeroVideo src="/videos/hero-daytona-v2.mp4" className={immersive.daytonaVideo} />
+        </div>
         <div className={immersive.heroWash} aria-hidden="true" />
 
         <div className={`container-site relative z-10 flex-1 py-10 md:py-20 ${immersive.heroLayout}`}>

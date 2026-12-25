@@ -118,11 +118,11 @@ export function DeviceShowcase({ projects }: { projects:ShowcaseProject[] }) {
         {project.previewDevice==='phone' ? (
           <div className={styles.featurePhone}>
             <div className={styles.phoneNotch} aria-hidden="true"/>
-            <div className={styles.phoneScreen}>{project.image && <Image src={project.image} alt={project.title+' archived mobile homepage'} fill sizes="240px" className={styles.screenImage}/>}</div>
+            <div className={styles.phoneScreen}>{project.image && <Image key={project.slug} src={project.image} alt={project.title+' archived mobile homepage'} fill sizes="240px" className={styles.screenImage}/>}</div>
           </div>
         ) : (
           <div className={styles.laptop}>
-            <div className={styles.screen}>{project.image && <Image src={project.image} alt={project.title+' archived desktop homepage'} fill sizes="(max-width: 700px) 80vw, 560px" className={styles.screenImage}/>}</div>
+            <div className={styles.screen}>{project.image && <Image key={project.slug} src={project.image} alt={project.title+' archived desktop homepage'} fill sizes="(max-width: 700px) 80vw, 560px" className={styles.screenImage}/>}</div>
             <div className={styles.keyboard} aria-hidden="true"><div className={styles.keys}/><div className={styles.trackpad}/></div>
           </div>
         )}

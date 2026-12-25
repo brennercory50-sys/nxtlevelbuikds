@@ -263,3 +263,25 @@
  .processCard{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.featurePhone{transform:none}}
+
+
+/* Owner-selected coastal signature: recognizable Daytona behind the chrome,
+   with independent shading for the headline and the visual stage. */
+.daytonaMedia{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.daytonaImage,.daytonaVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.signatureHome .heroWash{
+  background:linear-gradient(90deg,rgba(4,10,20,.90) 0%,rgba(5,12,23,.82) 29%,rgba(6,15,28,.64) 47%,rgba(7,20,33,.31) 68%,rgba(5,17,31,.23) 100%),
+             linear-gradient(0deg,rgba(6,13,24,.83),rgba(6,13,24,.10) 32%,transparent 68%,rgba(4,11,22,.18));
+}
+.chromeStage .halo{background:radial-gradient(ellipse,#2788ff38 0%,#1143ac18 40%,transparent 68%)}
+.signatureHome .heroCopy h1{text-shadow:0 3px 22px #030914b0}
+.signatureHome .heroCopy>p{text-shadow:0 1px 8px #020815}
+@media(max-width:900px){
+  .daytonaMedia{bottom:auto;height:clamp(420px,76%,640px);mask-image:linear-gradient(#000 0%,#000 68%,transparent 100%)}
+  .daytonaImage,.daytonaVideo{object-position:60% 33%}
+  .signatureHome .heroWash{background:linear-gradient(180deg,#05102030 0px,#08172a40 110px,#07101c65 210px,#07101cd9 340px,#07101cf5 490px,#07101c 650px)}
+}
+@media(max-width:767px){
+  .daytonaMedia{height:clamp(400px,72%,540px)}
+  .signatureHome .heroWash{background:linear-gradient(180deg,#08152330 0px,#08152348 150px,#07101c90 260px,#07101ce8 390px,#07101c 540px)}
+}
