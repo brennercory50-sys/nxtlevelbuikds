@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, master]
   push:
-    branches: [main, master, audit/finish-website-2026-12-25]
+    branches: [main, master, audit/finish-website-2026-12-25, audit/next16-migration-2026-12-25]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -21,6 +21,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -49,6 +51,18 @@ jobs:
           # which exercises the "analytics disabled" path in components/Analytics.tsx.
           # Production values live in Railway env vars.
           NEXT_TELEMETRY_DISABLED: '1'
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+
+      - name: Local HTTP and Chromium regression tests (no live credentials)
+        shell: bash
+        env:
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+        run: |
+          npm start -- --hostname 127.0.0.1 > /tmp/nxt-ci.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          node tests/next16-http-smoke.mjs
+          node tests/browser-smoke.mjs
 
   dependency-security:
     name: Dependency security gate
@@ -67,7 +81,7 @@ jobs:
 
   coaster-audit:
     name: Coaster isolated HTTP and budget tests
-    if: github.ref == 'refs/heads/audit/finish-website-2026-12-25'
+    if: github.ref == 'refs/heads/audit/finish-website-2026-12-25' || github.ref == 'refs/heads/audit/next16-migration-2026-12-25'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

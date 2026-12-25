@@ -225,3 +225,30 @@ test('expired uncertain delivery is preserved for manual review', async () => {
     assert.equal(sends,0);
   } finally { Date.now=now; }
 });
+
+test('pending owner lead survives process restart and deduplicates after recovery', async () => {
+  useOutbox();
+  const { deliverOwnerLead, reviewOwnerLeads } = require('../lib/lead-outbox.ts');
+  const { spawnSync } = require('node:child_process');
+  const email = { from:'x@example.test', to:'y@example.test', subject:'Synthetic', text:'Restart test' };
+  const key = 'lead/contact/process-restart-test/owner';
+  await assert.rejects(deliverOwnerLead(email,key,async()=>{throw Error('synthetic failure');}));
+  const script = "import { deliverOwnerLead,reviewOwnerLeads } from './lib/lead-outbox.ts'; const email="+JSON.stringify(email)+"; const key="+JSON.stringify(key)+"; let calls=0; await deliverOwnerLead(email,key,async()=>{calls++;return 'fake-restart-id'}); console.log(JSON.stringify({calls,state:reviewOwnerLeads()[0].state}));";
+  const child=spawnSync(process.execPath,['--experimental-strip-types','--input-type=module','-e',script],{cwd:root,env:process.env,encoding:'utf8',timeout:15000});
+  assert.equal(child.status,0,child.stderr);
+  assert.deepEqual(JSON.parse(child.stdout.trim()),{calls:1,state:'accepted'});
+  assert.equal(reviewOwnerLeads()[0].state,'accepted');
+  let sends=0;
+  await deliverOwnerLead(email,key,async()=>{sends++;return 'fake-duplicate-id'});
+  assert.equal(sends,0);
+});
+test('readiness fails closed for missing live outbox configuration', () => {
+  useOutbox();
+  process.env.RESEND_API_KEY='synthetic-test-only';
+  const { GET }=require('../app/api/readiness/route.ts');
+  assert.equal(GET().status,200);
+  const key=process.env.LEAD_OUTBOX_KEY;
+  delete process.env.LEAD_OUTBOX_KEY;
+  try { assert.equal(GET().status,503); }
+  finally { process.env.LEAD_OUTBOX_KEY=key; }
+});
