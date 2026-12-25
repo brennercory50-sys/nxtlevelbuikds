@@ -39,8 +39,8 @@ export function ChromeHero() {
         <div className={styles.chromeWord}>
           <svg className={styles.vectorMark} viewBox="0 0 320 132" width="320" height="132" focusable="false">
             <defs>
-              <linearGradient id="nxt-mobile-chrome" x1="0" y1="0" x2=".2" y2="1">
-                <stop stopColor="#f4fcff"/><stop offset=".22" stopColor="#a5bfd9"/><stop offset=".47" stopColor="#38577d"/><stop offset=".49" stopColor="#edfaff"/><stop offset=".72" stopColor="#82b5ed"/><stop offset="1" stopColor="#203d62"/>
+              <linearGradient id="nxt-mobile-chrome" x1="0%" y1="0%" x2="18%" y2="100%">
+                <stop stopColor="#ffffff"/><stop offset=".16" stopColor="#bac5d1"/><stop offset=".34" stopColor="#535d69"/><stop offset=".47" stopColor="#172432"/><stop offset=".49" stopColor="#f7fbff"/><stop offset=".65" stopColor="#c3ced8"/><stop offset=".83" stopColor="#718da9"/><stop offset="1" stopColor="#293744"/>
               </linearGradient>
               <linearGradient id="nxt-mobile-edge" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#8ad1ff"/><stop offset=".55" stopColor="#315d94"/><stop offset="1" stopColor="#142b4e"/></linearGradient>
             </defs>
@@ -103,7 +103,7 @@ export function IntelligenceSphere() {
   );
 }
 
-type ShowcaseProject = { slug:string; title:string; image?:string; industry:string };
+type ShowcaseProject = { slug:string; title:string; image?:string; industry:string; previewDevice?:'desktop'|'phone'; result?:string; desc?:string };
 export function DeviceShowcase({ projects }: { projects:ShowcaseProject[] }) {
   const [active, setActive] = useState(0);
   const project = projects[active];
@@ -111,23 +111,29 @@ export function DeviceShowcase({ projects }: { projects:ShowcaseProject[] }) {
   if (!project) return null;
   return (
     <div className={styles.showroom}>
-      <div ref={depth} className={styles.deviceStage}>
+      <div ref={depth} className={styles.deviceStage} data-preview-device={project.previewDevice ?? 'desktop'}>
         <div className={styles.devicePlatform} aria-hidden="true"/>
         <div className={styles.deviceHalo} aria-hidden="true"/>
         <div className={styles.deviceFloor} aria-hidden="true"/>
-        <div className={styles.laptop} aria-hidden="true">
-          <div className={styles.screen}>{project.image && <Image src={project.image} alt="" fill sizes="(max-width: 700px) 80vw, 560px" className={styles.screenImage}/>}</div>
-          <div className={styles.keyboard}><div className={styles.keys}/><div className={styles.trackpad}/></div>
-        </div>
-        <div className={styles.phone} aria-hidden="true">
-          <div className={styles.phoneNotch}/>
-          <div className={styles.phoneScreen}>{project.image && <Image src={project.image} alt="" fill sizes="180px" className={styles.screenImage}/>}</div>
-        </div>
+        {project.previewDevice==='phone' ? (
+          <div className={styles.featurePhone}>
+            <div className={styles.phoneNotch} aria-hidden="true"/>
+            <div className={styles.phoneScreen}>{project.image && <Image src={project.image} alt={project.title+' archived mobile homepage'} fill sizes="240px" className={styles.screenImage}/>}</div>
+          </div>
+        ) : (
+          <div className={styles.laptop}>
+            <div className={styles.screen}>{project.image && <Image src={project.image} alt={project.title+' archived desktop homepage'} fill sizes="(max-width: 700px) 80vw, 560px" className={styles.screenImage}/>}</div>
+            <div className={styles.keyboard} aria-hidden="true"><div className={styles.keys}/><div className={styles.trackpad}/></div>
+          </div>
+        )}
+        <div className={styles.previewLabel}>{project.previewDevice==='phone'?'MOBILE':'DESKTOP'} / PROJECT CAPTURE</div>
       </div>
       <div className={styles.showroomInfo}>
         <p className={styles.kicker}>PROJECT SHOWCASE</p>
         <h3 aria-live="polite">{project.title}</h3>
-        <p className={styles.subtle}>{project.industry} · Existing website imagery, displayed in concept device frames.</p>
+        <p className={styles.subtle}>{project.industry} · {project.result ?? 'Website project'}</p>
+        <p className={styles.projectDescription}>{project.desc}</p>
+        <p className={styles.previewNote}>Archived project screenshot in an illustrative device frame.</p>
         <div className={`${styles.modeButtons} ${styles.projectChoices}`} role="group" aria-label="Choose a project">
           {projects.map((p,i)=><button key={p.slug} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}>{p.title}</button>)}
         </div>

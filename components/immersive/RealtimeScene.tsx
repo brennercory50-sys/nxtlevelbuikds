@@ -48,6 +48,10 @@ void main(){
     float rim=pow(1.-max(0.,dot(n,eye)),2.);
     // Procedural studio environment: bright softboxes, cool floor and rim strips.
     float overhead=pow(max(0.,dot(r,normalize(vec3(-.45,.9,.3)))),8.);
+    // Broad neutral studio light bands make the letter faces read as metal rather than blue plastic.
+    float upperPanel=smoothstep(.15,.22,r.y)*(1.-smoothstep(.52,.61,r.y))*smoothstep(-.85,-.55,r.x);
+    float lowerPanel=smoothstep(-.65,-.56,r.y)*(1.-smoothstep(-.32,-.24,r.y));
+    float verticalPanel=exp(-abs(r.x+.58)*9.)*smoothstep(-.75,-.3,r.y);
     float softbox=pow(max(0.,dot(r,normalize(vec3(.5,.22,1.)))),24.);
     float side=pow(max(0.,dot(r,normalize(vec3(-1.,.15,.2)))),14.);
     float horizon=exp(-abs(r.y+.12)*14.);
@@ -55,6 +59,11 @@ void main(){
     vec3 env=mix(vec3(.012,.025,.065),vec3(.19,.29,.45),smoothstep(-.3,.8,r.y));
     env+=overhead*vec3(1.6,1.8,2.)+softbox*vec3(2.8,3.1,3.5)+side*vec3(.18,.9,2.);
     env+=horizon*vec3(.10,.42,1.15)+strip*vec3(.8,.94,1.);
+    if(uMode>2.5){
+      env=mix(vec3(.035,.042,.055),vec3(.34,.38,.44),smoothstep(-.45,.75,r.y));
+      env+=upperPanel*vec3(2.8,2.9,3.0)+lowerPanel*vec3(.8,.87,.96)+verticalPanel*vec3(1.3,1.4,1.6);
+      env+=softbox*vec3(2.6,2.7,2.8)+overhead*vec3(.9,.95,1.)+horizon*vec3(.08,.28,.62);
+    }
     vec3 metal=env*fresnel+rim*vec3(.05,.25,.75);
     metal=pow(metal/(1.+metal),vec3(.4545));
     gl_FragColor=vec4(metal,1.);
@@ -126,7 +135,7 @@ function shader(gl:WebGLRenderingContext,type:number,source:string){
   return result;
 }
 function createRenderer(canvas:HTMLCanvasElement,variant:Variant){
-  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power'});
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power',depth:true});
   if(!gl)return null;
   const vs=shader(gl,gl.VERTEX_SHADER,vertex),fs=shader(gl,gl.FRAGMENT_SHADER,fragment);
   const program=gl.createProgram();
@@ -165,7 +174,7 @@ function createRenderer(canvas:HTMLCanvasElement,variant:Variant){
       gl.vertexAttribPointer(normal,3,gl.FLOAT,false,24,12);
       gl.uniform1f(mode,item.mode);
       if(variant==='chrome'){
-        gl.uniform1f(angle,item.mode===3? .12+Math.sin(t*.001)*.20+progress*.18 : t*.0003+progress*.4);
+        gl.uniform1f(angle,item.mode===3? .12+Math.sin(t*.001)*.12+progress*.12 : t*.0003+progress*.4);
         gl.uniform1f(tilt,item.mode===3? -.09+progress*.10 : .94+progress*.12);
         gl.uniform1f(scale,Math.min(item.mode===3?4.3:3.0,(item.mode===3?4.3:3.0)*width/height));
       }

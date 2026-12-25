@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { canonical, ogImage } from '@/lib/seo';
-import { CaseStudyCard } from '@/components/case-studies';
 import { projects } from '@/app/work/projects';
 import HeroVideo from '@/components/HeroVideo';
 import { ChromeHero, IntelligenceSphere, DeviceShowcase } from '@/components/immersive/NxtScenes';
@@ -143,22 +142,22 @@ export default function Home() {
       </section>
 
       {/* TRUST STRIP */}
-      <section className="bg-white border-b border-[#e5e7eb] py-4">
+      <section className={`py-4 ${immersive.trustStrip}`}>
         <div className="container-site">
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center">
             <div className="flex items-center gap-1.5">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6eff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              <span className="text-[13px] font-semibold text-dark">Direct Founder Access</span>
+              <span className="text-[13px] font-semibold text-[#d7e6f6]">Direct Founder Access</span>
             </div>
             <div className="w-px h-4 bg-[#e5e7eb] hidden sm:block" />
             <div className="flex items-center gap-1.5">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6eff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span className="text-[13px] font-semibold text-dark">Price Before Work Starts</span>
+              <span className="text-[13px] font-semibold text-[#d7e6f6]">Price Before Work Starts</span>
             </div>
             <div className="w-px h-4 bg-[#e5e7eb] hidden sm:block" />
             <div className="flex items-center gap-1.5">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a6eff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span className="text-[13px] font-semibold text-dark">Daytona Beach, FL</span>
+              <span className="text-[13px] font-semibold text-[#d7e6f6]">Daytona Beach, FL</span>
             </div>
           </div>
         </div>
@@ -231,12 +230,7 @@ export default function Home() {
           <p className="text-[#c2d4e9] text-[14px] text-center mb-10 max-w-lg mx-auto">
             A short list on purpose — every project here is real, including one of our own businesses.
           </p>
-          <DeviceShowcase projects={projects.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, image: p.image, industry: p.industry }))} />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {projects.slice(0, 2).map(p => (
-              <CaseStudyCard key={p.slug} project={p} />
-            ))}
-          </div>
+          <DeviceShowcase projects={projects.slice(0, 2).map(p => ({ slug: p.slug, title: p.title, image: p.image, industry: p.industry, previewDevice: p.previewDevice, result: p.result, desc: p.desc }))} />
           <div className="text-center mt-8">
             <Link href="/work" className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-[#9dd5ff] hover:underline">See all work →</Link>
           </div>
@@ -245,10 +239,10 @@ export default function Home() {
 
 
       {/* HOW IT WORKS */}
-      <section className="bg-white py-16 md:py-20 border-b border-[#e5e7eb]">
+      <section className={`py-12 md:py-20 ${immersive.processSection}`}>
         <div className="container-site">
           <p className="eyebrow text-center">How It Works</p>
-          <h2 className="section-title text-[clamp(26px,3.5vw,40px)] text-center mb-10">
+          <h2 className={`section-title text-[clamp(26px,3.5vw,40px)] text-center mb-10 ${immersive.lightTitle}`}>
             From First Call <span className="text-accent">to Launch.</span>
           </h2>
           <ol className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -257,10 +251,10 @@ export default function Home() {
               { n: '02', title: 'Clear plan and price', desc: 'You get a written plan and a fixed price before any work starts, so there are no surprise invoices.' },
               { n: '03', title: 'Build, launch, support', desc: 'I build it, you review it, and it goes live. After launch I handle hosting, updates and fixes.' },
             ].map(s => (
-              <li key={s.n} className="bg-[#f8f9fc] border border-[#e5e7eb] rounded-2xl p-7">
+              <li key={s.n} className={immersive.processCard}>
                 <div aria-hidden="true" data-step={s.n} className="step-numeral" />
-                <h3 className="font-bold text-[16px] text-dark mb-2">{s.title}</h3>
-                <p className="text-[14px] text-muted leading-relaxed">{s.desc}</p>
+                <h3 className="font-bold text-[16px] text-white mb-2">{s.title}</h3>
+                <p className="text-[14px] leading-relaxed text-[#c2d4e9]">{s.desc}</p>
               </li>
             ))}
           </ol>

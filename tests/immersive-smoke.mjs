@@ -71,7 +71,10 @@ for (const scenario of scenarios) {
           const workflow=page.getByRole('button',{name:'Automate workflows',exact:true});
           await workflow.click();
           assert.equal(await workflow.getAttribute('aria-pressed'),'true');
+          assert.equal(await page.locator('[data-preview-device]').getAttribute('data-preview-device'),'phone');
           await page.getByRole('button',{name:'Next Level Screening',exact:true}).click();
+          assert.equal(await page.locator('[data-preview-device]').getAttribute('data-preview-device'),'desktop');
+          await page.locator('[data-preview-device] img').evaluate(img=>img.decode());
           assert.ok(await page.getByRole('heading',{name:'Next Level Screening',exact:true}).count());
           assert.equal(await page.getByRole('link',{name:'View project →',exact:true}).getAttribute('href'),'/work/next-level-screening');
           if(scenario.name==='desktop'){

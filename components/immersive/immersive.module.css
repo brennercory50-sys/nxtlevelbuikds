@@ -233,3 +233,33 @@
   .signatureHome .heroWash{background:linear-gradient(180deg,#08152335 0%,#07101cbf 32%,#07101cf5 70%,#07101c)}
 }
 @media(prefers-reduced-motion:reduce){.instrumentPanel{transform:none}}
+
+
+/* Refined neutral chrome and honest, aspect-correct project imagery. */
+.chromeStage .orbitTwo{opacity:.17}
+.chromeStage .orbit{opacity:.55}
+.chromeStage .platformCore{background:radial-gradient(ellipse,#a3dfff70 0%,#12579280 25%,#091a31 55%,#060d18 75%);box-shadow:0 0 15px #168fff88}
+.vectorMark{filter:drop-shadow(0 8px 7px #0008) drop-shadow(0 0 8px #b2d9ff44)}
+.deviceStage{min-height:clamp(330px,35vw,460px)}
+.featurePhone{position:relative;width:clamp(125px,38%,215px);aspect-ratio:9/18;border:5px solid #9da9b6;border-radius:24px;background:#0a101a;box-shadow:4px 2px 0 #45515d,8px 5px 0 #222d3b,14px 24px 28px #0009;transform:translateY(var(--scroll-rise)) rotateY(calc(-12deg + var(--scroll-turn))) rotateZ(-5deg);overflow:hidden}
+.featurePhone .phoneScreen{inset:3px;border-radius:17px}
+.featurePhone .screenImage{object-fit:cover;object-position:top center}
+.featurePhone .phoneNotch{height:7px;top:8px;z-index:2}
+.previewLabel{position:absolute;bottom:3%;left:0;right:0;font-size:10px;text-align:center;letter-spacing:.12em;color:#c0d8f2}
+.projectDescription{font-size:14px;color:#e1ebf5;line-height:1.65;margin:12px 0}
+.previewNote{font-size:11px;color:#b0c5db;line-height:1.5}
+.trustStrip{background:#0e1c2c;border-block:1px solid #28405b}
+.trustStrip svg{stroke:#8ec6ff}
+.processSection{background:linear-gradient(180deg,#0a1523,#101e30);border-top:1px solid #35516d}
+.processSection .lightTitle{color:#f2f7ff}
+.processSection .lightTitle span,.processSection .eyebrow{color:#a3d6ff}
+.processCard{padding:24px;border-radius:14px;background:linear-gradient(145deg,#1e334b,#101d30);border:1px solid #395772;box-shadow:0 5px 0 #0a1422}
+.processCard :global(.step-numeral){color:#94caff}
+@media(max-width:767px){
+ .deviceStage{height:clamp(260px,76vw,340px);min-height:260px}
+ .featurePhone{width:clamp(102px,39%,150px);border-width:3px;border-radius:17px;transform:none}
+ .featurePhone .phoneScreen{border-radius:12px}
+ .previewLabel{font-size:8px}
+ .processCard{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.featurePhone{transform:none}}
