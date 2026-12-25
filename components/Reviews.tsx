@@ -3,7 +3,7 @@ import { reviews, GOOGLE_REVIEW_URL } from '@/lib/reviews';
 const promises = [
   { title: 'Price before any work starts', desc: 'You get a clear quote after a free call. No surprise invoices.' },
   { title: 'Built by one local person', desc: 'You deal with me directly, here in Daytona Beach, from first call to launch.' },
-  { title: 'Fast launch', desc: 'Simple sites typically go live in about a week once I have your content.' },
+  { title: 'Clear project timeline', desc: 'We agree on a timeline around your scope and content before work begins.' },
   { title: 'Support after launch', desc: 'Hosting, updates and fixes are covered on the monthly plan.' },
 ];
 

@@ -66,10 +66,21 @@ for (const scenario of scenarios) {
           assert.equal(await page.locator('main article').count(),4,'Four service catalog cards required');
           for(const route of ['/services/web-design','/services/google-ads','/services/seo','/services/ai-automation']) assert.ok(await page.locator('main article a[href="'+route+'"]').isVisible(),'Service link missing '+route);
         }
+        const footer=page.locator('footer');
+        assert.ok(await footer.getByRole('link',{name:'Start your project',exact:true}).count(),'Footer primary action missing');
+        assert.equal(await footer.locator('a[href="tel:+13863164008"]').count(),1,'Footer phone missing');
+        assert.ok(await footer.locator('a[href="/coaster"]').count(),'Coaster link missing');
         if(path.startsWith('/services/')){
           const diagram=page.locator('[data-service-scene]');
           assert.equal(await diagram.count(),1,'Unique service diagram missing');
           assert.ok(await diagram.isVisible(),'Service diagram invisible');
+          const stages=diagram.getByRole('button');
+          assert.equal(await stages.count(),3,'Interactive stage count');
+          const original=await diagram.locator('[aria-live="polite"]').innerText();
+          await stages.nth(2).click();
+          assert.equal(await stages.nth(2).getAttribute('aria-pressed'),'true');
+          assert.notEqual(await diagram.locator('[aria-live="polite"]').innerText(),original);
+          await stages.nth(0).click();
         }
         if(path==='/'){
           const workflow=page.getByRole('button',{name:'Automate workflows',exact:true});

@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     siteName: 'NXT Level Builds',
     title: 'NXT Level Builds — Web Design & Digital Marketing Agency | Daytona Beach, FL',
-    description: 'Custom websites, Google Ads, SEO, and AI automation for Daytona Beach businesses. Built to convert. Launched in 7 days.',
+    description: 'Custom websites, Google Ads, SEO, and AI automation for Daytona Beach businesses. Built around your business.',
     images: ['/opengraph-image'],
   },
   twitter: {

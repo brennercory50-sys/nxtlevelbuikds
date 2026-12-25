@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import styles from './immersive.module.css';
 
 const details = {
@@ -7,13 +10,21 @@ const details = {
   ads: { index:'04', name:'Campaign architecture', stages:['Search','Track','Optimize'] },
 } as const;
 
+const explanations = {
+  web: ['Plan the page structure, visual identity and customer journey.', 'Create responsive pages, accessible controls and tested contact forms.', 'Check devices, performance and the agreed launch checklist.'],
+  ai: ['Receive a sample website inquiry or an approved business trigger.', 'Validate the information and apply workflow rules before routing it.', 'Prepare the appropriate CRM update or follow-up for the business.'],
+  seo: ['Review site structure, local search presence and technical issues.', 'Match relevant service pages to customer search intent.', 'Track search visibility and qualified inquiries using actual reporting data.'],
+  ads: ['Identify relevant customer searches and exclusions.', 'Connect the search intent to a focused landing page and conversion tracking.', 'Review verified conversion data before adjusting campaigns.'],
+} as const;
+
 export default function ServiceScene({variant}:{variant:keyof typeof details}){
   const detail=details[variant];
+  const [step,setStep]=useState(0);
   return <figure className={styles.serviceStage} data-service-scene={variant} aria-label={detail.name+' — illustrative concept, not live results'}>
     <div className={styles.serviceFloor} aria-hidden="true"/>
-    <div className={styles.instrumentPanel} aria-hidden="true">
+    <div className={styles.instrumentPanel} data-demo-step={step}>
       <div className={styles.instrumentHeader}><span>NXT / {detail.index}</span><span>DESIGN CONCEPT</span></div>
-      <svg viewBox="0 0 320 168" className={styles.instrumentArt} fill="none" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 320 168" className={styles.instrumentArt} fill="none" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         {variant==='web' && <>
           <rect x="17" y="12" width="240" height="133" rx="10" fill="#0b1423" stroke="#89b9e9" strokeWidth="2"/>
           <path d="M17 34h240" stroke="#5277a3"/><circle cx="30" cy="23" r="3" fill="#89b9e9"/><circle cx="41" cy="23" r="3" fill="#557ba6"/>
@@ -46,7 +57,8 @@ export default function ServiceScene({variant}:{variant:keyof typeof details}){
           <text x="160" y="59" textAnchor="middle" fill="#d7eaff" fontSize="11">SEARCH INTENT</text><text x="160" y="100" textAnchor="middle" fill="#e2f0ff" fontSize="10">LANDING PAGE</text><text x="160" y="135" textAnchor="middle" fill="#fff" fontSize="10">LEAD</text>
         </>}
       </svg>
-      <div className={styles.instrumentFooter}>{detail.stages.map((s,i)=><span key={s}><b>0{i+1}</b> {s}</span>)}</div>
+      <div className={styles.instrumentFooter} role="group" aria-label={detail.name+" stages"}>{detail.stages.map((s,i)=><button key={s} type="button" aria-pressed={step===i} onClick={()=>setStep(i)}><b>0{i+1}</b> {s}</button>)}</div>
+      <div className={styles.demoDetail} aria-live="polite"><strong>{detail.stages[step]}</strong><p>{explanations[variant][step]}</p></div>
     </div>
     <figcaption className={styles.instrumentCaption}>{detail.name} <span> / concept visualization</span></figcaption>
   </figure>;
