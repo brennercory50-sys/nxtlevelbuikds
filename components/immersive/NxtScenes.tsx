@@ -8,7 +8,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from './immersive.module.css';
 
-const layers = Array.from({ length: 12 }, (_, i) => i);
+// A bounded vector wordmark is independent of fonts, 3D CSS and GPU support.
+const wordmark = 'M22 100V20H43L79 66V20H101V100H80L44 54V100Z M116 20H141L158 43L176 20H201L171 60L203 100H177L158 76L140 100H114L145 60Z M211 20H294V40H263V100H242V40H211Z';
 export function ChromeHero() {
   const stage = useRef<HTMLDivElement>(null);
   function move(event: PointerEvent<HTMLDivElement>) {
@@ -36,8 +37,18 @@ export function ChromeHero() {
       <div className={styles.pedestal} />
       <div className={styles.logoScene} ref={stage}>
         <div className={styles.chromeWord}>
-          {layers.map(i => <span key={i} className={styles.chromeLayer} style={{ transform: `translateZ(${i * 2}px)` }}>NXT</span>)}
-          <span className={styles.chromeFace}>NXT</span>
+          <svg className={styles.vectorMark} viewBox="0 0 320 132" width="320" height="132" focusable="false">
+            <defs>
+              <linearGradient id="nxt-mobile-chrome" x1="0" y1="0" x2=".2" y2="1">
+                <stop stopColor="#f4fcff"/><stop offset=".22" stopColor="#a5bfd9"/><stop offset=".47" stopColor="#38577d"/><stop offset=".49" stopColor="#edfaff"/><stop offset=".72" stopColor="#82b5ed"/><stop offset="1" stopColor="#203d62"/>
+              </linearGradient>
+              <linearGradient id="nxt-mobile-edge" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#8ad1ff"/><stop offset=".55" stopColor="#315d94"/><stop offset="1" stopColor="#142b4e"/></linearGradient>
+            </defs>
+            <g transform="translate(2 0)">
+              {[12,9,6,3].map(z=><path key={z} d={wordmark} transform={`translate(${z} ${z})`} fill="url(#nxt-mobile-edge)" stroke="#173357" strokeWidth="1.2"/>)}
+              <path d={wordmark} fill="url(#nxt-mobile-chrome)" stroke="#c9e8ff" strokeWidth="1.4"/>
+            </g>
+          </svg>
         </div>
         <div className={styles.logoCaption}>LEVEL BUILDS</div>
       </div>
@@ -117,7 +128,7 @@ export function DeviceShowcase({ projects }: { projects:ShowcaseProject[] }) {
         <p className={styles.kicker}>PROJECT SHOWCASE</p>
         <h3 aria-live="polite">{project.title}</h3>
         <p className={styles.subtle}>{project.industry} · Existing website imagery, displayed in concept device frames.</p>
-        <div className={styles.modeButtons} aria-label="Choose a project">
+        <div className={`${styles.modeButtons} ${styles.projectChoices}`} role="group" aria-label="Choose a project">
           {projects.map((p,i)=><button key={p.slug} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}>{p.title}</button>)}
         </div>
         <Link href={`/work/${project.slug}`} className={styles.sceneLink}>View project →</Link>

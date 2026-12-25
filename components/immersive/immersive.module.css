@@ -158,3 +158,50 @@
   .chromeFace{transform:none;filter:drop-shadow(1px 2px 0 #456b99) drop-shadow(2px 3px 0 #173453) drop-shadow(0 0 12px #65baff99)}
   .logoCaption{transform:none}
 }
+
+/* Mobile-first edition: a single bounded SVG removes all layered text overflow. */
+.chromeWord{height:auto;max-width:100%;display:block}
+.vectorMark{display:block;width:min(100%,530px);height:auto;margin:auto;filter:drop-shadow(0 0 12px #4d9dff80)}
+.heroActions a{min-height:48px}
+@media(max-width:767px){
+  .signatureHome .hero{min-height:0}
+  .signatureHome .heroLayout{padding:10px 20px 24px;gap:12px;grid-template-columns:minmax(0,1fr)}
+  .signatureHome .chromeStage{grid-row:1;width:100%;max-width:440px;margin:0 auto;min-height:0;height:clamp(205px,58vw,290px);overflow:hidden;contain:paint;isolation:isolate}
+  .signatureHome .heroWash{background:linear-gradient(180deg,#08152345 0%,#07101cc9 40%,#07101cf5 70%,#07101c)}
+  .chromeStage .logoScene{width:80%;margin-bottom:32px;transform:none;transform-style:flat}
+  .chromeStage .vectorMark{max-width:290px;filter:drop-shadow(0 0 9px #4d9dff80)}
+  .chromeStage .logoCaption{margin-top:0;letter-spacing:.30em;font-size:10px}
+  .chromeStage .stageIndex{right:4%;top:5%}
+  .chromeStage .stageLabel{bottom:3%;font-size:8px}
+  .chromeStage .platformRim{bottom:12%;height:18%}
+  .chromeStage .platformCore{bottom:14%;height:13%}
+  .signatureHome .heroCopy h1{font-size:clamp(40px,11.8vw,68px);max-width:14ch;line-height:.96;letter-spacing:0;overflow-wrap:normal;margin-bottom:14px}
+  .signatureHome .heroCopy>p{font-size:15px;line-height:1.6;margin-bottom:18px}
+  .signatureHome .heroCopy>div:first-child{margin-bottom:14px;padding:6px 10px}
+  .heroActions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .heroActions a{white-space:normal;font-size:14px;padding:12px 10px;min-width:0;width:100%}
+  .heroActions a:last-child{padding:6px 10px;min-height:44px}
+  .founderSignature{padding-right:0;margin-top:14px}
+  .mobileStats{padding-block:14px}
+  .signatureHome .founderSection,.signatureHome .darkSection,.signatureHome .portfolioSection,.signatureHome .aiSection{padding-block:44px}
+  .founderGrid{gap:22px}
+  .founderPhoto{aspect-ratio:4/3}
+  .glassCard{padding:20px;min-height:0}
+  .aiGrid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .sphereStage{min-height:240px;max-width:100%;overflow:hidden}
+  .modeButtons{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .modeButtons button{min-height:48px;font-size:14px}
+  .showroom{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}
+  .deviceStage{min-height:235px;height:clamp(235px,66vw,310px);padding:14px 12px 40px;overflow:hidden;contain:paint}
+  .laptop{width:85%;transform:rotateY(-9deg) rotateX(3deg)}
+  .phone{width:27%;right:3%;bottom:16%;transform:rotateZ(5deg)}
+  .projectChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projectChoices button{overflow-wrap:anywhere;text-align:center;padding:9px}
+  .sceneLink{min-height:48px}
+}
+@media(min-width:370px) and (max-width:767px){
+  .heroActions{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  .heroActions a:last-child{grid-column:1/-1}
+  .heroActions a:nth-child(2){font-size:12px;padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){.laptop,.phone,.keyboard{transform:none}}

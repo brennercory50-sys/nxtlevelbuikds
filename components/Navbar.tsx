@@ -50,7 +50,7 @@ export default function Navbar() {
 
   return (
     <nav className={`sticky top-0 z-50 border-b border-white/10 ${styles.nav}`}>
-      <div className="container-site flex items-center justify-between h-16">
+      <div className={`container-site flex items-center justify-between h-16 ${styles.headerInner}`}>
         <Link href="/" aria-label="NXT Level Builds home" onClick={() => setOpen(false)}>
           <Logo variant="dark" size="sm" />
         </Link>
@@ -155,7 +155,7 @@ export default function Navbar() {
           {/* Call pill — phones only; the desktop CTA covers larger screens */}
           <a
             href="tel:+13863164008"
-            className="md:hidden inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-accent text-white text-[13px] font-bold"
+            className="md:hidden inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-accent text-white text-[13px] font-bold"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Call
@@ -165,6 +165,9 @@ export default function Navbar() {
           <button
             className="md:hidden flex flex-col justify-center gap-[5px] w-11 h-11 items-center"
             onClick={() => setOpen(!open)}
+            type="button"
+            aria-expanded={open}
+            aria-controls="nxt-mobile-menu"
             aria-label="Toggle menu"
           >
             <span className={`block w-5 h-0.5 bg-white/70 transition-all duration-200 ${open ? 'rotate-45 translate-y-[7px]' : ''}`} />
@@ -176,7 +179,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-white/10" style={{ background: '#0d0f14' }}>
+        <div id="nxt-mobile-menu" className={`md:hidden border-t border-white/10 ${styles.mobileMenu}`} onKeyDown={e => { if (e.key === "Escape") setOpen(false); }}>
           <div className="container-site py-4 flex flex-col gap-1">
             <Link href="/" onClick={() => setOpen(false)}
               className="text-[14px] font-semibold text-white/60 hover:text-white py-2.5 border-b border-white/10 transition-colors">
@@ -187,6 +190,9 @@ export default function Navbar() {
             <div className="border-b border-white/10">
               <button
                 className="flex items-center justify-between w-full text-[14px] font-semibold text-white/60 hover:text-white py-2.5 transition-colors"
+                type="button"
+                aria-expanded={mobileServicesOpen}
+                aria-controls="nxt-mobile-services"
                 onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
               >
                 Services
@@ -196,7 +202,7 @@ export default function Navbar() {
                 </svg>
               </button>
               {mobileServicesOpen && (
-                <div className="pb-3 flex flex-col gap-0.5 pl-2">
+                <div id="nxt-mobile-services" className="pb-3 flex flex-col gap-0.5 pl-2">
                   {serviceItems.map(s => (
                     <Link key={s.href} href={s.href} onClick={() => setOpen(false)}
                       className="flex items-center gap-2.5 py-2 text-[13px] font-medium text-white/50 hover:text-white transition-colors">
@@ -213,7 +219,7 @@ export default function Navbar() {
             </div>
 
             {navLinks.map(l => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)}
+              <Link key={l.label} href={l.href} onClick={() => setOpen(false)}
                 className="text-[14px] font-semibold text-white/60 hover:text-white py-2.5 border-b border-white/10 transition-colors">
                 {l.label}
               </Link>

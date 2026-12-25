@@ -12,6 +12,8 @@ const scenarios = [
   { name:'desktop', engine:chromium, options:{ viewport:{width:1440,height:900}, reducedMotion:'no-preference' }, launch:{ args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] } },
   { name:'iphone-webkit', engine:webkit, options:{ ...devices['iPhone 13'], reducedMotion:'no-preference' } },
   { name:'narrow-reduced', engine:chromium, options:{ viewport:{width:320,height:720}, reducedMotion:'reduce', hasTouch:true } },
+  { name:'iphone-large', engine:webkit, options:{ ...devices['iPhone 13'], viewport:{width:430,height:932}, reducedMotion:'no-preference' } },
+  { name:'iphone-small', engine:webkit, options:{ ...devices['iPhone 13'], viewport:{width:320,height:700}, reducedMotion:'reduce' } },
 ];
 for (const scenario of scenarios) {
   const browser=await scenario.engine.launch(scenario.launch ?? {});
@@ -19,7 +21,17 @@ for (const scenario of scenarios) {
     const context=await browser.newContext(scenario.options);
     const page=await context.newPage();
     // Test only the local site; do not call analytics, real lead endpoints or external APIs.
-    await page.route('**/*', route => route.request().url().startsWith(base+'/') ? route.continue() : route.abort());
+    await page.route('**/*', async route => {
+      const request=route.request();
+      if(!request.url().startsWith(base+'/'))return route.abort();
+      if(request.resourceType()!=='document')return route.continue();
+      const response=await route.fetch();
+      const headers={...response.headers()};
+      if(headers['content-security-policy']){
+        headers['content-security-policy']=headers['content-security-policy'].split(';').filter(d=>d.trim()!=='upgrade-insecure-requests').join(';');
+      }
+      return route.fulfill({response,headers});
+    });
     let errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     for (const path of routes) {
@@ -29,7 +41,25 @@ for (const scenario of scenarios) {
         const response=await page.goto(base+path,{waitUntil:'networkidle'});
         assert.ok(response?.ok(), 'HTTP '+response?.status());
         await page.locator('main h1').first().waitFor({state:'visible'});
-        await page.waitForTimeout(1600);
+        await page.waitForTimeout(1800);
+        await page.waitForFunction(()=>getComputedStyle(document.querySelector('nav')).position==='sticky',null,{timeout:8000});
+        await page.waitForFunction(()=>{const img=document.querySelector('nav img');return img?.complete&&img.naturalWidth>0;},null,{timeout:8000});
+        if(path==='/'){
+          const heroImage=page.locator('img[alt="Aerial view of the Main Street Pier in Daytona Beach"]');
+          await heroImage.evaluate(img=>img.decode());
+          assert.ok(await heroImage.evaluate(img=>img.naturalWidth>0),'Hero image missing');
+          if(scenario.name!=='desktop'){
+            const menu=page.getByRole('button',{name:'Toggle menu'});
+            await menu.click();
+            assert.equal(await menu.getAttribute('aria-expanded'),'true');
+            const services=page.locator('#nxt-mobile-menu').getByRole('button',{name:'Services'});
+            await services.click();
+            assert.equal(await services.getAttribute('aria-expanded'),'true');
+            assert.ok(await page.locator('#nxt-mobile-services').getByRole('link',{name:'Web Design & Dev'}).isVisible());
+            await menu.click();
+            assert.equal(await menu.getAttribute('aria-expanded'),'false');
+          }
+        }
         const dimensions=await page.evaluate(()=>{const width=document.documentElement.clientWidth;return {width,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('main *,header *,nav *,footer *')].map(el=>({el,rect:el.getBoundingClientRect()})).filter(({rect})=>rect.right>width+2||rect.left< -2).slice(0,15).map(({el,rect})=>({tag:el.tagName,cls:String(el.className).slice(0,110),left:Math.round(rect.left),right:Math.round(rect.right)}))};});
         assert.ok(dimensions.scrollWidth<=dimensions.width+1, JSON.stringify(dimensions));
         if(path==='/'){
@@ -44,7 +74,7 @@ for (const scenario of scenarios) {
             await page.locator('canvas[data-variant="chrome"][data-ready="true"]').waitFor({state:'attached',timeout:12000});
             entry.webglChromeReady=true;
           }
-          if(scenario.name==='narrow-reduced'){
+          if(scenario.options.reducedMotion==='reduce'){
             assert.equal(await page.locator('canvas[data-ready="true"]').count(),0);
           }
         }

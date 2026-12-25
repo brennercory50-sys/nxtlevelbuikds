@@ -51,3 +51,10 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Cinematic commit 18be197695932bb3b165e84be587f1ec9e9f1954 passed CI 49690893424, explicit TypeScript and build. Browser run 49690893500 passed 23/24 scenarios including desktop WebGL. The sole failure remained homepage iPhone WebKit overflow (390px viewport, 429px scroll width); diagnostics identified chromeLayer and chromeFace spans beyond the viewport.
 - Replace implicit layered grid layout with a bounded absolute-positioned letter box. Mobile/coarse-pointer fallback uses a single gradient face with layered shadows and a paint-contained stage instead of coplanar 3D spans. Desktop GPU rendering remains unchanged. No original content/assets removed.
 - Latest correction requires a fresh browser run; no physical iPhone or production release claimed. Rollback: revert this commit on development branch.
+
+## Tenth increment — mobile-first signature
+- Reviewed actual archived screenshots from browser run 49860968753. The iPhone WebKit screenshots show missing global styles and broken images, not merely overflowing chrome layers. 23/24 prior reported checks are insufficient to establish visual readiness. Build CI 49860968668 passed.
+- Replace layered text fallback with bounded, font-independent SVG extruded lettering; mobile hero places compact visual first, then headline, quote and call actions, original founder photo and stats. Desktop GPU geometry retained.
+- Improve mobile gutters, safe-area bottom bar, navigation disclosure controls, touch targets, compact service sections and portfolio selector.
+- Local HTTP test documents omit only the upgrade-insecure-requests CSP directive via Playwright interception (hypothesis for missing local assets, not verified). Production security config is unchanged. Require sticky nav styles and loaded logo/hero images before reporting pass; exercise mobile menu; add 320px and 430px WebKit checks (40 total route/scenario combinations).
+- New commit is not browser validated or deployed. Original media, business information, forms and service routes retained. Revert commit on development branch if necessary.

@@ -76,7 +76,7 @@ export default function Home() {
 
 
           {/* CTAs — phone is a first-class action, not a footnote */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:flex-wrap sm:items-center">
+          <div className={`flex flex-col sm:flex-row gap-3 sm:flex-wrap sm:items-center ${immersive.heroActions}`}>
             <Link href="/contact" className="inline-flex justify-center items-center gap-2.5 bg-accent hover:bg-accent2 text-white font-bold text-[15px] px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 shadow-[0_6px_28px_rgba(26,110,255,0.45)]">
               Get a Quote
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -95,7 +95,7 @@ export default function Home() {
 
           {/* Founder signature — compact; the phone lives in the CTA row above.
               Right padding on mobile keeps it clear of the fixed chat bubble. */}
-          <div className="flex items-center gap-3 mt-6 pr-20 sm:pr-0">
+          <div className={`flex items-center gap-3 mt-6 pr-20 sm:pr-0 ${immersive.founderSignature}`}>
             <Image
               src="/images/cory.jpg"
               alt="Cory Brenner, founder of NXT Level Builds"
@@ -113,7 +113,7 @@ export default function Home() {
         </div>
 
         {/* Stats bar */}
-        <div className="relative z-10 border-t border-white/10 bg-black/55 backdrop-blur-sm py-5">
+        <div className={`relative z-10 border-t border-white/10 bg-black/55 backdrop-blur-sm py-5 ${immersive.mobileStats}`}>
           <div className="container-site">
             <div className="grid grid-cols-3 md:flex md:items-center md:gap-0">
               {[
