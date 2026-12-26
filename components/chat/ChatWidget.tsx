@@ -19,7 +19,7 @@ function loadConversation(): { id: string; messages: ChatMessage[]; leadCaptured
     return {
       id: data.id,
       messages: data.messages || [],
-      leadCaptured: !!data.lead,
+      leadCaptured: data.leadCaptured === true || !!data.lead,
     };
   } catch {
     return null;
@@ -31,7 +31,7 @@ function saveConversation(conversation: Partial<Conversation>) {
     localStorage.setItem('nxt_chat', JSON.stringify({
       id: conversation.id,
       messages: conversation.messages,
-      lead: conversation.lead,
+      leadCaptured: Boolean(conversation.lead),
       updatedAt: Date.now(),
     }));
   } catch { /* quota exceeded — ignore */ }
@@ -167,7 +167,7 @@ export default function ChatWidget() {
       const confirmMsg: ChatMessage = {
         id: generateId(),
         role: 'assistant',
-        content: `Thanks ${lead.name}! I've sent your information to our team. Here's what I recommend based on our chat:\n\n• **Service Fit**: ${data.recommendation || 'We have several options that could work for you'}\n• **Estimated Investment**: Based on your budget of $${lead.budget.toLocaleString()}/mo\n\nWould you like to book a free consultation to discuss this in detail?`,
+        content: `Thanks ${lead.name}! I've sent your information to our team. Here's what I recommend based on our chat:\n\n• **Service Fit**: ${data.recommendation || 'We have several options that could work for you'}\n• **Budget you provided**: $${lead.budget.toLocaleString()}/mo\n\nWould you like to book a free consultation to discuss this in detail?`,
         timestamp: Date.now(),
       };
 
@@ -217,7 +217,7 @@ export default function ChatWidget() {
         <button
           onClick={handleOpen}
           aria-label="Open chat"
-          className="fixed bottom-[76px] md:bottom-6 right-4 md:right-6 z-50 w-14 h-14 rounded-full bg-[#1a6eff] hover:bg-[#0047cc] shadow-lg shadow-[#1a6eff]/25 hover:shadow-[#1a6eff]/40 flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group"
+          className="fixed bottom-[calc(76px+env(safe-area-inset-bottom,0px))] md:bottom-6 right-4 md:right-6 z-50 w-14 h-14 rounded-full bg-[#1a6eff] hover:bg-[#0047cc] shadow-lg shadow-[#1a6eff]/25 hover:shadow-[#1a6eff]/40 flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:scale-110 transition-transform">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>

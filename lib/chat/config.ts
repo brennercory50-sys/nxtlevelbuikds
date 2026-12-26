@@ -8,8 +8,8 @@ function uid(): string {
 }
 
 export const CHAT_CONFIG = {
-  botName: 'NXT AI',
-  welcomeMessage: "Hey! I'm the NXTLEVELBUILDS AI assistant. I can help you with web design, SEO, Google Ads, AI automation, and more. What's on your mind?",
+  botName: 'NXT Intelligence',
+  welcomeMessage: "I’m NXT Intelligence, a guided business assistant using our service knowledge. Tell me your goal and I can suggest a starting point; Cory confirms scope and pricing.",
   primaryColor: '#1a6eff',
   bookingUrl: 'https://calendly.com/nxtlevelbuilds/consultation',
   leadFormDelay: 3,
@@ -22,7 +22,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'web-design',
     triggers: ['how much', 'how much does a website cost', 'website pricing', 'web design cost', 'how much for a website', 'price of a website', 'what does a website cost', 'website package', 'pricing website', 'cost to build a website'],
     priority: 5,
-    response: "Great question! Every site is quoted individually after a free call, so you get a fixed price before any work starts. You can pay upfront for a one-time build or use a monthly growth plan that covers hosting, updates and support.\n\nMost of our clients invest in a site that starts paying for itself right away. What kind of business do you run?",
+    response: "Each website is quoted after a free discovery call. The scope, content, integrations and maintenance needs determine the price. What type of business is this for?",
     service: 'web-design',
     qualifyingQuestion: 'What industry is your business in?',
   },
@@ -31,7 +31,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'web-design',
     triggers: ['how long', 'timeline', 'how fast', 'when can', 'how soon', 'how quickly', 'turnaround', 'delivery time', 'how many days', 'how many weeks'],
     priority: 4,
-    response: "We're known for speed. Our Starter package launches in **7 days**. Growth sites typically take **2-3 weeks**, and custom builds range from **4-8 weeks** depending on complexity.\n\nWe use a streamlined process: strategy → design → develop → launch. What timeline are you working with?",
+    response: "We agree on a realistic timeline after reviewing the scope, content and integrations. Design approval, development and testing come before launch. What is your preferred launch date?",
     service: 'web-design',
   },
   {
@@ -47,7 +47,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'web-design',
     triggers: ['what platform', 'what technology', 'what cms', 'wordpress', 'what do you build with', 'what framework', 'next.js', 'react', 'what do you use'],
     priority: 3,
-    response: "We build on **Next.js** — a modern, lightning-fast React framework. It gives us:\n\n• Blazing load times (great for SEO)\n• Rock-solid security\n• Easy content management\n• Mobile-first responsive design\n\nFor clients who need it, we integrate a CMS so you can update content yourself. We focus on performance because speed = conversions.",
+    response: "We build custom websites using Next.js and responsive frontend technology. We choose integrations and content editing based on your needs, and test the result before launch.",
     service: 'web-design',
   },
   {
@@ -55,7 +55,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'web-design',
     triggers: ['ecommerce', 'e-commerce', 'online store', 'shop', 'sell online', 'shopping cart', 'products online', 'storefront'],
     priority: 4,
-    response: "Yes, we build e-commerce sites! We create custom online stores with:\n\n• Product catalogs & inventory management\n• Secure checkout & payment processing\n• Shipping & tax automation\n• Mobile-optimized shopping experience\n\nE-commerce projects are typically in the **$5,000 - $15,000+** range depending on features. What kind of products do you sell?",
+    response: "We can scope an online store, including product catalog, checkout and shipping integrations. Pricing depends on the actual requirements. What products do you sell?",
     service: 'web-design',
   },
   {
@@ -63,7 +63,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'web-design',
     triggers: ['redesign', 'redesign my website', 'update my site', 'refresh', 'new look', 'modernize', 'rebuild'],
     priority: 3,
-    response: "We do website redesigns! Many of our clients come to us with outdated sites that aren't converting. We'll audit your current site, identify what's not working, and build a modern, high-converting replacement.\n\nRedesigns often see **40-80% improvement** in conversion rates. What's not working with your current site?",
+    response: "We can review your current site and redesign the layout, performance and contact journey. Results depend on your traffic, offer and audience; we do not promise a conversion uplift. What is your biggest issue?",
     service: 'web-design',
   },
   {
@@ -71,7 +71,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'web-design',
     triggers: ['maintenance', 'upkeep', 'support', 'update my site', 'who maintains', 'after launch', 'ongoing'],
     priority: 2,
-    response: "We offer maintenance plans starting at **$97/mo** that include:\n\n• Security updates & monitoring\n• Content updates\n• Performance optimization\n• Monthly analytics reports\n• Priority support\n\nOr you can manage it yourself — we build with easy-to-use CMS tools. Would you like to hear about our maintenance options?",
+    response: "We can discuss hosting, maintenance, updates and support as part of your written quote. What level of ongoing help do you need?",
     service: 'web-design',
   },
   {
@@ -89,7 +89,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'seo',
     triggers: ['how much does seo cost', 'seo pricing', 'seo cost', 'how much for seo', 'price of seo', 'seo package', 'what does seo cost', 'seo investment'],
     priority: 5,
-    response: "Our SEO services are month-to-month with no long-term contracts:\n\n• **Local SEO ($497/mo)** — Google Business optimization, local citations, review management\n• **Growth SEO (quoted individually)** — Full technical SEO, content strategy, link building, monthly reporting\n• **Enterprise (Custom)** — Multi-location, national campaigns, advanced analytics\n\nMost local businesses see meaningful results within **3-6 months**. What's your primary goal — more local customers or broader reach?",
+    response: "SEO pricing is based on your market, competition, website and agreed scope. We can review your local visibility first and provide a quote. Which city and service are you targeting?",
     service: 'seo',
     qualifyingQuestion: 'Are you looking for local customers or nationwide reach?',
   },
@@ -106,7 +106,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'seo',
     triggers: ['how long does seo take', 'seo results timeline', 'when will i see results', 'how long until', 'seo time frame', 'seo months'],
     priority: 4,
-    response: "SEO is a long-term investment, but you'll see progress along the way:\n\n• **Month 1-2**: Technical fixes, Google Business optimization, initial content\n• **Month 3-4**: Rankings start improving, traffic increases\n• **Month 5-6**: Consistent growth, lead volume increases\n\nWe provide monthly reports so you can track progress. Some clients see results sooner — it depends on your market and competition.",
+    response: "Search visibility takes time and depends on your competition, website and available content. We can establish a baseline and track progress; specific ranking dates are not guaranteed.",
     service: 'seo',
   },
   {
@@ -114,7 +114,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'seo',
     triggers: ['guarantee', 'guaranteed results', 'do you guarantee', 'guaranteed rankings', 'rankings guarantee', 'promise'],
     priority: 4,
-    response: "We don't promise specific rankings (anyone who does is selling snake oil). What we guarantee is:\n\n• **100% ethical, white-hat SEO** — no risk of penalties\n• **Monthly progress reports** — full transparency\n• **Dedicated strategy** tailored to your business\n\nYou can see live sites we've built at www.nxtlevelbuilds.com/work.",
+    response: "We do not guarantee rankings or immunity from search-engine changes. We can agree on transparent deliverables, reporting and a tailored strategy.",
     service: 'seo',
   },
   {
@@ -122,7 +122,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'seo',
     triggers: ['content', 'blog', 'articles', 'content writing', 'content strategy', 'blog posts', 'writing'],
     priority: 3,
-    response: "Content is a huge part of SEO success. We create:\n\n• SEO-optimized blog posts targeting your keywords\n• Service pages that convert\n• Location pages for local SEO\n• Meta descriptions & title tags\n\nRegular content publishing signals to Google that your site is active and authoritative. We include content in our Growth SEO package.",
+    response: "We can scope service pages, location pages, articles and metadata based on relevant search intent. Content deliverables are agreed in writing.",
     service: 'seo',
   },
   {
@@ -130,7 +130,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'seo',
     triggers: ['technical seo', 'site speed', 'core web vitals', 'page speed', 'technical audit', 'site structure'],
     priority: 3,
-    response: "Technical SEO is the foundation. We handle:\n\n• Site speed optimization (Core Web Vitals)\n• Mobile-friendliness\n• XML sitemaps & robots.txt\n• Schema markup (structured data)\n• URL structure & redirects\n• Crawl optimization\n\nThis is included in all our SEO packages. A technically sound site is table stakes for ranking.",
+    response: "Technical SEO can include site speed, mobile usability, sitemaps, structured data and crawl diagnostics. The exact deliverables depend on the site audit.",
     service: 'seo',
   },
 
@@ -140,7 +140,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'google-ads',
     triggers: ['how much does google ads cost', 'google ads pricing', 'ads budget', 'how much for google ads', 'google ads cost', 'ppc cost', 'what should i spend on ads', 'ads investment'],
     priority: 5,
-    response: "Google Ads costs break down into two parts:\n\n1. **Ad Spend** — what you pay Google per click (varies by industry, typically $2-$50/click)\n2. **Management Fee** — our fee to run your campaigns\n\nOur management fees:\n• **Starter ($497/mo)** — Up to $2K ad spend, basic targeting\n• **Growth (quoted individually)** — Advanced optimization for higher-spend campaigns\n• **Enterprise (Custom)** — High spend, full funnel strategy\n\nMost local businesses start with **$1,000-$3,000/mo** total (ad spend + management). What industry are you in?",
+    response: "Google ad spend is separate from our management fee. We can estimate a budget from your market, targeting and goals before you authorize a campaign. What service are you promoting?",
     service: 'google-ads',
     qualifyingQuestion: 'What industry is your business in?',
   },
@@ -157,7 +157,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'google-ads',
     triggers: ['roi', 'return on investment', 'is it worth it', 'worth the money', 'do ads work', 'google ads worth', 'does ppc work', 'conversion rate ads'],
     priority: 4,
-    response: "Great question. Google Ads can pay for itself when it's set up correctly — the key is tracking everything.\n\n• Every lead gets tagged so you know which ads drove it\n• We optimize for **cost per lead**, not just clicks\n• We'll show you exactly what you spent vs. what you earned\n\nWant to talk through what that could look like for your business?",
+    response: "We can set up conversion tracking and review cost per qualified lead. ROI depends on actual sales and costs; we cannot guarantee returns. What is an average job worth to your business?",
     service: 'google-ads',
   },
   {
@@ -173,7 +173,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'google-ads',
     triggers: ['local services ads', 'lss', 'google guaranteed', 'service area', 'home services ads', 'contractor ads'],
     priority: 4,
-    response: "If you're a home service or contractor business, **Local Services Ads** are a game-changer. These are the 'Google Guaranteed' ads at the very top of search results. Benefits:\n\n• Pay per lead (not per click)\n• Google's vetting builds trust\n• Shows your business hours, ratings, and service area\n\nWe set up and manage Local Services Ads alongside traditional Google Ads for maximum coverage. Are you in home services or contracting?",
+    response: "Local Services Ads may be available depending on your business category and location. Eligibility and verification must be checked before recommending them.",
     service: 'google-ads',
   },
 
@@ -200,7 +200,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'ai-automation',
     triggers: ['chatbot', 'ai chat', 'chat bot', 'virtual assistant', 'automated chat', 'customer service bot', 'live chat bot'],
     priority: 4,
-    response: "AI chatbots (like the one you're talking to!) can qualify leads and answer questions 24/7. We build custom chatbots that:\n\n• Answer customer questions instantly\n• Capture lead info (name, email, phone)\n• Book appointments automatically\n• Transfer to humans when needed\n• Learn from conversations to get better\n\nIt's like having a salesperson who never sleeps. Want to see how we built this one?",
+    response: "This assistant uses a curated rules-based knowledge base, not a live generative AI model. We can scope a separate chatbot with approved knowledge, lead routing and human handoff. What questions do your customers ask most?",
     service: 'ai-automation',
   },
   {
@@ -216,7 +216,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'ai-automation',
     triggers: ['how much does automation cost', 'ai automation cost', 'automation pricing', 'how much for automation', 'ai automation price', 'cost to automate'],
     priority: 4,
-    response: "AI automation projects are custom-built, so pricing varies based on complexity. Typical ranges:\n\n• **Simple Automation** ($1,500-$3,000) — Single workflow, basic chatbot, email sequences\n• **Mid-Scale System** ($3,000-$7,000) — Multi-workflow, CRM integration, lead scoring\n• **Full Automation Stack** ($7,000-$15,000+) — Complete sales & marketing automation\n\nWe start with a discovery call to identify the highest-ROI opportunities. Want to chat about what might work for you?",
+    response: "Automation is quoted after reviewing workflows, integrations, data access and recurring provider costs. What task takes the most time each week?",
     service: 'ai-automation',
   },
   {
@@ -224,7 +224,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'ai-automation',
     triggers: ['integrate', 'integration', 'connect', 'api', 'existing tools', 'compatible', 'work with', 'sync with'],
     priority: 3,
-    response: "We integrate with virtually any tool. Common integrations include:\n\n• **CRMs**: HubSpot, Salesforce, Pipedrive, Zoho\n• **Email**: Gmail, Outlook, Mailchimp, Constant Contact\n• **Calendars**: Calendly, Google Calendar, Outlook Calendar\n• **Payment**: Stripe, Square, PayPal\n• **Marketing**: Meta Ads, Google Ads, LinkedIn\n\nIf your tool has an API, we can connect it. What tools does your business currently use?",
+    response: "We can evaluate CRM, email, calendar and payment integrations. Access, API capabilities, permissions and recurring costs must be verified for each tool. Which tools do you use?",
     service: 'ai-automation',
   },
 
@@ -234,14 +234,14 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'pricing',
     triggers: ['pricing', 'how much', 'cost', 'price', 'investment', 'what are your rates', 'packages', 'plans', 'how much do you charge', 'what do you charge', 'fee', 'fees', 'rate'],
     priority: 2,
-    response: "Our pricing depends on the service. Here's a quick overview:\n\n**🌐 Web Design** — Fixed quote after a free call; monthly growth plan available\n**📈 SEO** — $497/mo+\n**📊 Google Ads** — $497/mo + ad spend\n**🤖 AI Automation** — $1,500 to $15,000+\n\nWhich service are you most interested in? I can give you more specific details.",
+    response: "We offer custom website design, local SEO, Google Ads management and automation. Pricing is based on a written scope; ad spend and third-party charges are separate. Which service do you need?",
   },
   {
     id: 'payment-plans',
     category: 'pricing',
     triggers: ['payment plan', 'financing', 'pay monthly', 'installments', 'payment options', 'monthly payment', 'spread the cost'],
     priority: 3,
-    response: "Yes! We offer flexible payment options:\n\n• **50/50 Split** — 50% upfront, 50% at launch\n• **Monthly** — Spread payments over 3-6 months\n• **Custom** — We can work out a plan that fits your budget\n\nWe believe in making our services accessible. What budget range are you working with?",
+    response: "Cory confirms payment milestones and any ongoing costs in your written agreement. We can discuss options on the discovery call.",
   },
   {
     id: 'about',
@@ -270,14 +270,14 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'general',
     triggers: ['why you', 'why choose', 'different', 'better than', 'stand out', 'unique', 'what makes you different', 'compared to', 'vs other'],
     priority: 3,
-    response: "Great question. Here's what sets us apart:\n\n1. **Speed** — We launch websites in 7 days, not months\n2. **Results Focus** — Every strategy ties to a measurable outcome\n3. **Modern Tech** — We use cutting-edge tools (Next.js, AI, automation)\n4. **Local Expertise** — We know the Daytona Beach market inside out\n5. **Full Service** — Web design, SEO, ads, automation — all in one place\n6. **Transparency** — Monthly reporting, no hidden fees, no long-term contracts\n\nYou can see live sites we've built at www.nxtlevelbuilds.com/work.",
+    response: "NXT Level Builds is founder-led in Daytona Beach. We focus on custom design, straightforward scope, performance testing and direct communication. Browse the real work at www.nxtlevelbuilds.com/work.",
   },
   {
     id: 'testimonials',
     category: 'general',
     triggers: ['reviews', 'testimonials', 'what do customers say', 'references', 'social proof', 'ratings', 'feedback', 'previous clients'],
     priority: 3,
-    response: "We're a founder-led shop, so here's what we can honestly point to:\n\n🔄 **100% Client Retention** — every client is still with us\n⚡ **7-day average launch** for websites\n🔗 Live sites you can visit yourself at **www.nxtlevelbuilds.com/work**\n\nWe'd rather show you real work than quote a star rating. Want to set up a quick call with Cory?",
+    response: "You can review the actual project examples at www.nxtlevelbuilds.com/work. Next Level Screening is founder-owned; we do not publish unverified testimonials or performance statistics.",
   },
   {
     id: 'booking',
@@ -291,7 +291,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'general',
     triggers: ['free audit', 'website audit', 'seo audit', 'audit my site', 'analyze my website', 'check my site', 'site audit'],
     priority: 4,
-    response: "Absolutely! We offer two free audits:\n\n**🌐 Free Website Audit** — Get a professional analysis of your site's performance, SEO, mobile-friendliness, and conversion opportunities.\n\n**🔍 Free SEO Audit** — We'll analyze your current search rankings, keyword opportunities, and competitive landscape.\n\nBoth are completely free with no obligation. Which one interests you? (You can grab either at www.nxtlevelbuilds.com/free-website-audit)",
+    response: "We offer a website review and a local SEO review. Start at www.nxtlevelbuilds.com/free-website-audit or www.nxtlevelbuilds.com/free-seo-audit. Cory confirms delivery details.",
   },
   {
     id: 'contact',
@@ -312,21 +312,21 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: 'general',
     triggers: ['guarantee', 'warranty', 'what if im not happy', 'satisfaction', 'money back', 'refund', 'risk free'],
     priority: 3,
-    response: "We stand behind our work. Here's our commitment:\n\n• **Web Design** — We iterate until you're thrilled with the result\n• **SEO & Ads** — Full transparency with monthly reporting\n• **No Lock-In** — Month-to-month for ongoing services\n\nWe're not happy unless you're getting results. Our retention rate speaks for itself — **100% of 2024 clients are still with us**.",
+    response: "We agree on scope, acceptance criteria and support terms in writing. We do not promise specific rankings, revenue or conversion outcomes.",
   },
   {
     id: 'objection-cost',
     category: 'objections',
     triggers: ['too expensive', 'too much', 'cant afford', 'out of my budget', 'expensive', 'overpriced', 'pricey', 'not cheap', 'budget tight'],
     priority: 5,
-    response: "I understand budget is always a consideration. Here's the thing — a professional website and marketing aren't an expense, they're an **investment** that pays for itself.\n\n• A website that brings in 5 new clients = **huge ROI**\n• SEO at $497/mo that doubles your traffic = **pays for itself in one client**\n\nWe also offer **payment plans** to make it manageable. And we start with a free consultation to make sure there's a fit before any investment.\n\nWhat would make the investment work for you?",
+    response: "We can prioritize the work that addresses your biggest business need and provide a written scope before you commit. What budget are you comfortable with?",
   },
   {
     id: 'objection-not-now',
     category: 'objections',
     triggers: ['not now', 'not ready', 'maybe later', 'too busy', 'later', 'not yet', 'sometime', 'future', 'right now', 'not interested'],
     priority: 4,
-    response: "Totally understand — running a business is busy. Would it help if we:\n\n1. **Send you a free website audit** so you know what opportunities exist when you're ready?\n2. **Follow up in a few months** when the time is better?\n\nNo pressure at all. I'm here to help whenever you need us. Is a free audit something that would be useful?",
+    response: "No pressure. You can return whenever you are ready, or review our public project examples and free audit options.",
   },
   {
     id: 'objection-current',
@@ -345,14 +345,15 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
 ];
 
 function findBestMatch(message: string): KnowledgeEntry | null {
-  const lower = message.toLowerCase();
+  const lower = message.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   let bestScore = 0;
   let bestMatch: KnowledgeEntry | null = null;
 
   for (const entry of KNOWLEDGE_BASE) {
     let score = 0;
     for (const trigger of entry.triggers) {
-      if (lower.includes(trigger.toLowerCase())) {
+      const phrase = trigger.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      if ((' ' + lower + ' ').includes(' ' + phrase + ' ')) {
         score += trigger.split(' ').filter(w => w.length > 2).length;
         score += entry.priority;
       }
@@ -416,7 +417,8 @@ export function generateResponse(message: string, conversation: Conversation): C
 
   const userMessages = conversation.messages.filter(m => m.role === 'user').length;
 
-  const shouldSuggestLeadForm = !leadCaptured && (
+  const declined = /\b(?:not interested|not now|no thanks|maybe later|do not contact|don't contact)\b/i.test(message);
+  const shouldSuggestLeadForm = !leadCaptured && !declined && (
     userMessages >= CHAT_CONFIG.leadFormDelay ||
     message.toLowerCase().includes('pricing') ||
     message.toLowerCase().includes('how much') ||
@@ -426,7 +428,6 @@ export function generateResponse(message: string, conversation: Conversation): C
     message.toLowerCase().includes('sign up') ||
     message.toLowerCase().includes('hire') ||
     message.toLowerCase().includes('start') ||
-    message.toLowerCase().includes('yes') ||
     message.toLowerCase().includes('tell me more')
   );
 

@@ -18,7 +18,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Contact() {
+const serviceChoices: Record<string, string> = {
+  'web-design': 'Custom Website', 'seo': 'Local SEO', 'google-ads': 'Google Ads', 'ai-automation': 'AI Automation',
+};
+
+export default async function Contact({ searchParams }: { searchParams: Promise<{ service?: string | string[] }> }) {
+  const { service } = await searchParams;
+  const initialService = typeof service === 'string' && Object.hasOwn(serviceChoices, service) ? serviceChoices[service] : '';
   return (
     <main>
       <section className="bg-white">
@@ -61,7 +67,7 @@ export default function Contact() {
           {/* Right — form */}
           <div className="bg-[#f8f9fc] px-4 py-7 sm:p-10 lg:p-16 flex items-center">
             <div id="contact-form" className="w-full max-w-lg mx-auto scroll-mt-20">
-              <ContactForm />
+              <ContactForm initialService={initialService} />
             </div>
           </div>
         </div>

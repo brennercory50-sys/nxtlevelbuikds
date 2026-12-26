@@ -57,7 +57,7 @@ export default function GoogleAds() {
             We build and manage Google campaigns with one focus: ROI. No vanity metrics, no mystery spend. Just more leads at a cost you can scale.
           </p>
           <div className={immersive.serviceActions}>
-            <Link href="/contact" className="inline-flex items-center gap-2 bg-accent hover:bg-accent2 text-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(26,110,255,0.4)]">
+            <Link href="/contact?service=google-ads#contact-form" className="inline-flex items-center gap-2 bg-accent hover:bg-accent2 text-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(26,110,255,0.4)]">
               Get A Free Audit ↗
             </Link>
             <Link href="/work" className="inline-flex items-center gap-2 bg-transparent hover:bg-white/10 text-white font-bold text-[14px] px-7 py-3.5 rounded-lg border border-white/30 transition-all">

@@ -33,9 +33,6 @@ export default function LeadMagnetForm({ type }: Props) {
       type,
     };
 
-    events.audit_request(type);
-    if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
-
     try {
       const attempt = leadAttempt(JSON.stringify(payload), attemptRef.current);
       attemptRef.current = attempt;
@@ -45,7 +42,9 @@ export default function LeadMagnetForm({ type }: Props) {
         body: attempt.body,
       });
 
-      if (res.ok) {
+      if (res.ok && (await res.json()).success === true) {
+        events.audit_request(type);
+        if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
         router.push(`/thank-you?type=${type}`);
       } else {
         setError('Something went wrong. Please call us at (386) 316-4008.');
@@ -105,7 +104,7 @@ export default function LeadMagnetForm({ type }: Props) {
             </div>
           </div>
         )}
-        {error && <p className="text-[13px] text-red-500 font-medium">{error}</p>}
+        {error && <p role="alert" className="text-[13px] text-red-500 font-medium">{error}</p>}
         <button
           type="submit"
           disabled={submitting}

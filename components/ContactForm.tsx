@@ -5,7 +5,7 @@ import { FormEvent, useRef, useState } from 'react';
 import { events } from '@/lib/gtag';
 import { leadAttempt, type LeadAttempt } from '@/lib/lead-request';
 
-export default function ContactForm() {
+export default function ContactForm({ initialService = '' }: { initialService?: string }) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -27,9 +27,6 @@ export default function ContactForm() {
       message:  formData.get('message') as string,
     };
 
-    events.form_submit(payload.service);
-    if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
-
     try {
       const attempt = leadAttempt(JSON.stringify(payload), attemptRef.current);
       attemptRef.current = attempt;
@@ -39,7 +36,9 @@ export default function ContactForm() {
         body: attempt.body,
       });
 
-      if (res.ok) {
+      if (res.ok && (await res.json()).success === true) {
+        events.form_submit(payload.service);
+        if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
         router.push('/thank-you');
       } else {
         setError('Something went wrong. Please call us at (386) 316-4008.');
@@ -75,7 +74,7 @@ export default function ContactForm() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="service" className="text-[12px] font-semibold text-dark block mb-1.5">What do you need?</label>
-            <select id="service" name="service" className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors text-muted">
+            <select id="service" name="service" defaultValue={initialService} className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors text-muted">
               <option value="">Select a service</option>
               <option>Custom Website</option>
               <option>Google Ads</option>
@@ -112,7 +111,7 @@ export default function ContactForm() {
             className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors resize-y"/>
         </div>
         {error && (
-          <p className="text-[13px] text-red-500 font-medium">{error}</p>
+          <p role="alert" className="text-[13px] text-red-500 font-medium">{error}</p>
         )}
         <button
           type="submit"

@@ -133,6 +133,17 @@ for (const scenario of scenarios) {
           assert.equal(await page.locator('main article').count(),4,'Four service catalog cards required');
           for(const route of ['/services/web-design','/services/google-ads','/services/seo','/services/ai-automation']) assert.ok(await page.locator('main article a[href="'+route+'"]').isVisible(),'Service link missing '+route);
         }
+        if(path.startsWith('/work/next-level-')){
+          const capture=page.locator('[data-project-evidence] img');
+          await capture.scrollIntoViewIfNeeded();
+          await capture.evaluate(img=>img.decode());
+          assert.ok(await capture.evaluate(img=>img.naturalWidth>0),'Archived project image missing');
+        }
+        if(path==='/contact'){
+          await page.goto(base+'/contact?service=seo#contact-form',{waitUntil:'networkidle'});
+          assert.equal(await page.locator('select[name="service"]').inputValue(),'Local SEO','Service CTA prefill failed');
+          await page.goto(base+path,{waitUntil:'networkidle'});
+        }
         const footer=page.locator('footer');
         assert.ok(await footer.getByRole('link',{name:'Start your project',exact:true}).count(),'Footer primary action missing');
         assert.equal(await footer.locator('a[href="tel:+13863164008"]').count(),1,'Footer phone missing');

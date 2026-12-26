@@ -252,3 +252,17 @@ test('readiness fails closed for missing live outbox configuration', () => {
   try { assert.equal(GET().status,503); }
   finally { process.env.LEAD_OUTBOX_KEY=key; }
 });
+
+test('guided assistant does not publish unsupported pricing or guarantees', () => {
+  const { generateResponse } = require('../lib/chat/config.ts');
+  const conversation = {id:'synthetic',messages:[],status:'active',createdAt:0,updatedAt:0};
+  for (const query of ['website pricing','how long does a website take','reviews','google ads pricing','how much does automation cost','payment plan','seo guarantee']) {
+    const result = generateResponse(query, conversation);
+    assert.ok(result.message.content.length > 20);
+    assert.doesNotMatch(result.message.content,/100% Client Retention|7-day average|\$497|\$1,500|50\/50|40-80%/);
+  }
+  const declined = generateResponse('not interested', {...conversation,messages:Array.from({length:5},()=>({role:'user',content:'test',id:'x',timestamp:0}))});
+  assert.equal(declined.leadFormSuggested,false);
+  assert.equal(declined.bookingSuggested,false);
+  assert.match(generateResponse('chatbot',conversation).message.content,/rules-based/);
+});

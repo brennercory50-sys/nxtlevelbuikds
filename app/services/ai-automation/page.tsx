@@ -57,7 +57,7 @@ export default function AIAutomation() {
             Stop doing manually what a system can handle. We design and build AI-powered workflows that follow up on leads, book appointments, update your CRM, and request reviews — while you focus on the actual work.
           </p>
           <div className={immersive.serviceActions}>
-            <Link href="/contact" className="inline-flex items-center gap-2 bg-accent hover:bg-accent2 text-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(26,110,255,0.4)]">
+            <Link href="/contact?service=ai-automation#contact-form" className="inline-flex items-center gap-2 bg-accent hover:bg-accent2 text-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(26,110,255,0.4)]">
               Automate My Business ↗
             </Link>
             <Link href="/work" className="inline-flex items-center gap-2 bg-transparent hover:bg-white/10 text-white font-bold text-[14px] px-7 py-3.5 rounded-lg border border-white/30 transition-all">

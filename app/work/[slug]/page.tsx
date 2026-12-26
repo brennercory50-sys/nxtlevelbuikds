@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
+import styles from '@/components/immersive/immersive.module.css';
 import { notFound } from 'next/navigation';
 import { canonical, ogImage } from '@/lib/seo';
 import { projects, getProject } from '@/app/work/projects';
@@ -67,7 +69,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
       {/* ─── HERO ─── */}
-      <section className={`relative py-28 overflow-hidden bg-gradient-to-br ${project.bg}`}>
+      <section className={`relative py-10 sm:py-16 lg:py-24 overflow-hidden bg-gradient-to-br ${project.bg}`}>
         <div className="absolute inset-0 opacity-10">
           <svg width="100%" height="100%" viewBox="0 0 800 400" fill="none">
             <rect x="500" y="0" width="80" height="400" fill="white" rx="2" />
@@ -78,7 +80,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </div>
         <div className="container-site relative z-10">
           <Breadcrumb crumbs={[{ name: 'Home', href: '/' }, { name: 'Our Work', href: '/work' }, { name: project.title, href: `/work/${project.slug}` }]} />
-          <Link href="/work" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">
+          <Link href="/work" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/75 hover:text-white text-[12px] font-semibold mb-6 transition-colors">
             ← All Projects
           </Link>
           <div className="flex items-center gap-3 mb-4">
@@ -92,13 +94,26 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </h1>
           <div className="flex items-center gap-2 mb-10">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span className="text-white/50 text-[13px]">{project.location} · {project.industry}</span>
+            <span className="text-white/75 text-[13px]">{project.location} · {project.industry}</span>
           </div>
           {project.url && (
             <a href={project.url} target="_blank" rel="noopener" className="min-h-[44px] inline-flex items-center gap-1.5 -mt-6 mb-10 text-[13px] font-semibold text-white/80 hover:text-white underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors">
               Visit the live site ↗
             </a>
           )}
+          <div className={styles.caseEvidence}>
+            <div>
+              <p className={styles.kicker}>PROJECT EVIDENCE</p>
+              <h2 className="text-[24px] font-bold text-white mb-3">{project.result}</h2>
+              <p className="text-white/80 text-[14px] leading-relaxed mb-4">{project.desc}</p>
+              <p className="text-[#b9cfe5] text-[12px] leading-relaxed">Archived website capture. No unverified revenue, ranking or conversion figures.</p>
+              <Link href="/contact?service=web-design#contact-form" className="inline-flex min-h-[48px] items-center mt-4 px-5 rounded-lg bg-accent text-white font-bold text-[13px]">Discuss a similar project ↗</Link>
+            </div>
+            {project.image && <figure className={styles.caseCapture} data-project-evidence={project.slug}>
+              <Image src={project.image} alt={project.title+' archived '+(project.previewDevice==='phone'?'mobile':'desktop')+' website'} width={project.previewDevice==='phone'?390:1200} height={project.previewDevice==='phone'?844:720} className={styles.caseCaptureImage} sizes="(max-width: 900px) 90vw, 600px"/>
+              <figcaption>{project.previewDevice==='phone'?'Mobile':'Desktop'} archive / original project imagery</figcaption>
+            </figure>}
+          </div>
           <MetricsDisplay metrics={project.metrics} />
         </div>
       </section>
