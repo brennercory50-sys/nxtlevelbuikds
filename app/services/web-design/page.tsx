@@ -43,24 +43,24 @@ export default function WebDesign() {
   return (
     <main>
       {/* Hero */}
-      <section className="relative py-10 sm:py-16 lg:py-24 overflow-hidden">
+      <section className={`relative overflow-hidden ${immersive.compactServiceHero}`}>
         <HeroBackdrop />
-        <div className="container-site relative z-10 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-x-14 items-center">
-          <div>
-          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/70 hover:text-white text-[12px] font-semibold mb-3 sm:mb-6 transition-colors">
+        <div className={`container-site relative z-10 ${immersive.serviceHeroGrid}`}>
+          <div className={immersive.serviceIntro}>
+          <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/70 hover:text-white text-[12px] font-semibold mb-1 sm:mb-4 transition-colors">
             ← All Services
           </Link>
           <p className="hero-eyebrow">Web Design & Development</p>
-          <h1 className="text-[clamp(40px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
+          <h1 className="text-[clamp(36px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
             Websites That<br />Actually <span className="text-gradient-accent">Convert.</span>
           </h1>
-          <p className="text-white/75 text-[16px] leading-relaxed max-w-lg mt-5 mb-4">
+          <p className="text-white/80 text-[15px] sm:text-[16px] leading-relaxed max-w-lg mt-3 sm:mt-5 mb-3 sm:mb-4">
             Not another pretty template. Every site we build is custom-designed for your brand, engineered for speed, and optimized to turn visitors into leads and revenue.
           </p>
-          <p className="text-[14px] text-[#5b9bff] font-semibold mb-8">
+          <p className="text-[13px] sm:text-[14px] text-[#8ec5ff] font-semibold mb-4 sm:mb-8">
             Every project gets a fixed quote after a free call — no surprise invoices
           </p>
-          <div className="flex gap-3 flex-wrap">
+          <div className={immersive.serviceActions}>
             <Link href="/contact" className="inline-flex items-center gap-2 bg-accent hover:bg-accent2 text-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-all hover:-translate-y-0.5 shadow-[0_4px_20px_rgba(26,110,255,0.4)]">
               Start Your Project ↗
             </Link>
@@ -68,18 +68,19 @@ export default function WebDesign() {
               See Our Work ↗
             </Link>
           </div>
-          <div className="flex gap-3 flex-wrap mt-6 sm:mt-10">
+
+          </div>
+          <div className={`${immersive.photoScene} ${immersive.serviceVisual}`}>
+            <HeroPhoto src="/images/hero-desk-wide.webp" alt="Desk setup with a website open on the monitor" />
+            <div className={immersive.photoOverlay}><ServiceScene variant="web" /></div>
+          </div>
+          <div className={immersive.serviceStats}>
             {[['Custom', 'Design & Build'], ['90+', 'PageSpeed Target'], ['Direct', 'Founder Access']].map(([n, l]) => (
-              <div key={l} className="bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl px-4 py-3">
+              <div key={l} className={immersive.serviceStat}>
                 <div className="text-[22px] font-extrabold text-white leading-none">{n}</div>
                 <div className="text-[10px] font-semibold tracking-widest uppercase text-white/70 mt-0.5">{l}</div>
               </div>
             ))}
-          </div>
-          </div>
-          <div className={immersive.photoScene}>
-            <HeroPhoto src="/images/hero-desk-wide.webp" alt="Desk setup with a website open on the monitor" />
-            <div className={immersive.photoOverlay}><ServiceScene variant="web" /></div>
           </div>
         </div>
       </section>

@@ -125,6 +125,10 @@ for (const scenario of scenarios) {
           const diagram=page.locator('[data-service-scene]');
           assert.equal(await diagram.count(),1,'Unique service diagram missing');
           assert.ok(await diagram.isVisible(),'Service diagram invisible');
+          if(scenario.name==='iphone-webkit'||scenario.name==='iphone-large'){
+            const position=await diagram.evaluate(el=>({top:el.getBoundingClientRect().top,viewport:innerHeight}));
+            assert.ok(position.top < position.viewport*.88,'Service illustration starts below usable initial screen: '+JSON.stringify(position));
+          }
           const stages=diagram.getByRole('button');
           assert.equal(await stages.count(),3,'Interactive stage count');
           const original=await diagram.locator('[aria-live="polite"]').innerText();
