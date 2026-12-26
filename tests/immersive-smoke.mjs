@@ -84,20 +84,36 @@ for (const scenario of scenarios) {
           }else if(scenario.name==='desktop'){
             const pause=page.getByRole('button',{name:'Pause background video',exact:true});
             const play=page.getByRole('button',{name:'Play background video',exact:true});
+            const control=page.locator('[data-hero-video-control]');
             try {
               await video.waitFor({state:'attached',timeout:15000});
-              await pause.or(play).waitFor({state:'visible',timeout:15000});
+              await control.waitFor({state:'visible',timeout:15000});
+              await page.waitForFunction(()=>{const el=document.querySelector('main video');return el?.readyState>=2;},null,{timeout:20000});
+              // Observe actual media events; allow browser autoplay policy to
+              // require an explicit user click, but never fake media playback.
+              await page.waitForFunction(()=>document.querySelector('main video')?.paused===false,null,{timeout:3000}).catch(()=>{});
               if(await play.isVisible())await play.click();
-              await pause.waitFor({state:'visible',timeout:15000});
+              await pause.waitFor({state:'visible',timeout:20000});
+              const t=await video.evaluate(el=>el.currentTime);
+              await page.waitForFunction(start=>{const el=document.querySelector('main video');return el&&!el.paused&&Math.abs(el.currentTime-start)>.08;},t,{timeout:10000});
+              await pause.click();
+              await play.waitFor();
+              await page.waitForFunction(()=>document.querySelector('main video')?.paused===true);
+              const pausedAt=await video.evaluate(el=>el.currentTime);
+              await page.waitForTimeout(300);
+              assert.ok(Math.abs((await video.evaluate(el=>el.currentTime))-pausedAt)<.06,'Manual pause must stop video progress');
+              await play.click();
+              await pause.waitFor({state:'visible',timeout:20000});
+              const resumedAt=await video.evaluate(el=>el.currentTime);
+              await page.waitForFunction(start=>{const el=document.querySelector('main video');return el&&!el.paused&&Math.abs(el.currentTime-start)>.08;},resumedAt,{timeout:10000});
+              await page.evaluate(()=>window.scrollTo({top:Math.min(document.body.scrollHeight-innerHeight,innerHeight*2),behavior:'instant'}));
+              await page.waitForFunction(()=>document.querySelector('main video')?.paused===true,null,{timeout:10000});
+              await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+              await pause.waitFor({state:'visible',timeout:20000});
             } catch(e) {
-              entry.videoDiagnostics=await page.locator('main video').first().evaluate(el=>({src:el.getAttribute('src'),error:el.error?.message,networkState:el.networkState,readyState:el.readyState,paused:el.paused,canPlayMP4:el.canPlayType('video/mp4; codecs="avc1.42E01E"'),rect:el.getBoundingClientRect().toJSON(),connection:navigator.connection?.effectiveType}));
+              entry.videoDiagnostics=await page.locator('main video').first().evaluate(el=>({src:el.getAttribute('src'),error:el.error?.message,networkState:el.networkState,readyState:el.readyState,paused:el.paused,currentTime:el.currentTime,documentHidden:document.hidden,muted:el.muted,canPlayMP4:el.canPlayType('video/mp4; codecs="avc1.42E01E"'),rect:el.getBoundingClientRect().toJSON(),connection:navigator.connection?.effectiveType}));
               throw e;
             }
-            await pause.click();
-            await page.getByRole('button',{name:'Play background video',exact:true}).waitFor();
-            assert.equal(await video.evaluate(el=>el.paused),true);
-            await page.getByRole('button',{name:'Play background video',exact:true}).click();
-            await pause.waitFor();
           }
           if(scenario.name!=='desktop'){
             const menu=page.getByRole('button',{name:'Toggle menu'});

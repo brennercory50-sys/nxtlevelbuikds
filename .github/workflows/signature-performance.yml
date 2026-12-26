@@ -5,6 +5,10 @@ on:
     paths:
       - 'tests/lighthouse-benchmark.mjs'
       - 'tests/lighthouse-gateway.mjs'
+      - 'components/HeroVideo.tsx'
+      - 'components/immersive/**'
+      - 'app/services/web-design/page.tsx'
+      - 'app/page.tsx'
       - '.github/workflows/signature-performance.yml'
   workflow_dispatch:
 permissions:

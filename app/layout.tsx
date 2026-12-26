@@ -159,6 +159,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Navbar />
+        {process.env.NEXT_PUBLIC_NXT_PREVIEW === '1' && (
+          <aside aria-label="Website preview notice" className="bg-[#15283c] border-b border-[#43617c] text-[#d8e8f5] text-center text-[12px] px-4 py-2">
+            Design preview — forms do not send live inquiries. <a href="https://www.nxtlevelbuilds.com" className="font-semibold underline underline-offset-2">Visit current website</a>.
+          </aside>
+        )}
         {children}
         <Footer />
         <MobileBar />
