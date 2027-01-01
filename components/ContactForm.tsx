@@ -57,18 +57,18 @@ export default function ContactForm({ initialService = '' }: { initialService?: 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="name" className="text-[12px] font-semibold text-dark block mb-1.5">Full Name *</label>
-            <input id="name" name="name" required type="text" placeholder="Enter your name"
+            <input id="name" name="name" required type="text" autoComplete="name" placeholder="Enter your name"
               className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors"/>
           </div>
           <div>
             <label htmlFor="phone" className="text-[12px] font-semibold text-dark block mb-1.5">Phone Number *</label>
-            <input id="phone" name="phone" required type="tel" placeholder="(386) 555-0100"
+            <input id="phone" name="phone" required type="tel" autoComplete="tel" placeholder="(386) 555-0100"
               className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors"/>
           </div>
         </div>
         <div>
           <label htmlFor="email" className="text-[12px] font-semibold text-dark block mb-1.5">Email Address *</label>
-          <input id="email" name="email" required type="email" placeholder="Enter your email"
+          <input id="email" name="email" required type="email" autoComplete="email" placeholder="Enter your email"
             className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors"/>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

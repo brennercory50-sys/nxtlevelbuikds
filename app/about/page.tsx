@@ -93,11 +93,11 @@ export default function About() {
               Let's Talk →
             </Link>
           </div>
-          <div className="bg-[#f8f9fc] rounded-2xl p-8 border border-[#e5e7eb]">
+          <div className="bg-[#f8f9fc] rounded-2xl p-5 sm:p-8 border border-[#e5e7eb]">
             <div className="grid grid-cols-2 gap-4">
               {[['Local','Daytona Beach'],['Direct','Founder access'],['Custom','Design & build'],['FL','Based']].map(([n,l]) => (
-                <div key={l} className="rounded-xl p-5 bg-white border border-[#e5e7eb]">
-                  <div className="text-[32px] font-extrabold text-accent leading-none">{n}</div>
+                <div key={l} className="min-w-0 rounded-xl p-4 sm:p-5 bg-white border border-[#e5e7eb]">
+                  <div className="text-[24px] sm:text-[32px] font-extrabold text-accent leading-none">{n}</div>
                   <div className="text-[11px] tracking-widest uppercase mt-2 text-muted font-semibold">{l}</div>
                 </div>
               ))}

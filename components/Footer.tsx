@@ -28,6 +28,10 @@ const locations = [
   { label: 'Web Design DeLand', href: '/services/web-design-deland' },
   { label: 'Web Design Deltona', href: '/services/web-design-deltona' },
   { label: 'Web Design Edgewater', href: '/services/web-design-edgewater' },
+  { label: 'Web Design DeBary', href: '/services/web-design-debary' },
+  { label: 'Web Design Orange City', href: '/services/web-design-orange-city' },
+  { label: 'Web Design South Daytona', href: '/services/web-design-south-daytona' },
+  { label: 'Web Design Holly Hill', href: '/services/web-design-holly-hill' },
   { label: 'Web Design Palm Coast', href: '/services/web-design-palm-coast' },
 ];
 
@@ -101,12 +105,13 @@ export default function Footer() {
               <li><a href="tel:+13863164008" className={styles.footerLink}>(386) 316-4008</a></li>
               <li>Daytona Beach, FL</li>
             </ul>
-            <Link href="/coaster" className={styles.footerLink}>Free business ideas ↗</Link>
+            {/* Served by a separate service, so never prefetch it as a page of this app. */}
+            <Link href="/coaster" prefetch={false} className={styles.footerLink}>Free business ideas ↗</Link>
           </div>
         </div>
 
         <div className="border-t pt-6 flex flex-col md:flex-row justify-between items-center gap-3" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
-          <p className="text-[11px]" style={{ color: '#b4c8da' }}>© 2026 NXT Level Builds. All rights reserved.</p>
+          <p className="text-[11px]" style={{ color: '#b4c8da' }}>© {new Date().getFullYear()} NXT Level Builds. All rights reserved. <Link href="/privacy" className="underline underline-offset-2 hover:text-white">Privacy Policy</Link></p>
           <Link href="/contact" className="text-[11px] text-[#5b9bff] hover:underline">Start a project →</Link>
         </div>
       </div>

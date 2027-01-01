@@ -120,7 +120,7 @@
 .stageIndex{position:absolute;top:5%;right:4%;display:flex;gap:10px;align-items:center;color:#c1dcff;font-size:10px;letter-spacing:.12em}
 .stageIndex i{display:block;width:32px;height:1px;background:#92caff}
 .founderSection{background:radial-gradient(ellipse at 12% 45%,#24456b 0%,#0b1728 45%,#07101c 90%);border-top:1px solid #547eab;border-bottom:1px solid #274467}
-.founderSection .eyebrow,.portfolioSection .eyebrow{color:#a7d7ff}
+.founderSection :global(.eyebrow),.portfolioSection :global(.eyebrow){color:#a7d7ff}
 .founderSection .founderPhoto{border:1px solid #9fc7ee;box-shadow:0 8px 0 #142f4c,0 11px 0 #4f8bc7,0 27px 50px #0008,0 0 38px #3b8cff33}
 .founderSection .founderPhoto:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(135deg,#d3ecff25,transparent 30%,transparent 70%,#146de930)}
 .darkSection{background:radial-gradient(ellipse at 80% 20%,#17395f,transparent 55%),linear-gradient(180deg,#07101c,#0b1a2d 75%,#060e19)}
@@ -252,7 +252,7 @@
 .trustStrip svg{stroke:#8ec6ff}
 .processSection{background:linear-gradient(180deg,#0a1523,#101e30);border-top:1px solid #35516d}
 .processSection .lightTitle{color:#f2f7ff}
-.processSection .lightTitle span,.processSection .eyebrow{color:#a3d6ff}
+.processSection .lightTitle span,.processSection :global(.eyebrow){color:#a3d6ff}
 .processCard{padding:24px;border-radius:14px;background:linear-gradient(145deg,#1e334b,#101d30);border:1px solid #395772;box-shadow:0 5px 0 #0a1422}
 .processCard :global(.step-numeral){color:#94caff}
 @media(max-width:767px){
@@ -400,3 +400,7 @@
 .caseCaptureImage{display:block;width:auto;max-width:100%;height:auto;max-height:420px;object-fit:contain;border:1px solid #8ba3bb;border-radius:10px;background:#081421;box-shadow:0 8px 20px #0006}
 .caseCapture figcaption{font-size:11px;color:#b8d0e7;text-align:center}
 @media(max-width:900px){.caseEvidence{grid-template-columns:minmax(0,1fr);padding:16px;margin-bottom:18px}.caseCaptureImage{max-height:330px}}
+
+/* Line the hero copy up with the 1200px page container; the 3D stage keeps the
+   extra room on the right. */
+@media(min-width:1201px){.signatureHome .heroLayout{max-width:none;padding-left:calc((100vw - 1200px)/2 + 48px);padding-right:max(48px,calc((100vw - 1440px)/2 + 48px))}}

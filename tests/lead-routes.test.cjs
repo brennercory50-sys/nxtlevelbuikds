@@ -282,3 +282,20 @@ test('without any outbox configured, owner leads send directly and still report 
   const { GET } = require('../app/api/readiness/route.ts');
   assert.equal(GET().status, 200);
 });
+
+test('website field accepts a bare domain and still rejects junk', () => {
+  const { leadSchema } = require('../lib/schemas.ts');
+  const parse = website => leadSchema.safeParse({ name: 'Synthetic Test', email: 'test@example.test', website, type: 'website-audit' });
+  assert.equal(parse('example.test').data.website, 'https://example.test');
+  assert.equal(parse(' www.example.test/path ').data.website, 'https://www.example.test/path');
+  assert.equal(parse('example.test:8080').data.website, 'https://example.test:8080');
+  assert.equal(parse('http://example.test').data.website, 'http://example.test');
+  assert.equal(parse('').data.website, '');
+  assert.equal(parse('not a website').success, false);
+});
+
+test('no retired package prices or invented offer values are published', () => {
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.doesNotMatch(read('public/llms.txt'), /\$\s?\d/);
+  assert.doesNotMatch(read('lib/exit-intent.ts'), /\$\d/);
+});

@@ -60,7 +60,7 @@ export default function LeadForm({ onSubmit, onSkip, loading, form, setForm, fai
           <input
             value={form.name}
             onChange={e => { setForm(f => ({ ...f, name: e.target.value })); setErrors(p => ({ ...p, name: undefined })); }}
-            placeholder="Your name *"
+            placeholder="Your name *" aria-label="Your name" autoComplete="name"
             className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
           />
           {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
@@ -69,7 +69,7 @@ export default function LeadForm({ onSubmit, onSkip, loading, form, setForm, fai
           <input
             value={form.company}
             onChange={e => setForm(f => ({ ...f, company: e.target.value }))}
-            placeholder="Company name"
+            placeholder="Company name" aria-label="Company name" autoComplete="organization"
             className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
           />
         </div>
@@ -81,7 +81,7 @@ export default function LeadForm({ onSubmit, onSkip, loading, form, setForm, fai
             type="email"
             value={form.email}
             onChange={e => { setForm(f => ({ ...f, email: e.target.value })); setErrors(p => ({ ...p, email: undefined })); }}
-            placeholder="Email *"
+            placeholder="Email *" aria-label="Email" autoComplete="email"
             className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
           />
           {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
@@ -90,7 +90,7 @@ export default function LeadForm({ onSubmit, onSkip, loading, form, setForm, fai
           <input
             value={form.phone}
             onChange={e => { setForm(f => ({ ...f, phone: e.target.value })); setErrors(p => ({ ...p, phone: undefined })); }}
-            placeholder="Phone *"
+            placeholder="Phone *" aria-label="Phone" autoComplete="tel"
             className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
           />
           {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone}</p>}
@@ -101,7 +101,7 @@ export default function LeadForm({ onSubmit, onSkip, loading, form, setForm, fai
         <input
           value={form.website}
           onChange={e => setForm(f => ({ ...f, website: e.target.value }))}
-          placeholder="Website URL (optional)"
+          placeholder="Website URL (optional)" aria-label="Website URL (optional)" autoComplete="url"
           className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 placeholder-[#6b7280] border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors"
         />
       </div>
@@ -109,6 +109,7 @@ export default function LeadForm({ onSubmit, onSkip, loading, form, setForm, fai
       <div className="grid grid-cols-2 gap-2">
         <div>
           <select
+            aria-label="Budget"
             value={form.budget || ''}
             onChange={e => { setForm(f => ({ ...f, budget: Number(e.target.value) })); setErrors(p => ({ ...p, budget: undefined })); }}
             className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors appearance-none"
@@ -125,6 +126,7 @@ export default function LeadForm({ onSubmit, onSkip, loading, form, setForm, fai
         </div>
         <div>
           <select
+            aria-label="Business type"
             value={form.businessType}
             onChange={e => { setForm(f => ({ ...f, businessType: e.target.value })); setErrors(p => ({ ...p, businessType: undefined })); }}
             className="w-full bg-[#1a1d24] text-white text-base sm:text-sm rounded-lg px-3 py-2.5 border border-[#2a2d35] focus:border-[#1a6eff] focus:outline-none transition-colors appearance-none"

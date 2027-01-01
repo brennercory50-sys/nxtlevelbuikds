@@ -1,6 +1,12 @@
 import { z } from 'zod';
 
-const urlOrEmpty = z.string().max(1000).optional().default('').refine((v) => {
+// People type "mybusiness.com". Add the scheme rather than reject the lead.
+export function normalizeWebsite(value: string): string {
+  const v = value.trim();
+  return !v || /^[a-z][a-z\d+.-]*:(?!\d)/i.test(v) ? v : `https://${v}`;
+}
+
+const urlOrEmpty = z.string().max(1000).optional().default('').transform(normalizeWebsite).refine((v) => {
   if (!v) return true;
   try {
     new URL(v);
