@@ -94,7 +94,7 @@ try{
   await sleep(250);
   await evaluate("document.querySelector('input[placeholder=\"Your name\"]').closest('form').requestSubmit();true");
   await waitFor("[...document.querySelectorAll('[role=\"alert\"]')].some(e=>e.textContent.includes(\"couldn't confirm your request\"))",'exit form provider error');
-  assert.equal(await evaluate("document.body.innerText.includes(\"You're on the List!\")"),false);
+  assert.equal(await evaluate("document.body.innerText.includes('Request Received')"),false);
   assert.equal(await evaluate("document.querySelector('input[placeholder=\"Your email\"]').value"),'test@example.test');
   console.log('PASS real Chromium exit-intent failure never shows success');
   assert.deepEqual(exceptions,[],'Unexpected browser runtime exceptions');

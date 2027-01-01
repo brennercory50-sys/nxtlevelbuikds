@@ -171,7 +171,7 @@ export default function ExitIntentPopup() {
                 className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/60 outline-none transition-colors"
               />
 
-              {submitError && <p role="alert" className="text-[13px] text-red-300">We couldn&apos;t send your request. Please retry or call <a className="underline" href="tel:+13863164008">(386) 316-4008</a>.</p>}
+              {submitError && <p role="alert" className="text-[13px] text-red-300">We couldn&apos;t confirm your request. Please retry or call <a className="underline" href="tel:+13863164008">(386) 316-4008</a>.</p>}
               <button type="submit" disabled={submitting}
                 className="w-full bg-accent hover:bg-accent2 disabled:opacity-50 text-white font-bold text-[14px] rounded-xl px-6 py-3.5 transition-colors mt-1"
               >
