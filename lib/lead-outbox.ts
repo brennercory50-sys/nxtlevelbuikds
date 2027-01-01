@@ -31,6 +31,10 @@ function config(): Config {
   return { dir, encryptionKey };
 }
 
+export function outboxConfigured(): boolean {
+  return Boolean(process.env.LEAD_OUTBOX_DIR || process.env.LEAD_OUTBOX_KEY);
+}
+
 export function leadOutboxReady(): boolean {
   try { config(); return true; } catch { return false; }
 }

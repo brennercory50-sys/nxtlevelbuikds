@@ -266,3 +266,19 @@ test('guided assistant does not publish unsupported pricing or guarantees', () =
   assert.equal(declined.bookingSuggested,false);
   assert.match(generateResponse('chatbot',conversation).message.content,/rules-based/);
 });
+
+test('without any outbox configured, owner leads send directly and still report failures', async () => {
+  useOutbox();
+  const { sendLeadEmail } = require('../lib/lead-email.ts');
+  delete process.env.LEAD_OUTBOX_DIR;
+  delete process.env.LEAD_OUTBOX_KEY;
+  process.env.RESEND_API_KEY = 'synthetic-test-only';
+  const email = { from: 'x@example.test', to: 'y@example.test', subject: 'Synthetic', text: 'Direct' };
+  calls = []; outcomes = [accepted];
+  await sendLeadEmail(email, 'lead/contact/direct-send-test/owner');
+  assert.equal(calls.length, 1);
+  outcomes = [rejected];
+  await assert.rejects(sendLeadEmail(email, 'lead/contact/direct-fail-test/owner'));
+  const { GET } = require('../app/api/readiness/route.ts');
+  assert.equal(GET().status, 200);
+});
