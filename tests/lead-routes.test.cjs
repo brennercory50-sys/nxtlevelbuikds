@@ -299,3 +299,26 @@ test('no retired package prices or invented offer values are published', () => {
   assert.doesNotMatch(read('public/llms.txt'), /\$\s?\d/);
   assert.doesNotMatch(read('lib/exit-intent.ts'), /\$\d/);
 });
+
+test('LEAD_FORWARD_TO copies owner notifications on every form, never visitor emails', async () => {
+  process.env.LEAD_FORWARD_TO = ' owner-copy@example.test ';
+  try {
+    for (const [name, handler, body, count] of routes) {
+      const result = await submit(handler, body, Array(count).fill(accepted));
+      assert.equal(result.status, 200, name);
+      assert.deepEqual(result.calls[0].payload.to, ['hello@nxtlevelbuilds.com', 'owner-copy@example.test'], name);
+      if (count === 2) assert.equal(result.calls[1].payload.to, 'test@example.test', name);
+      assert.ok(!JSON.stringify(result.body).includes('owner-copy'), name);
+    }
+  } finally { delete process.env.LEAD_FORWARD_TO; }
+});
+test('an invalid LEAD_FORWARD_TO is ignored and the lead still sends', async () => {
+  for (const value of ['not-an-email', 'a@example.test,b@example.test']) {
+    process.env.LEAD_FORWARD_TO = value;
+    try {
+      const result = await submit(contact, contactBody, [accepted]);
+      assert.equal(result.status, 200);
+      assert.equal(result.calls[0].payload.to, 'hello@nxtlevelbuilds.com');
+    } finally { delete process.env.LEAD_FORWARD_TO; }
+  }
+});

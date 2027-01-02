@@ -10,9 +10,23 @@ export function leadEmailKey(req: Request, scope: string): string {
   return `lead/${scope}/${id}`;
 }
 
+// Optional private copy of owner notifications. Set it only in the hosting
+// environment, never in the repository. It never applies to visitor emails.
+function withForward(email: CreateEmailOptions): CreateEmailOptions {
+  const forward = process.env.LEAD_FORWARD_TO?.trim();
+  if (!forward) return email;
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(forward)) {
+    console.warn('LEAD_FORWARD_TO is not a single email address; ignoring it');
+    return email;
+  }
+  const to = Array.isArray(email.to) ? email.to : [email.to];
+  return to.includes(forward) ? email : { ...email, to: [...to, forward] };
+}
+
 export async function sendLeadEmail(email: CreateEmailOptions, idempotencyKey: string): Promise<void> {
   // Never use real email credentials in a local or audit deployment.
   if (process.env.RAILWAY_ENVIRONMENT_NAME !== 'production' || process.env.RAILWAY_GIT_BRANCH !== 'master') throw new Error('Lead email unavailable outside production');
+  if (idempotencyKey.endsWith('/owner')) email = withForward(email);
   // The encrypted outbox is used once its volume and key are configured. A partly
   // configured outbox still fails closed; without one, owner leads send directly.
   if (idempotencyKey.endsWith('/owner') && outboxConfigured()) return deliverOwnerLead(email, idempotencyKey, sendProviderEmail);
