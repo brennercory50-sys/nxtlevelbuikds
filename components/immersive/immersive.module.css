@@ -400,3 +400,8 @@
 .caseCaptureImage{display:block;width:auto;max-width:100%;height:auto;max-height:420px;object-fit:contain;border:1px solid #8ba3bb;border-radius:10px;background:#081421;box-shadow:0 8px 20px #0006}
 .caseCapture figcaption{font-size:11px;color:#b8d0e7;text-align:center}
 @media(max-width:900px){.caseEvidence{grid-template-columns:minmax(0,1fr);padding:16px;margin-bottom:18px}.caseCaptureImage{max-height:330px}}
+
+/* Hero: real work beside the headline on desktop; message only on phones. */
+.heroWork{position:relative;min-width:0;margin:0}
+@media(max-width:900px){.heroWork{display:none}.signatureHome .heroLayout{grid-template-columns:minmax(0,1fr)}.videoControl{top:6px;left:auto;right:10px}}
+@media(max-width:900px){.signatureHome .heroLayout{padding-top:60px}}

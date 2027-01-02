@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { canonical, ogImage } from '@/lib/seo';
 import { projects } from '@/app/work/projects';
 import HeroVideo from '@/components/HeroVideo';
-import { ChromeHero, IntelligenceSphere, DeviceShowcase } from '@/components/immersive/NxtScenes';
+import HeroWork from '@/components/HeroWork';
+import { IntelligenceSphere, DeviceShowcase } from '@/components/immersive/NxtScenes';
 import immersive from '@/components/immersive/immersive.module.css';
 import Reviews from '@/components/Reviews';
 import { cityLinks } from '@/lib/cities';
@@ -68,9 +69,8 @@ export default function Home() {
           </h1>
 
           <p className="text-[16px] md:text-[17px] text-white/75 leading-relaxed max-w-xl mb-7">
-            Custom websites, local SEO, Google Ads and AI automation for contractors and service businesses across Daytona Beach and Volusia County.
+            Custom websites, local SEO, Google Ads and AI automation for contractors and service businesses across Daytona Beach and Volusia County. Built by one local person, live in about a week.
           </p>
-
 
           {/* CTAs — phone is a first-class action, not a footnote */}
           <div className={`flex flex-col sm:flex-row gap-3 sm:flex-wrap sm:items-center ${immersive.heroActions}`}>
@@ -106,7 +106,7 @@ export default function Home() {
             </p>
           </div>
           </div>
-          <ChromeHero />
+          <HeroWork />
         </div>
 
         {/* Stats bar */}

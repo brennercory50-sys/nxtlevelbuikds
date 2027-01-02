@@ -177,11 +177,10 @@ for (const scenario of scenarios) {
           await selectedImage.evaluate(img=>img.decode());
           assert.ok(await page.getByRole('heading',{name:'Next Level Screening',exact:true}).count());
           assert.equal(await page.getByRole('link',{name:'View project →',exact:true}).getAttribute('href'),'/work/next-level-screening');
-          if(scenario.name==='desktop'){
-            await page.evaluate(()=>window.scrollTo(0,0));
-            await page.locator('canvas[data-variant="chrome"][data-ready="true"]').waitFor({state:'attached',timeout:12000});
-            entry.webglChromeReady=true;
-          }
+          // The hero shows real project captures on wide screens only.
+          const heroWork=page.locator('main figure').filter({hasText:'Real sites I built'});
+          await page.evaluate(()=>window.scrollTo(0,0));
+          assert.equal(await heroWork.isVisible(),page.viewportSize().width>900);
           if(scenario.options.reducedMotion==='reduce'){
             assert.equal(await page.locator('canvas[data-ready="true"]').count(),0);
           }
