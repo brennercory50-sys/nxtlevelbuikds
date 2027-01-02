@@ -247,6 +247,57 @@
       "dependencies": [
         "project-recovery"
       ]
+    },
+    {
+      "id": "social-publishing",
+      "description": "Schedule, verify, repair and refill organic posts in Buffer and Metricool",
+      "path": ".agents/skills/social-publishing/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local",
+      "blob_sha": "8dd3514c415e8d5981977339850f2a3c4a2210ae",
+      "verified_readable": true,
+      "trigger": "Schedule, verify, repair and refill organic posts in Buffer and Metricool",
+      "dependencies": [
+        "social-copy-leads"
+      ]
+    },
+    {
+      "id": "social-creative",
+      "description": "Make cinematic 3D stills and short vertical reels with free tools",
+      "path": ".agents/skills/social-creative/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local",
+      "blob_sha": "2d5e22bb5e9563e2a7abca1ce7ae9393c7512dcc",
+      "verified_readable": true,
+      "trigger": "Make cinematic 3D stills and short vertical reels with free tools",
+      "dependencies": [
+        "creative-direction",
+        "brand-media"
+      ]
+    },
+    {
+      "id": "social-copy-leads",
+      "description": "Write owner-voiced captions, local search posts and tracked links",
+      "path": ".agents/skills/social-copy-leads/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local",
+      "blob_sha": "4f0dfc05a87f6f4bf5e5a2a6fd8571b1304b3aba",
+      "verified_readable": true,
+      "trigger": "Write owner-voiced captions, local search posts and tracked links",
+      "dependencies": [
+        "conversion-design"
+      ]
+    },
+    {
+      "id": "competitive-intelligence",
+      "description": "Study local competitors from public pages without copying them",
+      "path": ".agents/skills/competitive-intelligence/SKILL.md",
+      "origin": "NXT project-authored",
+      "status": "repository-local",
+      "blob_sha": "5b85013245b59ef451e2ec60be65097efcbb233b",
+      "verified_readable": true,
+      "trigger": "Study local competitors from public pages without copying them",
+      "dependencies": []
     }
   ],
   "verified_at": "2026-12-28",
