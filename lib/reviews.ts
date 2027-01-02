@@ -11,8 +11,6 @@ export type Review = {
 
 export const reviews: Review[] = [];
 
-// Swap this for the "Get more reviews" share link from Google Business Profile
-// (it looks like https://g.page/r/XXXX/review) so the button opens the review
-// form directly. Until then it opens a Google search for the business.
-export const GOOGLE_REVIEW_URL =
-  'https://www.google.com/search?q=NXT+Level+Builds+Daytona+Beach+FL+reviews';
+// Share link from Google Business Profile ("Ask for reviews"). Opens the review
+// form for NXT Level Builds directly.
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/Cb4f9R9czrS_EBM/review';
