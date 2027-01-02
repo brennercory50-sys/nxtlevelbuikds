@@ -65,3 +65,9 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Local results: tsc, eslint and next build pass; local crawl found every sitemap page except /coaster (separate service, not run locally) returning 200 with a matching canonical, one h1, valid JSON-LD and no duplicate titles.
 - Not verified: Google index status (needs URL Inspection) and physical devices. Older blog claims about client results need owner confirmation.
 - Rollback: revert this branch's merge commit.
+
+## 2027-01-02 - Homepage loading screen (branch claude/project-thread-w63726, not released)
+- Owner asked for a standout loading page. Replaces the retired IntroLoader design and restores it to the homepage, superseding the earlier "no blocking intro" note in INTEGRATION.md. Skills read: motion-design, performance, quality-engineering.
+- CSS-only 2.4s timeline over the server-rendered page: components/IntroLoader.tsx, components/IntroMark.tsx (logo traced to SVG), app/globals.css. Homepage only, once per session, skippable, off for reduced motion. /?intro replays it.
+- Not verified: physical iPhone/Android and Safari.
+- Rollback: remove <IntroLoader /> from app/page.tsx.
