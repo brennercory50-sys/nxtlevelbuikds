@@ -96,7 +96,7 @@ export function IntelligenceSphere() {
           </div>
           <p className={styles.modeDetail} aria-live="polite">{mode.description}</p>
           <Link href="/services/ai-automation" className={styles.sceneLink}>Explore AI automation →</Link>
-          <Link href="/coaster" className={styles.sceneLink}>Find ideas for your business →</Link>
+          <Link href="/coaster" prefetch={false} className={styles.sceneLink}>Find ideas for your business →</Link>
         </div>
       </div>
     </section>

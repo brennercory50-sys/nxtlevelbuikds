@@ -37,7 +37,7 @@ export default function ThankYou() {
           We Got Your Message.<br /><span className="text-accent">We&apos;ll Be in Touch Soon.</span>
         </h1>
         <p className="text-muted text-[15px] leading-relaxed mb-10 max-w-lg mx-auto">
-          A member of the NXT Level Builds team will reach out within 1 business day — usually the same day. Check your phone for a text from us too.
+          I&apos;ll get back to you personally within 1 business day — usually the same day.
         </p>
 
         {/* What happens next */}
@@ -45,7 +45,7 @@ export default function ThankYou() {
           <h2 className="font-bold text-[16px] text-dark mb-5 text-center">What Happens Next</h2>
           <div className="space-y-4">
             {[
-              { step: '01', title: 'We review your message', desc: 'We read every submission personally — no auto-responses, no form dumps.' },
+              { step: '01', title: 'We review your message', desc: 'Cory reads every submission personally.' },
               { step: '02', title: 'You hear from us within 1 business day', desc: 'Usually same day. We\'ll reach out by phone or email to set up a quick call.' },
               { step: '03', title: 'Free 30-minute strategy call', desc: 'We learn about your business, your goals, and what\'s getting in the way. No pitch, no pressure.' },
               { step: '04', title: 'Custom proposal', desc: "We put together a specific plan and quote for your situation — tailored to your market and your budget." },

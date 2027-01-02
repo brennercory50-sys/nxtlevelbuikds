@@ -30,6 +30,7 @@ const staticRoutes = [
   { url: `${base}/about`, priority: 0.7, changeFrequency: 'monthly' as const },
   { url: `${base}/faq`, priority: 0.6, changeFrequency: 'monthly' as const },
   { url: `${base}/blog`, priority: 0.7, changeFrequency: 'weekly' as const },
+  { url: `${base}/privacy`, priority: 0.2, changeFrequency: 'yearly' as const },
   { url: `${base}/free-website-audit`, priority: 0.6, changeFrequency: 'yearly' as const },
   { url: `${base}/free-seo-audit`, priority: 0.6, changeFrequency: 'yearly' as const },
 ];

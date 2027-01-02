@@ -1,6 +1,5 @@
-'use client';
 import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import HeroBackdrop from '@/components/HeroBackdrop';
 
 const faqSchema = {
@@ -10,8 +9,8 @@ const faqSchema = {
     { '@type': 'Question', name: 'How much does a website cost?', acceptedAnswer: { '@type': 'Answer', text: "Every project is custom, so you get a fixed quote after a free call, based on exactly what you need. You can pay upfront for a one-time build or spread it out with a monthly growth plan that covers hosting, updates and support." } },
     { '@type': 'Question', name: 'Do you charge monthly fees?', acceptedAnswer: { '@type': 'Answer', text: 'No — unless you want ongoing services like SEO management, Google Ads management, or monthly support. Every project is priced as a one-time build. You pay once, you own it forever.' } },
     { '@type': 'Question', name: 'Do you offer payment plans?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. We offer a 50/50 split (half upfront, half at launch), a 3-payment plan spread over 3 months, or a monthly retainer for ongoing work. All plans are 0% interest with no credit check required.' } },
-    { '@type': 'Question', name: 'What is included in the price?', acceptedAnswer: { '@type': 'Answer', text: 'Every package includes design mockups, custom development, mobile-first build, contact form setup, basic on-page SEO, and 30 days of post-launch support. Higher tiers include more pages, Google Ads setup, Google Business Profile optimization, and extended support.' } },
-    { '@type': 'Question', name: 'How long does it take to build a website?', acceptedAnswer: { '@type': 'Answer', text: 'Most Starter and Professional websites are live within 7 business days of design approval. Larger Growth builds typically take 10–14 days. Every project starts with design — you approve every page before we write a single line of code.' } },
+    { '@type': 'Question', name: 'What is included in the price?', acceptedAnswer: { '@type': 'Answer', text: 'Every project includes design mockups, custom development, mobile-first build, contact form setup, basic on-page SEO, and 30 days of post-launch support. Larger projects can add more pages, Google Ads setup, Google Business Profile optimization, and extended support.' } },
+    { '@type': 'Question', name: 'How long does it take to build a website?', acceptedAnswer: { '@type': 'Answer', text: 'Most small-business websites are live within 7 business days of design approval. Larger builds typically take 10–14 days. Every project starts with design — you approve every page before we write a single line of code.' } },
     { '@type': 'Question', name: 'What does the process look like?', acceptedAnswer: { '@type': 'Answer', text: 'Step 1: Discovery call (30 minutes) — we learn your goals and market. Step 2: Design mockups — you approve everything before build begins. Step 3: Build and integrate — clean code, forms, and tools wired up. Step 4: Launch and support — we handle deployment and stay available after go-live.' } },
     { '@type': 'Question', name: 'How many revisions are included?', acceptedAnswer: { '@type': 'Answer', text: "Unlimited design revisions during the design phase. We revise until you're completely happy with how the site looks and functions before we move to development. After launch, 30 days of post-launch adjustments are included." } },
     { '@type': 'Question', name: 'What do I need to provide to get started?', acceptedAnswer: { '@type': 'Answer', text: 'Business name, logo (if you have one), a description of your services, and any photos of your work or team. We handle copywriting, photography sourcing, and everything else. You can provide as much or as little as you have.' } },
@@ -33,13 +32,13 @@ const categories = [
       { q: 'How much does a website cost?', a: <>Every project is custom, so you get a fixed quote after a free call, based on exactly what you need. You can pay upfront for a one-time build or spread it out with a monthly growth plan that covers hosting, updates and support. <Link href="/contact" className="text-accent hover:underline">Get a custom quote →</Link></> },
       { q: 'Do you charge monthly fees?', a: "No — unless you want ongoing services like SEO management, Google Ads management, or monthly support. Every project is priced as a one-time build. You pay once, you own it forever." },
       { q: 'Do you offer payment plans?', a: 'Yes. We offer a 50/50 split (half upfront, half at launch), a 3-payment plan spread over 3 months, or a monthly retainer for ongoing work. All plans are 0% interest with no credit check required.' },
-      { q: 'What is included in the price?', a: 'Every package includes design mockups, custom development, mobile-first build, contact form setup, basic on-page SEO, and 30 days of post-launch support. Higher tiers include more pages, Google Ads setup, Google Business Profile optimization, and extended support.' },
+      { q: 'What is included in the price?', a: 'Every project includes design mockups, custom development, mobile-first build, contact form setup, basic on-page SEO, and 30 days of post-launch support. Larger projects can add more pages, Google Ads setup, Google Business Profile optimization, and extended support.' },
     ],
   },
   {
     title: 'Process & Timeline',
     items: [
-      { q: 'How long does it take to build a website?', a: 'Most Starter and Professional websites are live within 7 business days of design approval. Larger Growth builds typically take 10–14 days. Every project starts with design — you approve every page before we write a single line of code.' },
+      { q: 'How long does it take to build a website?', a: 'Most small-business websites are live within 7 business days of design approval. Larger builds typically take 10–14 days. Every project starts with design — you approve every page before we write a single line of code.' },
       { q: 'What does the process look like?', a: 'Step 1: Discovery call (30 minutes) — we learn your goals and market. Step 2: Design mockups — you approve everything before build begins. Step 3: Build and integrate — clean code, forms, and tools wired up. Step 4: Launch and support — we handle deployment and stay available after go-live.' },
       { q: 'How many revisions are included?', a: 'Unlimited design revisions during the design phase. We revise until you\'re completely happy with how the site looks and functions before we move to development. After launch, 30 days of post-launch adjustments are included.' },
       { q: 'What do I need to provide to get started?', a: 'Business name, logo (if you have one), a description of your services, and any photos of your work or team. We handle copywriting, photography sourcing, and everything else. You can provide as much or as little as you have.' },
@@ -65,25 +64,19 @@ const categories = [
   },
 ];
 
+// Native <details>: works without JavaScript, keeps every answer in the HTML
+// for search engines, and announces open/closed state to screen readers.
 function FaqItem({ q, a }: { q: string; a: string | ReactNode }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-[#e5e7eb] last:border-0">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-4 py-5 text-left"
-      >
+    <details className="group border-b border-[#e5e7eb] last:border-0">
+      <summary className="w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
         <span className="font-semibold text-[15px] text-dark leading-snug">{q}</span>
-        <span className={`flex-shrink-0 w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center text-accent transition-transform ${open ? 'rotate-180' : ''}`}>
+        <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center text-accent transition-transform group-open:rotate-180" aria-hidden="true">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </span>
-      </button>
-      {open && (
-        <div className="pb-5">
-          <div className="text-[14px] text-muted leading-relaxed">{a}</div>
-        </div>
-      )}
-    </div>
+      </summary>
+      <div className="pb-5 text-[14px] text-muted leading-relaxed">{a}</div>
+    </details>
   );
 }
 

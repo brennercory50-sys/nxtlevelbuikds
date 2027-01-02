@@ -1221,7 +1221,7 @@ export const posts: Post[] = [
     readTime: '6 min read',
     iconColor: '#ea580c',
     bg: '#fff7ed',
-    relatedService: { label: 'Pricing & Packages', href: '/pricing' },
+    relatedService: { label: 'Get a Custom Quote', href: '/contact' },
     metaTitle: 'DIY Website vs Hiring a Web Designer',
     metaDesc: "Is a DIY site on Wix or Squarespace really cheaper than hiring a designer? The true cost comparison, including what most people miss.",
     body: [
