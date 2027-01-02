@@ -65,3 +65,8 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Local results: tsc, eslint and next build pass; local crawl found every sitemap page except /coaster (separate service, not run locally) returning 200 with a matching canonical, one h1, valid JSON-LD and no duplicate titles.
 - Not verified: Google index status (needs URL Inspection) and physical devices. Older blog claims about client results need owner confirmation.
 - Rollback: revert this branch's merge commit.
+
+## 2027-01-02 - Form failure fallback (branch fix/form-email-fallback, not released)
+- Source: master e976b58. Skill read: lead-management.
+- Contact and audit forms now offer call and prefilled-email links when sending fails. This is a stopgap: Resend still rejects mail until the owner replaces the production API key.
+- Rollback: revert this branch's merge commit.

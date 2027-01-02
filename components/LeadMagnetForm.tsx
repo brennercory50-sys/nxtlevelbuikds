@@ -4,6 +4,8 @@ import { FormEvent, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { events } from '@/lib/gtag';
 import { leadAttempt, type LeadAttempt } from '@/lib/lead-request';
+import { leadMailto } from '@/lib/lead-fallback';
+import LeadFallback from '@/components/LeadFallback';
 
 interface Props {
   type: 'website-audit' | 'seo-audit';
@@ -13,6 +15,7 @@ export default function LeadMagnetForm({ type }: Props) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [mailto, setMailto] = useState('');
   const attemptRef = useRef<LeadAttempt | null>(null);
 
   const isWebsite = type === 'website-audit';
@@ -33,6 +36,11 @@ export default function LeadMagnetForm({ type }: Props) {
       type,
     };
 
+    setMailto(leadMailto(isWebsite ? 'Free website audit request' : 'Free SEO audit request', [
+      ['Name', payload.name], ['Phone', payload.phone], ['Email', payload.email], ['Website', formData.get('website') as string | null],
+      ['Business', formData.get('businessName') as string | null], ['City', formData.get('city') as string | null],
+    ]));
+
     try {
       const attempt = leadAttempt(JSON.stringify(payload), attemptRef.current);
       attemptRef.current = attempt;
@@ -47,11 +55,11 @@ export default function LeadMagnetForm({ type }: Props) {
         if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
         router.push(`/thank-you?type=${type}`);
       } else {
-        setError('Something went wrong. Please call us at (386) 316-4008.');
+        setError('Something went wrong and your message was not sent. Please call or email instead.');
         setSubmitting(false);
       }
     } catch {
-      setError('Network error. Please try again or call (386) 316-4008.');
+      setError('Network error. Your message may not have been sent. Please try again, call or email.');
       setSubmitting(false);
     }
   }
@@ -104,7 +112,7 @@ export default function LeadMagnetForm({ type }: Props) {
             </div>
           </div>
         )}
-        {error && <p role="alert" className="text-[13px] text-red-500 font-medium">{error}</p>}
+        {error && <LeadFallback message={error} mailto={mailto} />}
         <button
           type="submit"
           disabled={submitting}

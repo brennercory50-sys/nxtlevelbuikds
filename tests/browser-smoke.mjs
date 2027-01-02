@@ -83,6 +83,8 @@ try{
   await waitFor("!!document.querySelector('form #message')",'contact form');
   await evaluate("(()=>{for(const [id,value] of Object.entries({name:'Synthetic Test',phone:'555-0100',email:'test@example.test',message:'Synthetic browser failure test'})){document.getElementById(id).value=value;} document.querySelector('form:has(#message)').requestSubmit();return true})()");
   await waitFor("document.body.innerText.includes('Something went wrong')||document.body.innerText.includes('Network error')",'contact error');
+  const fallback=await evaluate("(()=>{const a=document.querySelector('[role=\"alert\"] a[href^=\"mailto:\"]');const m=document.querySelector('textarea[name=\"message\"]').value;return {mail:!!a,keepsMessage:!!a&&m.length>0&&decodeURIComponent(a.href).includes(m),call:!!document.querySelector('[role=\"alert\"] a[href^=\"tel:\"]')}})()");
+  assert.deepEqual(fallback,{mail:true,keepsMessage:true,call:true},'Failed contact form must offer call and email with the typed message');
   assert.equal(await evaluate("location.pathname"),'/contact');
   assert.equal(await evaluate("document.getElementById('email').value"),'test@example.test');
   console.log('PASS real Chromium contact failure stays on form and retains input');
