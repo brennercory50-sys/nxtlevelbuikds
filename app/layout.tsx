@@ -108,7 +108,6 @@ const schemaGraph = {
       founder: { '@type': 'Person', name: 'Cory Brenner' },
       sameAs: [
         'https://www.facebook.com/nxtlevelbuilds',
-        'https://www.linkedin.com/company/nxtlevelbuilds',
         'https://www.instagram.com/nxtlevelbuilds',
       ],
     },
@@ -124,7 +123,6 @@ const schemaGraph = {
       founder: { '@type': 'Person', name: 'Cory Brenner' },
       sameAs: [
         'https://www.facebook.com/nxtlevelbuilds',
-        'https://www.linkedin.com/company/nxtlevelbuilds',
         'https://www.instagram.com/nxtlevelbuilds',
       ],
       contactPoint: {

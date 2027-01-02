@@ -70,3 +70,7 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Source: master e976b58. Skill read: lead-management.
 - Contact and audit forms now offer call and prefilled-email links when sending fails. This is a stopgap: Resend still rejects mail until the owner replaces the production API key.
 - Rollback: revert this branch's merge commit.
+
+## Dead LinkedIn link removed (2027-01-02)
+- linkedin.com/company/nxtlevelbuilds does not exist. Removed the footer icon and both `sameAs` entries in `app/layout.tsx`. Restore all three if the owner creates the page.
+- Owner approved publishing this change once CI passes.
