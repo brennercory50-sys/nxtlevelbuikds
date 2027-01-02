@@ -32,8 +32,17 @@ const staticRoutes = [
   { url: `${base}/blog`, priority: 0.7, changeFrequency: 'weekly' as const },
   { url: `${base}/privacy`, priority: 0.2, changeFrequency: 'yearly' as const },
   { url: `${base}/free-website-audit`, priority: 0.6, changeFrequency: 'yearly' as const },
+  { url: `${base}/coaster`, priority: 0.5, changeFrequency: 'monthly' as const },
   { url: `${base}/free-seo-audit`, priority: 0.6, changeFrequency: 'yearly' as const },
 ];
+
+// Real content-change dates for pages that were substantially rewritten.
+const updated: Record<string, string> = {
+  '/services/seo': '2027-01-01',
+  '/services/web-design': '2027-01-01',
+  '/services/web-design-for-contractors': '2027-01-01',
+  '/free-website-audit': '2027-01-01',
+};
 
 const workSlugs = projects.map(p => p.slug);
 
@@ -56,7 +65,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
-    ...staticRoutes.map(r => (r.url === `${base}/blog` ? { ...r, lastModified: latestPost } : r)),
+    ...staticRoutes.map(r => {
+      const lastModified = r.url === `${base}/blog` ? latestPost : updated[r.url.slice(base.length)];
+      return lastModified ? { ...r, lastModified } : r;
+    }),
     ...blogRoutes,
     ...workRoutes,
   ];

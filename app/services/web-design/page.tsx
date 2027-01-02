@@ -2,23 +2,24 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
+import TradeGuides from '@/components/TradeGuides';
 import ServiceScene from '@/components/immersive/ServiceScene';
 import HeroPhoto from '@/components/HeroPhoto';
 import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
-  title: 'Custom Web Design in Daytona Beach, FL',
-  description: 'Custom web design and development in Daytona Beach, FL. Fast-loading, mobile-first websites built to convert visitors into leads.',
+  title: 'Daytona Beach Web Design & Development',
+  description: 'Daytona Beach web design and website development for local businesses. Custom, fast, mobile-first sites and online stores, built by one local person.',
   alternates: { canonical: canonical('/services/web-design') },
   openGraph: {
-    title: 'Custom Web Design in Daytona Beach, FL',
-    description: 'Custom web design and development in Daytona Beach, FL. Fast-loading, mobile-first websites built to convert visitors into leads.',
+    title: 'Daytona Beach Web Design & Development',
+    description: 'Daytona Beach web design and website development for local businesses. Custom, fast, mobile-first sites and online stores, built by one local person.',
     images: [ogImage()],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Web Design in Daytona Beach, FL',
-    description: 'Custom web design and development in Daytona Beach, FL. Fast-loading, mobile-first websites built to convert visitors into leads.',
+    title: 'Daytona Beach Web Design & Development',
+    description: 'Daytona Beach web design and website development for local businesses. Custom, fast, mobile-first sites and online stores, built by one local person.',
   },
 };
 
@@ -50,9 +51,9 @@ export default function WebDesign() {
           <Link href="/services" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/70 hover:text-white text-[12px] font-semibold mb-1 sm:mb-4 transition-colors">
             ← All Services
           </Link>
-          <p className="hero-eyebrow">Web Design & Development</p>
+          <p className="hero-eyebrow">Web Design &amp; Development</p>
           <h1 className="text-[clamp(36px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
-            Websites That<br />Actually <span className="text-gradient-accent">Convert.</span>
+            Daytona Beach<br />Web Design <span className="text-gradient-accent">That Converts.</span>
           </h1>
           <p className="text-white/80 text-[15px] sm:text-[16px] leading-relaxed max-w-lg mt-3 sm:mt-5 mb-3 sm:mb-4">
             Not another pretty template. Every site we build is custom-designed for your brand, engineered for speed, and optimized to turn visitors into leads and revenue.
@@ -122,6 +123,27 @@ export default function WebDesign() {
           </div>
         </div>
       </section>
+
+      {/* Local */}
+      <section className="bg-white py-20">
+        <div className="container-site max-w-3xl">
+          <h2 className="section-title text-[clamp(24px,3vw,34px)] mb-5">A Website Designer <span className="text-accent">Based in Daytona Beach.</span></h2>
+          <p className="text-[15px] text-muted leading-relaxed mb-4">
+            I&apos;m Cory, and I design and build each site myself. You talk to the person doing the work, from the first call through launch and after. If meeting in person helps, I&apos;m local.
+          </p>
+          <p className="text-[15px] text-muted leading-relaxed mb-4">
+            What your site needs depends on who your customers are. A beachside restaurant needs hours, a menu and directions that load instantly for someone standing on A1A. A contractor serving Port Orange and Ormond Beach needs a clear page for each job and an easy way to ask for an estimate. A shop might need{' '}
+            <Link href="/blog/ecommerce-website-daytona-beach" className="text-accent font-semibold hover:underline">an online store</Link>, or might only need a good order form.
+          </p>
+          <p className="text-[15px] text-muted leading-relaxed">
+            Already have a website? I&apos;ll tell you if it can be improved instead of replaced. And if we do rebuild it, the pages that bring you visitors today are kept or redirected, so you don&apos;t start over on Google. You can also see{' '}
+            <Link href="/services/web-design-for-contractors" className="text-accent font-semibold hover:underline">contractor website design</Link> and{' '}
+            <Link href="/services/seo" className="text-accent font-semibold hover:underline">Daytona Beach SEO</Link>.
+          </p>
+        </div>
+      </section>
+
+      <TradeGuides title="Website Guides" slugs={['website-redesign-without-losing-seo', 'ecommerce-website-daytona-beach', 'website-audit-checklist', 'diy-website-vs-hiring-agency', 'web-design-vs-web-development', 'website-losing-customers']} />
 
       {/* Areas We Serve */}
       <section className="bg-[#f8f9fc] border-y border-[#e5e7eb] py-16">
