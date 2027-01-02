@@ -21,6 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: post.metaTitle,
       description: post.metaDesc,
+      type: 'article',
+      url: canonical(`/blog/${slug}`),
+      publishedTime: post.isoDate,
+      authors: ['Cory Brenner'],
+      section: post.cat,
       images: [ogImage()],
     },
     twitter: {

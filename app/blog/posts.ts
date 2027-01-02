@@ -1,3 +1,5 @@
+import { posts2027 } from './posts-2027';
+
 export type PostSection =
   | { type: 'p'; text: string }
   | { type: 'h2'; text: string }
@@ -24,6 +26,7 @@ export interface Post {
 }
 
 export const posts: Post[] = [
+  ...posts2027,
   {
     slug: 'electrician-website-design',
     title: 'Electrician Website Design: What Your Site Needs to Get the Call',

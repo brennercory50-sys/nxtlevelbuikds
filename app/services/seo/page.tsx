@@ -2,22 +2,23 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
+import TradeGuides from '@/components/TradeGuides';
 import ServiceScene from '@/components/immersive/ServiceScene';
 import HeroPhoto from '@/components/HeroPhoto';
 import immersive from '@/components/immersive/immersive.module.css';
 
 export const metadata: Metadata = {
-  title: 'Daytona Beach SEO Services | Local SEO',
+  title: 'Daytona Beach SEO Company | Local SEO Services',
   description: 'Local SEO in Daytona Beach, FL — Google Business Profile, technical fixes, and content that gets Volusia County businesses into the map pack.',
   alternates: { canonical: canonical('/services/seo') },
   openGraph: {
-    title: 'Daytona Beach SEO Services | Local SEO',
+    title: 'Daytona Beach SEO Company | Local SEO Services',
     description: 'Local SEO in Daytona Beach, FL — Google Business Profile, technical fixes, and content that gets Volusia County businesses into the map pack.',
     images: [ogImage()],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Daytona Beach SEO Services | Local SEO',
+    title: 'Daytona Beach SEO Company | Local SEO Services',
     description: 'Local SEO in Daytona Beach, FL — Google Business Profile, technical fixes, and content that gets you into the map pack.',
   },
 };
@@ -46,10 +47,12 @@ const localFactors = [
 
 const faqs = [
   { q: 'How long does local SEO take in Daytona Beach?', a: 'Most local businesses see real movement in three to six months. Fixes to your Google Business Profile and technical problems can show up within weeks; competitive searches take longer. Anyone promising page one in 30 days is guessing.' },
+  { q: 'What does Google Business Profile (GMB) optimization include?', a: 'Choosing the right primary and secondary categories, completing your services, hours and service areas, adding real photos, posting updates, and setting up a simple way to ask customers for reviews. Google My Business, or GMB, is the old name for the same profile.' },
+  { q: 'How do I choose a Daytona Beach SEO company?', a: 'Ask what they will do in the first 30 days, whether you keep ownership of your website and Google Business Profile, and how they count calls and leads. Be careful with guaranteed rankings or bulk links. You deal directly with me, and you can see what changed each month.' },
   { q: 'Do you guarantee rankings?', a: 'No. Google doesn\u2019t sell guarantees, so nobody can honestly offer one. What we commit to is the work itself, plus a plain-English monthly report showing where you rank, what changed, and where your calls and form fills came from.' },
   { q: 'Do I have to sign a long contract?', a: 'No. SEO is month-to-month. If it isn\u2019t earning its keep, you can stop.' },
   { q: 'Do I need a new website before doing SEO?', a: 'Not always. We start by auditing the site you have. If it\u2019s fixable, we fix it. If the platform itself is holding you back \u2014 slow, hard to edit, no room for service pages \u2014 we\u2019ll tell you and quote a rebuild separately.' },
-  { q: 'Do you only work with Daytona Beach businesses?', a: 'We\u2019re based in Daytona Beach and focus on Volusia and Flagler County \u2014 Port Orange, Ormond Beach, New Smyrna Beach, DeLand, Deltona, Edgewater, Palm Coast. Local SEO works the same way anywhere a business serves a defined area.' },
+  { q: 'Do you only work with Daytona Beach businesses?', a: 'We\u2019re based in Daytona Beach and focus on Volusia and Flagler County \u2014 Port Orange, Ormond Beach, South Daytona, Holly Hill, Ponce Inlet, New Smyrna Beach, DeLand, Deltona, Edgewater, Palm Coast. Local SEO works the same way anywhere a business serves a defined area.' },
 ];
 
 const faqSchema = {
@@ -163,6 +166,24 @@ export default function SEO() {
           </p>
         </div>
       </section>
+
+      {/* Google Business Profile */}
+      <section className="bg-white pb-20">
+        <div className="container-site max-w-3xl">
+          <h2 className="section-title text-[clamp(24px,3vw,34px)] mb-5">Google Business Profile <span className="text-accent">Optimization.</span></h2>
+          <p className="text-[15px] text-muted leading-relaxed mb-4">
+            When someone in Daytona Beach searches for a service, the map usually appears before any website. What shows there comes from your Google Business Profile, which used to be called Google My Business. For many local companies it is the first thing I work on, because fixing it does not require a new website.
+          </p>
+          <p className="text-[15px] text-muted leading-relaxed mb-4">
+            I check your categories, services, hours and service areas, compare your details with what your website and other listings say, and look for duplicate profiles. Then I help you build a routine for real photos and review requests. The profile stays in your name the whole time.
+          </p>
+          <p className="text-[15px] text-muted leading-relaxed">
+            Your website does the other half. Google needs a clear page for each service you offer and honest information about the cities you cover, so the two get worked on together.
+          </p>
+        </div>
+      </section>
+
+      <TradeGuides title="Local SEO Guides" slugs={['daytona-beach-seo-guide', 'google-business-profile-checklist-florida', 'website-audit-checklist', 'website-redesign-without-losing-seo', 'home-improvement-leads-daytona-beach', 'website-losing-customers']} />
 
       {/* FAQ */}
       <section className="bg-[#f8f9fc] border-t border-[#e5e7eb] py-20">

@@ -58,3 +58,10 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - Improve mobile gutters, safe-area bottom bar, navigation disclosure controls, touch targets, compact service sections and portfolio selector.
 - Local HTTP test documents omit only the upgrade-insecure-requests CSP directive via Playwright interception (hypothesis for missing local assets, not verified). Production security config is unchanged. Require sticky nav styles and loaded logo/hero images before reporting pass; exercise mobile menu; add 320px and 430px WebKit checks (40 total route/scenario combinations).
 - New commit is not browser validated or deployed. Original media, business information, forms and service routes retained. Revert commit on development branch if necessary.
+
+## 2027-01-01 - Search content and indexing (branch seo/blogs-indexing-2027-01, not released)
+- Source: master 7b69471. Skills read: search-intelligence, quality-engineering, growth-engine.
+- Added six guides (app/blog/posts-2027.ts) for topics the site already appears for in Search Console. Expanded the SEO, web design, contractor and free website audit pages. Added article Open Graph metadata, /coaster in the sitemap and a canonical tag on the coaster page.
+- Local results: tsc, eslint and next build pass; local crawl found every sitemap page except /coaster (separate service, not run locally) returning 200 with a matching canonical, one h1, valid JSON-LD and no duplicate titles.
+- Not verified: Google index status (needs URL Inspection) and physical devices. Older blog claims about client results need owner confirmation.
+- Rollback: revert this branch's merge commit.

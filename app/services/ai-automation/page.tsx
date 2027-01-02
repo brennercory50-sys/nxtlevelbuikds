@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { canonical, ogImage } from '@/lib/seo';
 import HeroBackdrop from '@/components/HeroBackdrop';
+import TradeGuides from '@/components/TradeGuides';
 import ServiceScene from '@/components/immersive/ServiceScene';
 import immersive from '@/components/immersive/immersive.module.css';
 
@@ -126,6 +127,8 @@ export default function AIAutomation() {
           </Link>
         </div>
       </section>
+
+      <TradeGuides title="More Automation Guides" slugs={['ai-automation-florida-service-businesses', 'home-improvement-leads-daytona-beach', 'website-audit-checklist']} />
 
       {/* CTA */}
       <section className="bg-accent py-16">

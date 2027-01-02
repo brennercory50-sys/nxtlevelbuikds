@@ -5,18 +5,18 @@ import HeroBackdrop from '@/components/HeroBackdrop';
 import TradeGuides from '@/components/TradeGuides';
 
 export const metadata: Metadata = {
-  title: 'Web Design for Contractors FL',
-  description: 'Custom websites for contractors in Florida. Mobile-first, fast-loading, built to rank on Google and convert visitors into booked jobs. Serving Volusia County.',
+  title: 'Contractor Website Design Daytona Beach, FL',
+  description: 'Contractor website design in Daytona Beach and across Florida. Fast, mobile-first sites for construction and trade companies, built to turn searches into jobs.',
   alternates: { canonical: canonical('/services/web-design-for-contractors') },
   openGraph: {
-    title: 'Web Design for Contractors FL',
-    description: 'Custom websites for contractors in Florida. Mobile-first, fast-loading, built to rank on Google and convert visitors into booked jobs.',
+    title: 'Contractor Website Design Daytona Beach, FL',
+    description: 'Contractor website design in Daytona Beach and across Florida. Fast, mobile-first sites built to turn searches into booked jobs.',
     images: [ogImage()],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Web Design for Contractors FL',
-    description: 'Custom websites for contractors in Florida. Mobile-first, fast-loading, built to rank on Google and convert visitors into booked jobs.',
+    title: 'Contractor Website Design Daytona Beach, FL',
+    description: 'Contractor website design in Daytona Beach and across Florida. Fast, mobile-first sites built to turn searches into booked jobs.',
   },
 };
 
@@ -40,18 +40,32 @@ const features = [
 ];
 
 
+const faqs = [
+  { q: 'What should a contractor website include?', a: 'A page for each main service, the cities you work in, real photos of your jobs, your license and insurance details, reviews, a tap-to-call number and a short estimate form that accepts the basics of the job.' },
+  { q: 'Do you work with contractors outside Daytona Beach?', a: 'Yes. I am based in Daytona Beach and focus on Volusia and Flagler counties, but the work happens by phone, email and video, so I can build for contractors anywhere in Florida.' },
+  { q: 'Can you redesign my existing contractor website?', a: 'Yes. I start by checking which of your pages already bring in visitors, then keep those addresses or redirect them so you do not lose the search traffic you have.' },
+  { q: 'How much does a contractor website cost?', a: 'It depends on how many services and cities you need covered and whether you need extras like estimating or customer portals. You get a fixed quote after a free call, before any work starts.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
 export default function WebDesignForContractors() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <section className="relative py-28 overflow-hidden">
         <HeroBackdrop />
         <div className="container-site relative z-10">
           <Link href="/services/web-design" className="min-h-[44px] inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-[12px] font-semibold mb-6 transition-colors">← Web Design</Link>
-          <p className="hero-eyebrow">Industry Vertical — Contractors</p>
+          <p className="hero-eyebrow">Daytona Beach &amp; Florida Contractors</p>
           <h1 className="text-[clamp(40px,6vw,76px)] font-normal text-white leading-[0.95] tracking-[0.01em] max-w-2xl" style={{ fontFamily: 'var(--font-bebas)' }}>
-            Websites Built for<br /><span className="text-gradient-accent">Contractors.</span>
+            Contractor Website Design<br /><span className="text-gradient-accent">That Books Jobs.</span>
           </h1>
           <p className="text-white/55 text-[16px] leading-relaxed max-w-lg mt-5 mb-8">
             Your website is your best sales rep. We build contractor websites that rank on Google, load fast on mobile, and turn visitors into booked jobs — not bounced visitors.
@@ -92,7 +106,33 @@ export default function WebDesignForContractors() {
       </section>
 
 
-      <TradeGuides title="Website Guides for Contractors" slugs={['contractor-website-checklist', 'roofing-website-design', 'electrician-website-design', 'painting-contractor-website-design', 'plumber-website-design', 'hvac-website-design']} />
+      <TradeGuides title="Website Guides for Contractors" slugs={['contractor-website-checklist', 'home-improvement-leads-daytona-beach', 'roofing-website-design', 'electrician-website-design', 'painting-contractor-website-design', 'plumber-website-design']} />
+
+      <section className="bg-white py-20">
+        <div className="container-site max-w-3xl">
+          <h2 className="section-title text-[clamp(24px,3vw,34px)] mb-5">Construction Website Design in <span className="text-accent">Daytona Beach.</span></h2>
+          <p className="text-muted text-[15px] leading-relaxed mb-4">
+            Homeowners in Volusia County tend to check a contractor&apos;s website before they call, even when a neighbor recommended them. They want to see that you do the exact job they need, that you work in their city, and that other people were happy with you.
+          </p>
+          <p className="text-muted text-[15px] leading-relaxed mb-4">
+            So a good contractor site is organized around jobs, not slogans. A general contractor might need separate pages for additions, remodels and new construction. A roofer needs repair, replacement and storm damage. Each one should explain the process, show your own photos and make it simple to ask for an estimate.
+          </p>
+          <p className="text-muted text-[15px] leading-relaxed mb-12">
+            I&apos;m based in Daytona Beach and build for contractors across Florida. If you mostly do repairs and recurring service, have a look at{' '}
+            <Link href="/services/web-design-for-home-services" className="text-accent font-semibold hover:underline">websites for home service companies</Link>, and for your area see{' '}
+            <Link href="/services/web-design-volusia-county" className="text-accent font-semibold hover:underline">web design in Volusia County</Link>.
+          </p>
+          <h2 className="section-title text-[clamp(22px,3vw,30px)] mb-6">Contractor Website <span className="text-accent">Questions.</span></h2>
+          <div className="space-y-4">
+            {faqs.map(f => (
+              <div key={f.q} className="bg-[#f8f9fc] rounded-2xl border border-[#e5e7eb] p-6">
+                <h3 className="font-bold text-[16px] text-dark mb-2">{f.q}</h3>
+                <p className="text-muted text-[14px] leading-relaxed">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="bg-accent py-16">
         <div className="container-site text-center">
