@@ -60,78 +60,109 @@
 .step-numeral { font-family: var(--font-bebas), sans-serif; font-size: 42px; line-height: 1; margin-bottom: 12px; color: rgba(26,110,255,0.18); }
 .step-numeral::before { content: attr(data-step); }
 
-/* Homepage intro (see components/IntroLoader.tsx). ~2s, CSS-only timeline. */
-@property --intro-n { syntax: '<integer>'; inherits: false; initial-value: 0; }
+/* Homepage intro (see components/IntroLoader.tsx). ~2.4s, CSS-only timeline:
+   0.0s blueprint lines draw, 0.35s the logo pieces land, 1.05s the arrow strikes
+   through the X, 1.5s it launches and the screen splits open along its path.
+   Base styles are the finished logo; the animations only describe how it got there. */
 .intro {
-  position: fixed; inset: 0; z-index: 100; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  background: #0b0e14; color: #fff; cursor: pointer;
-  animation: intro-exit 0.6s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
-}
-.intro::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, #3b8cff 30%, #8ec5ff 50%, #3b8cff 70%, transparent);
-  box-shadow: 0 0 24px 4px rgba(26,110,255,0.55);
+  --w: min(84cqw, 1040px, 150cqh);      /* logo width */
+  --cut: calc(var(--w) * 0.0738);       /* where the arrow's axis crosses the centre line */
+  --open-x: calc(28cqw + 30cqh + 60px);
+  --open-y: calc(30cqw + 32cqh + 60px);
+  position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer;
+  container-type: size;
+  animation: intro-end 1ms linear 2.4s forwards;
 }
 .intro-seen .intro { display: none; }
-.intro.intro-skip { animation: intro-skip 0.45s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
-.intro-glow {
-  position: absolute; top: 50%; left: 50%; width: 900px; max-width: 140vw; aspect-ratio: 1;
+.intro-half, .intro-stage { position: absolute; inset: 0; }
+.intro-stage {
+  /* Spread past the screen so no gap opens behind the halves as they slide. */
+  box-shadow: 0 0 0 80cqmax #080b12;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(26,110,255,0.26), rgba(26,110,255,0.05) 38%, transparent 62%),
+    linear-gradient(rgba(91,155,255,0.07) 1px, transparent 1px) 50% 50% / 48px 48px,
+    linear-gradient(90deg, rgba(91,155,255,0.07) 1px, transparent 1px) 50% 50% / 48px 48px,
+    #080b12;
+}
+.intro-mark {
+  position: absolute; left: 50%; top: 50%; width: var(--w); height: auto; overflow: visible;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(26,110,255,0.28) 0%, rgba(26,110,255,0.06) 40%, transparent 65%);
-  animation: intro-pulse 1.1s ease-out both;
 }
-.intro-inner {
-  position: relative; width: fit-content; max-width: 92vw;
-  animation: intro-lift 0.45s cubic-bezier(0.76, 0, 0.24, 1) 1s forwards;
+.intro-upper { animation: intro-clip 1ms linear 1.66s forwards, intro-open-up 0.72s cubic-bezier(0.7, 0, 0.2, 1) 1.66s forwards; }
+.intro-lower {
+  clip-path: polygon(-100% calc(50% + var(--cut) + 142.35cqw), 200% calc(50% + var(--cut) - 142.35cqw), 200% 900%, -100% 900%);
+  animation: intro-open-down 0.72s cubic-bezier(0.7, 0, 0.2, 1) 1.66s forwards;
 }
-.intro-word {
-  display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.22em;
-  font-family: var(--font-bebas), sans-serif; font-size: clamp(64px, 11.5vw, 176px);
-  line-height: 0.9; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap;
+.intro-edge, .intro-axis {
+  position: absolute; left: 50%; top: calc(50% + var(--cut)); width: 300cqmax; height: 6px;
+  margin: -3px 0 0 -150cqmax; transform: rotate(-43.5deg);
 }
-@media (max-width: 640px) { .intro-word { flex-direction: column; align-items: flex-start; font-size: 29vw; line-height: 0.86; } }
-@media (max-width: 359px) { .intro-meta { letter-spacing: 0.14em; } }
-.intro-word > span { display: block; overflow: hidden; padding-top: 0.06em; }
-.intro-word > span > span {
-  display: block; transform: translateY(105%); filter: blur(10px);
-  animation: intro-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.intro-edge {
+  background: #8ec5ff; box-shadow: 0 0 36px 8px rgba(26,110,255,0.9);
+  opacity: 0; animation: intro-show 1ms linear 1.66s forwards;
 }
-.intro-word > span:nth-child(2) > span { animation-delay: 0.09s; }
-.intro-word > span:nth-child(3) > span { animation-delay: 0.18s; }
-.intro-bar {
-  position: relative; height: 2px; margin: 28px auto 0; width: 100%;
-  background: rgba(255,255,255,0.1); overflow: hidden;
+.intro-axis { pointer-events: none; }
+.intro-beam {
+  position: absolute; right: 50%; top: -5px; width: 130cqmax; height: 16px; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(26,110,255,0.75) 55%, #8ec5ff 88%, #fff);
+  clip-path: polygon(0 50%, calc(100% - 46px) 22%, calc(100% - 46px) 0, 100% 50%, calc(100% - 46px) 100%, calc(100% - 46px) 78%);
+  animation: intro-launch 0.5s cubic-bezier(0.5, 0, 0.7, 0.6) 1.5s;
 }
-.intro-bar > span {
-  position: absolute; inset: 0; transform-origin: left; transform: scaleX(0);
-  background: linear-gradient(90deg, #1a6eff, #8ec5ff);
-  box-shadow: 0 0 12px rgba(59,140,255,0.8);
-  animation: intro-fill 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+.intro-ring {
+  position: absolute; left: 50%; top: calc(50% + var(--cut)); width: 60cqmax; aspect-ratio: 1; margin: -30cqmax 0 0 -30cqmax;
+  border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(142,197,255,0.5), rgba(26,110,255,0.35) 45%, transparent 68%);
+  animation: intro-ring 0.6s ease-out 1.26s;
 }
-.intro-meta {
-  display: flex; justify-content: space-between; gap: 16px; margin-top: 14px;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
-  opacity: 0; animation: intro-fade 0.4s ease-out 0.3s forwards;
+.intro-guides path { fill: none; stroke: #3b8cff; stroke-width: 1.5; stroke-dasharray: 14 10; transform-origin: 757px 490px; }
+.intro-guides { opacity: 0; animation: intro-guides 1.35s linear; }
+.intro-guides path { animation: intro-wide 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.intro-guides .intro-v { animation-name: intro-tall; animation-delay: 0.1s; }
+.intro-draw { fill: none; stroke: #7db6ff; stroke-width: 3; opacity: 0; animation: intro-guides 1.35s linear; }
+.intro-draw path { stroke-dasharray: 1; animation: intro-draw 0.7s cubic-bezier(0.5, 0, 0.2, 1) backwards; }
+.intro-p { animation: intro-land 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.intro-p-up { --y: 420px; animation-delay: 0.35s; }
+.intro-p-band { --x: -380px; --y: 240px; animation-delay: 0.5s; }
+.intro-p-n { --y: -460px; animation-delay: 0.42s; }
+.intro-p-t { --y: -460px; animation-delay: 0.5s; }
+.intro-p-leg { --x: 420px; --y: 405px; animation-delay: 0.56s; }
+.intro-p-arm { --x: -300px; --y: -278px; animation-delay: 0.62s; }
+.intro-p-level { --y: 300px; }
+.intro-p-builds { --y: 60px; animation-delay: 0.85s; }
+.intro-load { transform-origin: 177px 696px; animation: intro-load 1.2s cubic-bezier(0.6, 0, 0.3, 1) 0.1s backwards; }
+.intro-arrow { animation: intro-strike 0.28s cubic-bezier(0.5, 0, 0.3, 1) 1.02s backwards; }
+.intro-upper .intro-mark { animation: intro-hit 0.28s ease-out 1.24s; }
+/* Phones: icon above the wordmark, so the logo fills the screen instead of a thin strip. */
+@media (max-aspect-ratio: 4/5) {
+  .intro { --w: min(116cqw, 78cqh); --cut: calc(var(--w) * 0.1087); }
+  .intro-mark { margin: calc(var(--w) * 0.1718) 0 0 calc(var(--w) * -0.1443); }
+  .intro-icon { transform: translate(622px, -470px); }
 }
-.intro-count {
-  color: #5b9bff; font-variant-numeric: tabular-nums;
-  counter-reset: intro-n var(--intro-n);
-  animation: intro-count 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+@media print { .intro { display: none; } }
+/* Both ends: the clock can stop at 99.99999%, where a plain `to` stays visible and blocks taps. */
+@keyframes intro-end { from, to { visibility: hidden; } }
+@keyframes intro-show { to { opacity: 1; } }
+@keyframes intro-clip {
+  from, to { clip-path: polygon(-100% -900%, 200% -900%, 200% calc(50% + var(--cut) - 142.35cqw), -100% calc(50% + var(--cut) + 142.35cqw)); }
 }
-.intro-count::after { content: counter(intro-n) '%'; }
-@keyframes intro-rise { to { transform: translateY(0); filter: blur(0); } }
-@keyframes intro-fill { to { transform: scaleX(1); } }
-@keyframes intro-count { to { --intro-n: 100; } }
-@keyframes intro-fade { to { opacity: 1; } }
-@keyframes intro-pulse { from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } }
-@keyframes intro-lift { to { opacity: 0; transform: translateY(-40px); } }
-/* transform-only so both run on the compositor. The overlay translates fully out
-   of the viewport and IntroLoader unmounts it on animationend, so the old
-   `visibility: hidden` end-state only cost us a main-thread animation. */
-@keyframes intro-exit { to { transform: translateY(-100%); } }
-@keyframes intro-skip { to { transform: translateY(-100%); } }
+@keyframes intro-open-up { to { transform: translate(calc(var(--open-x) * -1), calc(var(--open-y) * -1)); } }
+@keyframes intro-open-down { to { transform: translate(var(--open-x), var(--open-y)); } }
+@keyframes intro-launch { from { opacity: 1; transform: translateX(-20%); } to { opacity: 1; transform: translateX(200%); } }
+@keyframes intro-ring { from { opacity: 1; transform: scale(0.1); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes intro-guides { 0%, 65% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes intro-wide { from { transform: scaleX(0); } }
+@keyframes intro-tall { from { transform: scaleY(0); } }
+@keyframes intro-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes intro-land { from { opacity: 0; transform: translate(var(--x, 0), var(--y, 0)); } 40% { opacity: 1; } }
+@keyframes intro-load { from { transform: scaleX(0); } }
+@keyframes intro-strike { from { opacity: 0; transform: translate(-1300px, 1234px); } 20% { opacity: 1; } }
+@keyframes intro-hit {
+  0% { transform: translate(-50%, -50%) translate(9px, -8px) scale(1.025); }
+  40% { transform: translate(-50%, -50%) translate(-4px, 4px); }
+  70% { transform: translate(-50%, -50%) translate(2px, -2px); }
+  100% { transform: translate(-50%, -50%); }
+}
 
 @keyframes ticker {
   0% { transform: translateX(0); }

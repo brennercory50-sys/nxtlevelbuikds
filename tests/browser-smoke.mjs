@@ -74,6 +74,16 @@ try{
   }
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await nav('/');
+  await waitFor("!document.querySelector('.intro')",'homepage intro clears itself');
+  await nav('/');
+  await waitFor("!document.querySelector('.intro')||getComputedStyle(document.querySelector('.intro')).display==='none'",'intro plays once per session');
+  await cdp('Emulation.setScriptExecutionDisabled',{value:true});
+  await cdp('Page.navigate',{url:base+'/?intro'});
+  await sleep(4000);
+  await cdp('Emulation.setScriptExecutionDisabled',{value:false});
+  assert.equal(await evaluate("(e=>!e||getComputedStyle(e).visibility)(document.querySelector('.intro'))"),'hidden','Intro must clear without JavaScript');
+  console.log('PASS homepage intro clears, plays once and never traps the page');
+  await nav('/');
   await waitFor("!!document.querySelector('button[aria-label=\"Toggle menu\"]')",'mobile menu');
   await evaluate("document.querySelector('button[aria-label=\"Toggle menu\"]').click()");
   await waitFor("[...document.querySelectorAll('nav a')].some(a=>a.innerText.includes('Book A Strategy Call')&&a.getBoundingClientRect().width>0)",'menu expanded');

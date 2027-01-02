@@ -147,7 +147,8 @@ const schemaGraph = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bebas.variable} ${dmSans.variable}`}>
+    // The homepage intro gate adds a class to <html> before hydration.
+    <html lang="en" suppressHydrationWarning className={`${bebas.variable} ${dmSans.variable}`}>
       <head>
         <link rel="icon" type="image/png" href="/images/icon-32.png" sizes="32x32" />
         <link rel="icon" type="image/png" href="/images/icon-192.png" sizes="192x192" />
