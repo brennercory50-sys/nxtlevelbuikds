@@ -58,7 +58,7 @@ export default function Reviews() {
             href={GOOGLE_REVIEW_URL}
             target="_blank"
             rel="noopener"
-            className="inline-flex items-center gap-2 min-h-[44px] text-[14px] font-semibold text-accent hover:underline"
+            className="inline-flex items-center gap-2 bg-accent hover:bg-accent2 text-white font-bold text-[14px] px-7 py-3.5 rounded-lg transition-colors"
           >
             Worked with me? Leave a Google review ↗
           </a>

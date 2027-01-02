@@ -74,3 +74,7 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 ## Dead LinkedIn link removed (2027-01-02)
 - linkedin.com/company/nxtlevelbuilds does not exist. Removed the footer icon and both `sameAs` entries in `app/layout.tsx`. Restore all three if the owner creates the page.
 - Owner approved publishing this change once CI passes.
+
+## Google review button (2027-01-02)
+- The homepage review link now opens the Google review form for NXT Level Builds (link copied from the Business Profile, opened and confirmed) and is styled as a button.
+- Owner approved publishing this change once CI passes.
