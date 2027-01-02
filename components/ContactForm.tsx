@@ -4,11 +4,14 @@ import { useRouter } from 'next/navigation';
 import { FormEvent, useRef, useState } from 'react';
 import { events } from '@/lib/gtag';
 import { leadAttempt, type LeadAttempt } from '@/lib/lead-request';
+import { leadMailto } from '@/lib/lead-fallback';
+import LeadFallback from '@/components/LeadFallback';
 
 export default function ContactForm({ initialService = '' }: { initialService?: string }) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [mailto, setMailto] = useState('');
   const attemptRef = useRef<LeadAttempt | null>(null);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -27,6 +30,11 @@ export default function ContactForm({ initialService = '' }: { initialService?: 
       message:  formData.get('message') as string,
     };
 
+    setMailto(leadMailto('Website inquiry', [
+      ['Name', payload.name], ['Phone', payload.phone], ['Email', payload.email], ['Service', payload.service],
+      ['Budget', payload.budget], ['Timeline', payload.timeline], ['Message', payload.message],
+    ]));
+
     try {
       const attempt = leadAttempt(JSON.stringify(payload), attemptRef.current);
       attemptRef.current = attempt;
@@ -41,11 +49,11 @@ export default function ContactForm({ initialService = '' }: { initialService?: 
         if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
         router.push('/thank-you');
       } else {
-        setError('Something went wrong. Please call us at (386) 316-4008.');
+        setError('Something went wrong and your message was not sent. Please call or email instead.');
         setSubmitting(false);
       }
     } catch {
-      setError('Network error. Please try again or call (386) 316-4008.');
+      setError('Network error. Your message may not have been sent. Please try again, call or email.');
       setSubmitting(false);
     }
   }
@@ -110,9 +118,7 @@ export default function ContactForm({ initialService = '' }: { initialService?: 
           <textarea id="message" name="message" required rows={4} placeholder="Tell us about your project..."
             className="w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors resize-y"/>
         </div>
-        {error && (
-          <p role="alert" className="text-[13px] text-red-500 font-medium">{error}</p>
-        )}
+        {error && <LeadFallback message={error} mailto={mailto} />}
         <button
           type="submit"
           disabled={submitting}
