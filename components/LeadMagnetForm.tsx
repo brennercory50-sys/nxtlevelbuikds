@@ -70,31 +70,31 @@ export default function LeadMagnetForm({ type }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor={type+'-name'} className="text-[12px] font-semibold text-dark block mb-1.5">Full Name *</label>
-            <input id={type+'-name'} name="name" required type="text" placeholder="Your name"
+            <input id={type+'-name'} name="name" required type="text" autoComplete="name" placeholder="Your name"
               className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
           </div>
           <div>
             <label htmlFor={type+'-email'} className="text-[12px] font-semibold text-dark block mb-1.5">Email Address *</label>
-            <input id={type+'-email'} name="email" required type="email" placeholder="Your email"
+            <input id={type+'-email'} name="email" required type="email" autoComplete="email" placeholder="Your email"
               className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
           </div>
         </div>
         <div>
           <label htmlFor={type+'-phone'} className="text-[12px] font-semibold text-dark block mb-1.5">Phone Number</label>
-          <input id={type+'-phone'} name="phone" type="tel" placeholder="(386) 555-0100"
+          <input id={type+'-phone'} name="phone" type="tel" autoComplete="tel" placeholder="(386) 555-0100"
             className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
         </div>
         {isWebsite ? (
           <div>
             <label htmlFor={type+'-website'} className="text-[12px] font-semibold text-dark block mb-1.5">Your Website URL *</label>
-            <input id={type+'-website'} name="website" required type="url" placeholder="https://yourbusiness.com"
+            <input id={type+'-website'} name="website" required type="text" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} placeholder="yourbusiness.com"
               className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor={type+'-businessName'} className="text-[12px] font-semibold text-dark block mb-1.5">Business Name *</label>
-              <input id={type+'-businessName'} name="businessName" required type="text" placeholder="Your business name"
+              <input id={type+'-businessName'} name="businessName" required type="text" autoComplete="organization" placeholder="Your business name"
                 className="min-w-0 w-full bg-[#f8f9fc] border border-[#e5e7eb] rounded-xl px-4 py-3 text-[14px] outline-none focus:border-accent transition-colors" />
             </div>
             <div>

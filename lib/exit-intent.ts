@@ -5,7 +5,6 @@ export interface OfferConfig {
   description: string;
   cta: string;
   icon: string;
-  value: string;
   apiType: string;
 }
 
@@ -14,30 +13,27 @@ export const OFFERS: Record<string, OfferConfig> = {
     id: 'website-audit',
     title: 'Get Your Free Website Audit',
     subtitle: 'No strings attached — just real, actionable feedback',
-    description: 'We\'ll analyze your site\'s performance, SEO, mobile experience, and conversion paths. You\'ll get a custom Loom video walking through every opportunity we find. Value:',
+    description: 'We\'ll analyze your site\'s performance, SEO, mobile experience, and conversion paths. You\'ll get a custom Loom video walking through every opportunity we find.',
     cta: 'Get My Free Website Audit',
     icon: '🌐',
-    value: '$497',
     apiType: 'website-audit',
   },
   'seo-audit': {
     id: 'seo-audit',
     title: 'Free Local SEO Audit',
     subtitle: 'See exactly where you rank and what\'s missing',
-    description: 'We\'ll pull your Google Maps rankings, analyze your local competition, and identify every SEO gap holding you back from page one. Complete with a priority action plan. Value:',
+    description: 'We\'ll pull your Google Maps rankings, analyze your local competition, and identify every SEO gap holding you back from page one. Complete with a priority action plan.',
     cta: 'Get My Free SEO Audit',
     icon: '📈',
-    value: '$397',
     apiType: 'seo-audit',
   },
   'ai-assessment': {
     id: 'ai-assessment',
     title: 'Free AI Automation Assessment',
     subtitle: 'Discover what your business can automate',
-    description: 'We\'ll audit your current workflows and identify where AI automation can save you 10+ hours per week. You\'ll get a custom roadmap with ROI estimates for each opportunity. Value:',
+    description: 'We\'ll audit your current workflows and identify where AI automation can take repetitive work off your plate. You\'ll get a custom roadmap of what\'s worth automating first.',
     cta: 'Get My Free Assessment',
     icon: '🤖',
-    value: '$597',
     apiType: 'ai-assessment',
   },
 };

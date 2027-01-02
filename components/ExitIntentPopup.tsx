@@ -102,12 +102,10 @@ export default function ExitIntentPopup() {
 
   if (!show) return null;
 
-  const headline = variant.urgency
-    ? `Don't Leave Empty-Handed — ${offer.title.replace('Free', 'Free')}`
-    : `${offer.title} — Value ${offer.value}`;
+  const headline = variant.urgency ? `Before You Go: ${offer.title}` : offer.title;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
+    <div role="dialog" aria-modal="true" aria-label={headline} className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6">
       {/* Backdrop */}
       <div
         className={`absolute inset-0 bg-black/70 backdrop-blur-sm ${animatingOut ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}
@@ -129,8 +127,8 @@ export default function ExitIntentPopup() {
             <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00c47a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
-            <h3 className="text-[20px] font-bold text-white mb-2">You&apos;re on the List!</h3>
-            <p className="text-[14px] text-white/50 leading-relaxed">
+            <h3 className="text-[20px] font-bold text-white mb-2">Request Received</h3>
+            <p className="text-[14px] text-white/75 leading-relaxed">
               Your request for <strong className="text-white/80">{offer.title}</strong> was received. We&apos;ll contact you about your request.
             </p>
             <button onClick={handleDismiss} className="mt-6 text-[13px] text-accent hover:text-white transition-colors font-medium">
@@ -144,36 +142,36 @@ export default function ExitIntentPopup() {
             <div className="text-3xl mb-3">{offer.icon}</div>
 
             {/* Headline */}
-            <h3 className="text-[20px] font-bold text-white leading-tight mb-1">{headline}</h3>
-            <p className="text-[13px] text-white/40 mb-1">{offer.subtitle}</p>
-            <p className="text-[12px] text-white/30 mb-5 leading-relaxed">
-              {offer.description} <strong className="text-accent">{offer.value}</strong>
+            <h3 className="text-[20px] font-bold text-white leading-tight mb-1 pr-8">{headline}</h3>
+            <p className="text-[13px] text-white/75 mb-1">{offer.subtitle}</p>
+            <p className="text-[12px] text-white/70 mb-5 leading-relaxed">
+              {offer.description}
             </p>
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-3">
               <input
                 value={formData.name} onChange={e => setFormData(p => ({ ...p, name: e.target.value }))}
-                placeholder="Your name" required
-                className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/30 outline-none transition-colors"
+                placeholder="Your name" aria-label="Your name" autoComplete="name" required
+                className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/60 outline-none transition-colors"
               />
               <input
                 type="email" value={formData.email} onChange={e => setFormData(p => ({ ...p, email: e.target.value }))}
-                placeholder="Your email" required
-                className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/30 outline-none transition-colors"
+                placeholder="Your email" aria-label="Your email" autoComplete="email" required
+                className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/60 outline-none transition-colors"
               />
               <input
                 value={formData.phone} onChange={e => setFormData(p => ({ ...p, phone: e.target.value }))}
-                placeholder="Phone (optional)"
-                className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/30 outline-none transition-colors"
+                placeholder="Phone (optional)" aria-label="Phone (optional)" type="tel" autoComplete="tel"
+                className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/60 outline-none transition-colors"
               />
               <input
                 value={formData.website} onChange={e => setFormData(p => ({ ...p, website: e.target.value }))}
-                placeholder="Website URL (optional)"
-                className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/30 outline-none transition-colors"
+                placeholder="Website (optional)" aria-label="Website (optional)" inputMode="url" autoComplete="url"
+                className="w-full bg-white/5 border border-white/10 hover:border-white/20 focus:border-accent text-white text-[14px] rounded-xl px-4 py-3 placeholder-white/60 outline-none transition-colors"
               />
 
-              {submitError && <p role="alert" className="text-[13px] text-red-300">We couldn't confirm your request. Please retry or contact us directly.</p>}
+              {submitError && <p role="alert" className="text-[13px] text-red-300">We couldn&apos;t confirm your request. Please retry or call <a className="underline" href="tel:+13863164008">(386) 316-4008</a>.</p>}
               <button type="submit" disabled={submitting}
                 className="w-full bg-accent hover:bg-accent2 disabled:opacity-50 text-white font-bold text-[14px] rounded-xl px-6 py-3.5 transition-colors mt-1"
               >
@@ -183,8 +181,8 @@ export default function ExitIntentPopup() {
 
             {/* Footer */}
             <div className="flex items-center justify-between mt-4">
-              <p className="text-[11px] text-white/20">No credit card required · Takes 2 minutes</p>
-              <button onClick={handleDismiss} className="text-[11px] text-white/20 hover:text-white/50 transition-colors">
+              <p className="text-[11px] text-white/70">Free, no commitment</p>
+              <button onClick={handleDismiss} className="text-[12px] text-white/70 hover:text-white transition-colors">
                 No thanks
               </button>
             </div>

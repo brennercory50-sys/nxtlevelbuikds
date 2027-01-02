@@ -282,3 +282,43 @@ test('without any outbox configured, owner leads send directly and still report 
   const { GET } = require('../app/api/readiness/route.ts');
   assert.equal(GET().status, 200);
 });
+
+test('website field accepts a bare domain and still rejects junk', () => {
+  const { leadSchema } = require('../lib/schemas.ts');
+  const parse = website => leadSchema.safeParse({ name: 'Synthetic Test', email: 'test@example.test', website, type: 'website-audit' });
+  assert.equal(parse('example.test').data.website, 'https://example.test');
+  assert.equal(parse(' www.example.test/path ').data.website, 'https://www.example.test/path');
+  assert.equal(parse('example.test:8080').data.website, 'https://example.test:8080');
+  assert.equal(parse('http://example.test').data.website, 'http://example.test');
+  assert.equal(parse('').data.website, '');
+  assert.equal(parse('not a website').success, false);
+});
+
+test('no retired package prices or invented offer values are published', () => {
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.doesNotMatch(read('public/llms.txt'), /\$\s?\d/);
+  assert.doesNotMatch(read('lib/exit-intent.ts'), /\$\d/);
+});
+
+test('LEAD_FORWARD_TO copies owner notifications on every form, never visitor emails', async () => {
+  process.env.LEAD_FORWARD_TO = ' owner-copy@example.test ';
+  try {
+    for (const [name, handler, body, count] of routes) {
+      const result = await submit(handler, body, Array(count).fill(accepted));
+      assert.equal(result.status, 200, name);
+      assert.deepEqual(result.calls[0].payload.to, ['hello@nxtlevelbuilds.com', 'owner-copy@example.test'], name);
+      if (count === 2) assert.equal(result.calls[1].payload.to, 'test@example.test', name);
+      assert.ok(!JSON.stringify(result.body).includes('owner-copy'), name);
+    }
+  } finally { delete process.env.LEAD_FORWARD_TO; }
+});
+test('an invalid LEAD_FORWARD_TO is ignored and the lead still sends', async () => {
+  for (const value of ['not-an-email', 'a@example.test,b@example.test']) {
+    process.env.LEAD_FORWARD_TO = value;
+    try {
+      const result = await submit(contact, contactBody, [accepted]);
+      assert.equal(result.status, 200);
+      assert.equal(result.calls[0].payload.to, 'hello@nxtlevelbuilds.com');
+    } finally { delete process.env.LEAD_FORWARD_TO; }
+  }
+});
