@@ -75,6 +75,12 @@ First increment c9ba1f1e0789fcab3f30748feeed6aff622aed86 added 20 local skills a
 - linkedin.com/company/nxtlevelbuilds does not exist. Removed the footer icon and both `sameAs` entries in `app/layout.tsx`. Restore all three if the owner creates the page.
 - Owner approved publishing this change once CI passes.
 
+## 2027-01-02 - Homepage loading screen (branch claude/project-thread-w63726, not released)
+- Owner asked for a standout loading page. Replaces the retired IntroLoader design and restores it to the homepage, superseding the earlier "no blocking intro" note in INTEGRATION.md. Skills read: motion-design, performance, quality-engineering.
+- CSS-only 2.4s timeline over the server-rendered page: components/IntroLoader.tsx, components/IntroMark.tsx (logo traced to SVG), app/globals.css. Homepage only, once per session, skippable, off for reduced motion. /?intro replays it.
+- Not verified: physical iPhone/Android and Safari.
+- Rollback: remove <IntroLoader /> from app/page.tsx.
+
 ## Google review button (2027-01-02)
 - The homepage review link now opens the Google review form for NXT Level Builds (link copied from the Business Profile, opened and confirmed) and is styled as a button.
 - Owner approved publishing this change once CI passes.

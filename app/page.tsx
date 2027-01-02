@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { canonical, ogImage } from '@/lib/seo';
 import { projects } from '@/app/work/projects';
+import IntroLoader from '@/components/IntroLoader';
 import HeroVideo from '@/components/HeroVideo';
 import { ChromeHero, IntelligenceSphere, DeviceShowcase } from '@/components/immersive/NxtScenes';
 import immersive from '@/components/immersive/immersive.module.css';
@@ -34,6 +35,8 @@ const services = [
 
 export default function Home() {
   return (
+    <>
+    <IntroLoader />
     <main className={immersive.signatureHome}>
       {/* HERO */}
       <section className={`relative min-h-[85vh] flex flex-col justify-between overflow-hidden bg-[#0d0f14] ${immersive.hero}`}>
@@ -316,5 +319,6 @@ export default function Home() {
         </div>
       </section>
     </main>
+    </>
   );
 }
